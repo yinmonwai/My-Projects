@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
             $index = $key;
 
             BannerSection::create([
-                "banner_image_path" => $imageFilePath,
+                "banner_image_path" => 'bannerImages/' . $imageFilePath,
                 "banner_description" => $bannerDatas['description'][$index],
             ]);
         }
