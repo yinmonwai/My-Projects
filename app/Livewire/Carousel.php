@@ -18,10 +18,6 @@ class Carousel extends Component
         return $items;
     }
 
-    public function openSidebar() {
-        $this->dispatch('openSidebar')->to(SideBar::class);
-    }
-
     public function render()
     {
         return view('livewire.carousel');

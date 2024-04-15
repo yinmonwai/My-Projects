@@ -2,7 +2,7 @@
     @if ($sidebarStatus)
         <div
              class="overflow-y-auto overflow-x-auto fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-full max-h-full bg-sidebar-color">
-            <div class="absolute left-0 top-0 p-4 w-full max-w-[300px]  bg-white">
+            <div class="absolute left-0 top-0 p-4 w-full max-w-[400px]  bg-white">
                 <div class="text-end">
                     <button type="button" wire:click='closeSidebar'>
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -17,16 +17,17 @@
                         @foreach ($this->carouselItems() as $item)
                             <div class="mt-3">
                                 <div class="relative">
-                                    @if (isset($photos[$item->id]))
-                                        <img class="rounded-lg" src="{{ $photos[$item->id]->temporaryUrl() }}"
-                                             alt="preview image" />
-                                    @else
-                                        @if ($item->banner_image_path)
-                                            <img class="rounded-lg"
-                                                 src="{{ asset('storage/' . $item->banner_image_path) }}"
-                                                 alt="Carousel's image {{ $item->id }}" />
+                                        @if (isset($photos[$item->id]))
+                                            <img class="rounded-lg" src="{{ $photos[$item->id]->temporaryUrl() }}"
+                                                 alt="preview image" />
+                                        @else
+                                            @if ($item->banner_image_path)
+                                                <img class="rounded-lg"
+                                                     src="{{ asset('storage/' . $item->banner_image_path) }}"
+                                                     alt="Carousel's image {{ $item->id }}" />
+                                            @endif
                                         @endif
-                                    @endif
+                                    
                                     <div
                                          class="w-14 h-14 bg-primary rounded-full border-3 border-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center text-white z-10">
                                         <label for="file{{ $item->id }}">

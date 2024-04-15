@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\BannerSection;
+use App\Models\HomeCompanyObjective;
+use App\Models\HomePageIntroduction;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -21,9 +23,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $image1 = "storage/bannerImages/banner1.jpg";
-        $image2 = "storage/bannerImages/banner2.jpg";
-        $image3 = "storage/bannerImages/banner3.jpg";
+        $image1 = "bannerImages/banner1.jpg";
+        $image2 = "bannerImages/banner2.jpg";
+        $image3 = "bannerImages/banner3.jpg";
 
         $bannerDatas = [
             "imagePath" => [
@@ -44,8 +46,34 @@ class DatabaseSeeder extends Seeder
             $index = $key;
 
             BannerSection::create([
-                "banner_image_path" => 'bannerImages/' . $imageFilePath,
+                "banner_image_path" =>  $imageFilePath,
                 "banner_description" => $bannerDatas['description'][$index],
+            ]);
+        }
+
+        HomePageIntroduction::create([
+            'intro_main_image_path' => 'images/intro_image.avif',
+            'intro_title' => 'We’re a group of professional money planner',
+            'intro_description' => 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aenean eu leo quam. Pellentesque ornare sem lacinia quam. Nulla vitae elit libero, a pharetra.'
+        ]);
+
+        $homeCompanyInfos = [
+            'imagePath' => [
+                'images/sub_img_1.jpg',
+                'images/sub_img_2.jpg',
+                'images/sub_img_3.jpg',
+            ], 
+            'description' => [
+                'We are group of professional money planner', 
+                'We are group of professional money planner',
+                'We are group of professional money planner'
+            ]
+        ];
+
+        foreach ($homeCompanyInfos['imagePath'] as $index => $imgPath) {
+            HomeCompanyObjective::create([
+                'company_obj_image_path' => $imgPath,
+                'company_objective' => $homeCompanyInfos['description'][$index]
             ]);
         }
     }
