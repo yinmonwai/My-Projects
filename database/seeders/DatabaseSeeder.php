@@ -3,7 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\BannerSection;
+use App\Models\HomeAboutus;
 use App\Models\HomeCompanyObjective;
+use App\Models\HomeFreequote;
+use App\Models\HomeOurTeam;
 use App\Models\HomePageIntroduction;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -52,19 +55,19 @@ class DatabaseSeeder extends Seeder
         }
 
         HomePageIntroduction::create([
-            'intro_main_image_path' => 'images/intro_image.avif',
+            'intro_main_image_path' => 'companyIntroImages/building.jpg',
             'intro_title' => 'We’re a group of professional money planner',
             'intro_description' => 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aenean eu leo quam. Pellentesque ornare sem lacinia quam. Nulla vitae elit libero, a pharetra.'
         ]);
 
         $homeCompanyInfos = [
             'imagePath' => [
-                'images/sub_img_1.jpg',
-                'images/sub_img_2.jpg',
-                'images/sub_img_3.jpg',
-            ], 
+                'companyIntroImages/sub_img_1.jpg',
+                'companyIntroImages/sub_img_2.jpg',
+                'companyIntroImages/sub_img_3.jpg',
+            ],
             'description' => [
-                'We are group of professional money planner', 
+                'We are group of professional money planner',
                 'We are group of professional money planner',
                 'We are group of professional money planner'
             ]
@@ -76,5 +79,55 @@ class DatabaseSeeder extends Seeder
                 'company_objective' => $homeCompanyInfos['description'][$index]
             ]);
         }
+
+        $homeAboutus = [
+            'title' => [
+                'Ligula Nibh Ridiculus',
+                'Ligula Nibh Ridiculus',
+                'Ligula Nibh Ridiculus',
+            ],
+            'description' => [
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.'
+            ]
+        ];
+
+        foreach ($homeAboutus['title'] as $key => $value) {
+            HomeAboutus::create([
+                'aboutus_title' => $value,
+                'aboutus_descrption' => $homeAboutus['description'][$key]
+            ]);
+        }
+
+        HomeFreequote::create([
+            'free_quote_image_path' => 'freequotes/freequotes.avif',
+            "free_quote_description" => 'Lorem Ipsum is simply dummy text of the printing Lorem Ipsum is simply'
+        ]);
+
+        $homeOurTeam = [
+            'our_team_img_path' => [
+                'ourTeamImages/team1.jpg',
+                'ourTeamImages/team2.jpg',
+                'ourTeamImages/team3.jpg',
+                'ourTeamImages/team4.jpg',
+                'ourTeamImages/team5.jpg',
+            ],
+            'our_team_description' => [
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+            ]
+        ];
+
+        foreach ($homeOurTeam['our_team_img_path'] as $key => $value) {
+            HomeOurTeam::create([
+                'our_team_img_path' => $value,
+                'our_team_description' => $homeOurTeam['our_team_description'][$key]
+            ]);
+        }
+
     }
 }

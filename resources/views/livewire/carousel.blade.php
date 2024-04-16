@@ -11,7 +11,7 @@
                                  alt="carousel image {{ $item->id }}">
                             <div class="absolute bg-black opacity-50 inset-0"></div>
                             <div class="absolute left-28 top-20">
-                                <p class="text-white font-bold text-2xl py-1">Welcome To</p>
+                                <p class="text-white font-bold text-2xl py-1">Welcome To </p>
                                 <p class="text-secondary font-bold text-7xl py-1">Dennis Finance</p>
                                 <p class="text-white font-bold text-2xl py-1 mb-5">{{ $item->banner_description }}</p>
                                 <livewire:button :label="$buttonLabel" />
