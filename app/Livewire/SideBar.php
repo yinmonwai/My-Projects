@@ -140,6 +140,7 @@ class SideBar extends Component
         $companyObjective = $this->companyObjective();
 
         foreach ($carouselItems as $key => $item) {
+
             $this->bannerInformation[$item->id] = $item->banner_description;
         }
 

@@ -15,9 +15,13 @@ class Carousel extends Component
     public function carouselItems()
     {
         $items = BannerSection::get();
-        // dd($items->toArray());
         return $items;
     }
+
+    public function carouselItem($id) {
+        $this->dispatch('testing');
+    }
+
 
     public function render()
     {
