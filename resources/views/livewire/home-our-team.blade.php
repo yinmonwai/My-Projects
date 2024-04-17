@@ -5,16 +5,15 @@
         </div>
         <div class="mt-5">
             <!-- Slider main container -->
-            <div class="swiper">
+            <div class="swiper px-20 w-full h-52">
                 <!-- Additional required wrapper -->
                 <div class="swiper-wrapper">
                     <!-- Slides -->
                     @foreach ($this->homeOurTeam() as $item)
-                        <div class="swiper-slide px-10">
-                            <img class="w-full h-36 rounded-lg" src="{{ asset('storage/' . $item->our_team_img_path) }}" alt="our team image" />
-                            <div class="text-white py-5">
-                                <p>{{ $item->our_team_description }}</p>
-                            </div>
+                        <div class="swiper-slide">
+                            <img class="w-full h-44 rounded-lg" src="{{ asset('storage/' . $item->our_team_img_path) }}"
+                                 alt="our team image" />
+
                         </div>
                     @endforeach
                     ...
@@ -28,12 +27,17 @@
             </div>
         </div>
 
+        <div class="text-white py-5 text-center">
+            <p>{{ $this->homeOurTeam()[0]->our_team_description }}</p>
+        </div>
         <div class="flex justify-center my-5">
             <div>
-                <button type="button" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white">
+                <button class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white"
+                        type="button">
                     Contact us
                 </button>
-                 <button type="button" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white">
+                <button class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white"
+                        type="button">
                     About us
                 </button>
             </div>
@@ -59,9 +63,9 @@
                 prevEl: '.swiper-button-prev',
             },
 
-            autoHeight : true,
-            slidesPerView : 3,
-            // spaceBetween : 30,
+            autoHeight: true,
+            slidesPerView: 3,
+            spaceBetween: 30,
         });
     </script>
 </div>

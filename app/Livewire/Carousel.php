@@ -18,6 +18,11 @@ class Carousel extends Component
         return $items;
     }
 
+    public function carouselItem($id) {
+        $this->dispatch('testing');
+    }
+
+
     public function render()
     {
         return view('livewire.carousel');

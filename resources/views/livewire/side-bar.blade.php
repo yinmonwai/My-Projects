@@ -15,6 +15,7 @@
             <div>
                 <livewire:success-alert />
             </div>
+            {{ $carouselId }}
             {{-- banner section title --}}
             <div>
                 <h3 class="text-slat-800 font-bold text-xl py-3">Banner Section</h3>
@@ -23,6 +24,7 @@
                 @foreach ($this->carouselItems() as $item)
                     <div class="mt-3">
                         <div class="relative">
+
                             @if (isset($photos[$item->id]))
                                 <img class="rounded-lg" src="{{ $photos[$item->id]->temporaryUrl() }}"
                                      alt="preview image" />

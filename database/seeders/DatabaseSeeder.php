@@ -2,12 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Livewire\ClientsReview;
 use App\Models\BannerSection;
+use App\Models\ClientsReview as ModelsClientsReview;
 use App\Models\HomeAboutus;
 use App\Models\HomeCompanyObjective;
 use App\Models\HomeFreequote;
 use App\Models\HomeOurTeam;
 use App\Models\HomePageIntroduction;
+use App\Models\HomePartaner;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -129,5 +132,23 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        $logos = [
+            'logoImages/logo1.png', 'logoImages/logo2.png', 'logoImages/logo3.png', 'logoImages/logo4.png', 'logoImages/logo5.png', 'logoImages/logo6.png'
+        ];
+
+        foreach ($logos as $key => $value) {
+            HomePartaner::create([
+                'partaners_image_path' => $value,
+            ]);
+        }
+
+       ModelsClientsReview::create([
+        'client_name' => 'Rebecca Garza',
+        'client_company_name' =>'Villo steels',
+        'client_image_path' => 'clientsReview/client1.png',
+        'client_positions' => 'CEO',
+        'client_review' => 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur',
+        'client_ratings' => 5,
+       ]);
     }
 }
