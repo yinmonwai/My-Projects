@@ -23,26 +23,27 @@
                 <!-- Modal body -->
                 <div class="">
                     <div class="mt-5">
-                         <livewire:success-alert />
+                        <livewire:success-alert />
                     </div>
                     <div class="py-5">
                         <div class="relative">
-                                    <div class="flex justify-center">
-                            @if ($this->companyObjectivesItem() && isset($companyImg))
-                                <img class="rounded-lg w-80" src="{{ $companyImg->temporaryUrl() }}"
-                                     alt="preview image" />
-                            @else
-                                @if ($this->companyObjectivesItem()->company_obj_image_path)
-                                        <img class="rounded-lg w-80" src="{{ asset('storage/' . $this->companyObjectivesItem()->company_obj_image_path) }}"
+                            <div class="flex justify-center">
+                                @if ($this->companyObjectivesItem() && isset($companyImg))
+                                    <img class="rounded-lg w-80" src="{{ $companyImg->temporaryUrl() }}"
+                                         alt="preview image" />
+                                @else
+                                    @if ($this->companyObjectivesItem()->company_obj_image_path)
+                                        <img class="rounded-lg w-80"
+                                             src="{{ asset('storage/' . $this->companyObjectivesItem()->company_obj_image_path) }}"
                                              alt="Carousel's image {{ $this->companyObjectivesItem()->id }}" />
+                                    @endif
                                 @endif
-                            @endif
-                                    </div>
+                            </div>
                             <div
                                  class="w-14 h-14 bg-primary rounded-full border-3 border-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center text-white z-10">
                                 <label for="file{{ $this->companyObjectivesItem()->id }}">
-                                    <svg class="w-6 h-6 cursor-pointer" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <svg class="w-6 h-6 cursor-pointer" xmlns="http://www.w3.org/2000/svg"
+                                         fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                               d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
                                     </svg>
@@ -50,7 +51,9 @@
                                 <input class="hidden" id="file{{ $this->companyObjectivesItem()->id }}" type="file"
                                        wire:model='companyImg' accept="image/*" wire:change='choosePhoto' />
                             </div>
-                            <div class="absolute left-1/2 -translate-x-1/2 top-0  w-80 h-full bg-black opacity-50 rounded-lg"></div>
+                            <div
+                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-80 h-full bg-black opacity-50 rounded-lg">
+                            </div>
                         </div>
                     </div>
                 </div>

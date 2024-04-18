@@ -12,8 +12,7 @@
                     @foreach ($this->homeOurTeam() as $item)
                         <div class="swiper-slide">
                             <img class="w-full h-44 rounded-lg" src="{{ asset('storage/' . $item->our_team_img_path) }}"
-                                 alt="our team image" />
-
+                                 alt="our team image" wire:click='openModal({{ $item->id }})' />
                         </div>
                     @endforeach
                     ...
@@ -28,7 +27,12 @@
         </div>
 
         <div class="text-white py-5 text-center">
-            <p>{{ $this->homeOurTeam()[0]->our_team_description }}</p>
+            @if ($ourTeamDesStatus)
+                <input class="border border-gray-600 py-2 w-1/2 px-2 text-gray-700"
+                       wire:model='description' wire:keydown.enter='updateDes' />
+            @else
+                <p wire:click='openEditModeDes'>{{ $this->homeOurTeam()[0]->our_team_description }}</p>
+            @endif
         </div>
         <div class="flex justify-center my-5">
             <div>
@@ -42,6 +46,9 @@
                 </button>
             </div>
         </div>
+
+        {{-- modal area --}}
+        @include('modal.ourteam-modal')
 
     </div>
     <script type="module">
@@ -65,7 +72,7 @@
 
             autoHeight: true,
             slidesPerView: 3,
-            spaceBetween: 30,
+            spaceBetween: 10,
         });
     </script>
 </div>
