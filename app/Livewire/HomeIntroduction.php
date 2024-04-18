@@ -5,6 +5,8 @@ namespace App\Livewire;
 use App\Models\HomeCompanyObjective;
 use App\Models\HomePageIntroduction;
 use App\UpateImages;
+use App\UpdateImage;
+use App\UpdateImages;
 use App\UpdateText;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -13,7 +15,7 @@ use Livewire\WithFileUploads;
 class HomeIntroduction extends Component
 {
     use WithFileUploads;
-    use UpateImages;
+    use UpdateImage;
     use UpdateText;
 
     public $homeIntroSectionStatus = false;

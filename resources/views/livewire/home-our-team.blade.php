@@ -1,11 +1,14 @@
 <div>
-    <div class="bg-primary pb-5">
+    {{-- swiper  --}}
+    <link rel="stylesheet" href="{{ asset('assets/css/swiper-bundle.min.css') }}">
+
+    <div class="bg-primary pb-5 px-10">
         <div class="text-center font-bold text-2xl text-slate-800 text-white py-5">
             <h3>Our Team</h3>
         </div>
         <div class="mt-5">
             <!-- Slider main container -->
-            <div class="swiper px-20 w-full h-52">
+            <div class="swiper px-20 w-full h-52 ">
                 <!-- Additional required wrapper -->
                 <div class="swiper-wrapper">
                     <!-- Slides -->
@@ -15,7 +18,6 @@
                                  alt="our team image" wire:click='openModal({{ $item->id }})' />
                         </div>
                     @endforeach
-                    ...
                 </div>
                 <!-- If we need pagination -->
                 <div class="swiper-pagination"></div>
@@ -28,8 +30,8 @@
 
         <div class="text-white py-5 text-center">
             @if ($ourTeamDesStatus)
-                <input class="border border-gray-600 py-2 w-1/2 px-2 text-gray-700"
-                       wire:model='description' wire:keydown.enter='updateDes' />
+                <input class="border border-gray-600 py-2 w-1/2 px-2 text-gray-700" wire:model='description'
+                       wire:keydown.enter='updateDes' />
             @else
                 <p wire:click='openEditModeDes'>{{ $this->homeOurTeam()[0]->our_team_description }}</p>
             @endif
@@ -49,11 +51,11 @@
 
         {{-- modal area --}}
         @include('modal.ourteam-modal')
-
     </div>
-    <script type="module">
-        import Swiper from 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.mjs'
 
+    {{-- swiper  --}}
+    <script src="{{ asset('assets/js/swiper-bundle.min.js') }}"></script>
+    <script >
         const swiper = new Swiper('.swiper', {
             // Optional parameters
             direction: 'horizontal',
@@ -71,7 +73,7 @@
             },
 
             autoHeight: true,
-            slidesPerView: 3,
+            slidesPerView: 4,
             spaceBetween: 10,
         });
     </script>

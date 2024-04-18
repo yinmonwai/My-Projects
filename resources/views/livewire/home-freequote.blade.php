@@ -1,5 +1,5 @@
 <div>
-    <div class="w-full h-56 overflow-hidden mt-10 relative">
+    <div class="w-full h-56 overflow-hidden mt-10 relative" >
         <img class="w-full h-full object-cover"
              src="{{ asset('storage/' . $this->homeFreequote()->free_quote_image_path) }}" alt="freequote image " />
         <div class="w-full h-full absolute left-0 top-0 z-10 flex">
@@ -22,6 +22,9 @@
                 </div>
             </div>
         </div>
-        <div class="w-full h-full absolute left-0 top-0 bg-secondary opacity-70"></div>
+        <div class="w-full h-full absolute left-0 top-0 bg-secondary opacity-70" wire:click='openModal'></div>
     </div>
+
+    {{-- modal area --}}
+    {{-- @include('modal.home-freequote') --}}
 </div>

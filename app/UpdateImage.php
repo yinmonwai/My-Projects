@@ -2,11 +2,9 @@
 
 namespace App;
 
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Livewire\WithFileUploads;
 
-trait UpateImages
+trait UpdateImage
 {
     public function updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName)
     {

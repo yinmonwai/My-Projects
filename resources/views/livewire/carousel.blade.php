@@ -4,8 +4,8 @@
             <!-- Carousel wrapper -->
             <div class="relative h-56 overflow-hidden md:h-96">
                 @foreach ($this->carouselItems() as $item)
-                    <div class="hidden duration-200 ease-linear" data-carousel-item wire:key='{{ $item->id }}' wire:click='carouselItem({{ $item->id }})'>
-                        <div>
+                    <div class="hidden duration-200 ease-linear" data-carousel-item wire:key='{{ $item->id }}' wire:click='openModal({{ $item->id }})'  wire:ignore.self-start>
+                        <div class="w-full">
                             <img class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 "
                                  src="{{ asset('storage/' . $item->banner_image_path) }}"
                                  alt="carousel image {{ $item->id }}">
@@ -47,4 +47,6 @@
             </button>
         </div>
     </div>
+    {{-- modal area --}}
+    @include('modal.home-carousel-modal')
 </div>

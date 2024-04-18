@@ -13,6 +13,7 @@ class HomeFreequote extends Component
     public $descriptionStatus = false;
     public $id;
     public $description = '';
+    public $freequoteModalStatus = false;
 
     public function homeFreequote() {
         $freequote = ModelsHomeFreequote::first();
@@ -31,6 +32,11 @@ class HomeFreequote extends Component
         $columnName = 'free_quote_description';
         $this->updateText($updateText, $acceptModal, $columnName);
         $this->descriptionStatus = false;
+    }
+
+    public function openModal() {
+        dd(true);
+        $this->freequoteModalStatus = true;
     }
 
     public function render()

@@ -11,15 +11,6 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"
           integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
           crossorigin="anonymous" referrerpolicy="no-referrer" />
-    {{-- swiper  --}}
-    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
-
-    <style>
-        /* .swiper {
-            width: 1000px;
-            height: 200px;
-        } */
-    </style>
 
     @vite('resources/css/app.css')
 </head>
@@ -30,13 +21,12 @@
         <livewire:side-bar />
     </div>
     {{ $slot }}
-    <div class="fixed bottom-0 right-0 z-10">
+    {{-- <div class="fixed bottom-0 right-0 z-10">
         <livewire:edit-button />
-    </div>
+    </div> --}}
+
     {{-- flowbite js --}}
     <script src="{{ asset('assets/js/flowbite.min.js') }}"></script>
-    {{-- swiper js --}}
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </body>
 
 </html>

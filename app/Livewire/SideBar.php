@@ -3,11 +3,13 @@
 namespace App\Livewire;
 
 use App\Models\HomePageIntroduction;
+use App\UpdateImage;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use App\Models\BannerSection;
 use App\Models\HomeCompanyObjective;
 use App\UpateImages;
+use App\UpdateImages;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
@@ -16,7 +18,7 @@ use Illuminate\Support\Facades\Storage;
 class SideBar extends Component
 {
     use WithFileUploads;
-    use UpateImages;
+    use UpdateImage;
 
     #[Validate(['photos.*' => 'image|max:2048'])]
     public $photos = [];

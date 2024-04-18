@@ -4,6 +4,8 @@ namespace App\Livewire;
 
 use App\Models\HomePartaner;
 use App\UpateImages;
+use App\UpdateImage;
+use App\UpdateImages;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -11,7 +13,7 @@ use Livewire\WithFileUploads;
 class HomePartaners extends Component
 {
     use WithFileUploads;
-    use UpateImages;
+    use UpdateImage;
 
     public $partanersStatus = false;
     public $id;
