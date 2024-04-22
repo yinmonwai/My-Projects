@@ -21,9 +21,7 @@
         <livewire:side-bar />
     </div>
     {{ $slot }}
-    {{-- <div class="fixed bottom-0 right-0 z-10">
-        <livewire:edit-button />
-    </div> --}}
+    <livewire:footer />
 
     {{-- flowbite js --}}
     <script src="{{ asset('assets/js/flowbite.min.js') }}"></script>
