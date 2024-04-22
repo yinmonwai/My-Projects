@@ -9,6 +9,7 @@ use App\UpdateImage;
 use App\UpdateImages;
 use App\UpdateText;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -21,14 +22,12 @@ class HomeIntroduction extends Component
     public $homeIntroSectionStatus = false;
     public $homeCompanySectionStatus = false;
     public $introMainImage;
-    public $titleStatus = false;
-    public $desStatus = false;
     public $title = '';
     public $description = '';
     public $homeObjectiveId;
     public $companyImg;
-    public $companyObjectiveStatus = false;
     public $companyObjective = '';
+    public $homeIntroTextStatus = false;
 
     #[Computed]
     public function homepageIntroduction()
@@ -64,7 +63,7 @@ class HomeIntroduction extends Component
     {
     }
 
-    public function uploadImage()
+    public function ImageSave()
     {
         $newPhoto = $this->introMainImage;
         $oldPhoto = $this->homepageIntroduction()->intro_main_image_path;
@@ -76,66 +75,48 @@ class HomeIntroduction extends Component
         $this->dispatch('updateSuccess')->to(SuccessAlert::class);
     }
 
-    public function openTitleStatus()
-    {
-        $this->titleStatus = true;
+    public function openTextModal() {
+        $this->homeIntroTextStatus = true;
     }
 
-    public function updateTitle()
-    {
-        $updateText = $this->title;
-        $acceptModal = $this->homepageIntroduction();
-        $columnName = 'intro_title';
-        $this->updateText($updateText, $acceptModal, $columnName);
-        $this->titleStatus = false;
+    public function closeTextModal() {
+        $this->homeIntroTextStatus = false;
     }
 
-    public function openDes()
-    {
-        $this->desStatus = true;
+    public function save () {
+        $this->homepageIntroduction()->update([
+            'intro_title' => $this->title,
+            'intro_description' => $this->description,
+        ]);
+        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
     }
 
-    public function updateDescription()
-    {
-        $updateText = $this->description;
-        $acceptModal = $this->homepageIntroduction();
-        $columnName = 'intro_description';
-        $this->updateText($updateText, $acceptModal, $columnName);
-        $this->desStatus = false;
-    }
-
-    public function uploadObjImg($id) {
+    public function openObjModal($id) {
         $this->homeCompanySectionStatus = true;
         $this->homeObjectiveId  = $id;
+        $this->companyObjective = $this->companyObjectivesItem()->company_objective;
     }
 
-    public function closeCompanyObjModal() {
+    public function closeCompanyObjModal()
+    {
         $this->homeCompanySectionStatus = false;
     }
 
-    public function uploadObjectiveImg() {
+    public function saveCompanyObj()
+    {
         $newPhoto = $this->companyImg;
         $oldPhoto = $this->companyObjectivesItem()->company_obj_image_path;
         $imagePath = 'companyIntroImages';
         $acceptModal = $this->companyObjectivesItem();
         $columnName = 'company_obj_image_path';
+
         $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+        $acceptModal->update([
+            'company_objective' => $this->companyObjective
+        ]);
+
         $this->reset('companyImg');
         $this->dispatch('updateSuccess')->to(SuccessAlert::class);
-    }
-
-    public function editCompanyObjective($id) {
-        $this->companyObjectiveStatus = true;
-        $this->homeObjectiveId  = $id;
-        $this->companyObjective = $this->companyObjectivesItem()->company_objective;
-    }
-
-    public function updateCompanyObjective() {
-        $updateText = $this->companyObjective;
-        $acceptModal = $this->companyObjectivesItem();
-        $columnName = 'company_objective';
-        $this->updateText($updateText, $acceptModal, $columnName);
-        $this->companyObjectiveStatus = false;
     }
 
     public function mount()

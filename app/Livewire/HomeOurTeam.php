@@ -16,7 +16,7 @@ class HomeOurTeam extends Component
     use UpdateImage;
 
     public $id;
-    public $images;
+    public $images = [];
     public $ourTeamStatus = false;
     public $ourTeamDesStatus = false;
     public $description = '';
@@ -33,9 +33,9 @@ class HomeOurTeam extends Component
         return $homeOurteam;
     }
 
-    public function openModal($id) {
-        $this->id = $id;
+    public function openModal() {
         $this->ourTeamStatus = true;
+        $this->description = $this->homeOurTeam()[0]->our_team_description;
     }
 
     public function closeModal() {
@@ -46,27 +46,23 @@ class HomeOurTeam extends Component
 
     }
 
-    public function uploadImage() {
-        $newPhoto = $this->images;
-        $oldPhoto = $this->ourteamItem()->our_team_img_path;
-        $imagePath = 'ourTeamImages';
-        $acceptModal = $this->ourteamItem();
-        $columnName = 'our_team_img_path';
-        $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
-        $this->reset('images');
-        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
-    }
+    public function save() {
+        foreach ($this->images as $id => $image) {
+            $this->id = $id;
+            $newPhoto = $image;
+            $oldPhoto = $this->ourteamItem()->our_team_img_path;
+            $imagePath = 'ourTeamImages';
+            $acceptModal = $this->ourteamItem();
+            $columnName = 'our_team_img_path';
+            $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+        }
 
-    public function openEditModeDes() {
-        $this->ourTeamDesStatus = true;
-        $this->description = $this->homeOurTeam()[0]->our_team_description;
-    }
-
-    public function updateDes() {
-        ModelsHomeOurTeam::query()->update([
+       ModelsHomeOurTeam::query()->update([
             'our_team_description' => $this->description,
         ]);
-        $this->ourTeamDesStatus = false;
+
+        $this->reset('images');
+        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
     }
 
     public function render()

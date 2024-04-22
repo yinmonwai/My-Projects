@@ -17,7 +17,7 @@ class HomePartaners extends Component
 
     public $partanersStatus = false;
     public $id;
-    public $images;
+    public $images = [];
 
     #[Computed]
     public function homePartaners() {
@@ -31,8 +31,7 @@ class HomePartaners extends Component
         return $homePartaner;
     }
 
-    public function openModal($id) {
-        $this->id = $id;
+    public function openModal() {
         $this->partanersStatus = true;
     }
 
@@ -40,13 +39,16 @@ class HomePartaners extends Component
         $this->partanersStatus = false;
     }
 
-    public function uploadImage() {
-        $newPhoto = $this->images;
-        $oldPhoto = $this->homePartanersItem()->partaners_image_path;
-        $imagePath = 'logoImages';
-        $acceptModal = $this->homePartanersItem();
-        $columnName = 'partaners_image_path';
-        $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+    public function save() {
+        foreach ($this->images as $id => $image) {
+            $this->id = $id;
+            $newPhoto = $image;
+            $oldPhoto = $this->homePartanersItem()->partaners_image_path;
+            $imagePath = 'logoImages';
+            $acceptModal = $this->homePartanersItem();
+            $columnName = 'partaners_image_path';
+            $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+        }
         $this->reset('images');
         $this->dispatch('updateSuccess')->to(SuccessAlert::class);
     }

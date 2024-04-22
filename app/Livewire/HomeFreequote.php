@@ -3,16 +3,19 @@
 namespace App\Livewire;
 
 use App\Models\HomeFreequote as ModelsHomeFreequote;
+use App\UpdateImage;
 use App\UpdateText;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class HomeFreequote extends Component
 {
-    use UpdateText;
+    use WithFileUploads;
+    use UpdateImage;
 
-    public $descriptionStatus = false;
     public $id;
     public $description = '';
+    public $images;
     public $freequoteModalStatus = false;
 
     public function homeFreequote() {
@@ -20,23 +23,33 @@ class HomeFreequote extends Component
         return $freequote;
     }
 
-    public function openEditModeDes($id) {
-        $this->id = $id;
-        $this->descriptionStatus = true;
+    public function openModal() {
+        $this->freequoteModalStatus = true;
         $this->description = $this->homeFreequote()->free_quote_description;
     }
 
-    public function updateDescription() {
-         $updateText = $this->description;
-        $acceptModal = $this->homeFreequote();
-        $columnName = 'free_quote_description';
-        $this->updateText($updateText, $acceptModal, $columnName);
-        $this->descriptionStatus = false;
+    public function closeModal() {
+        $this->freequoteModalStatus = false;
     }
 
-    public function openModal() {
-        dd(true);
-        $this->freequoteModalStatus = true;
+    public function choosePhoto() {
+
+    }
+
+    public function save() {
+        $newPhoto = $this->images;
+        $oldPhoto = $this->homeFreequote()->free_quote_image_path;
+        $imagePath = 'freequotes';
+        $acceptModal = $this->homeFreequote();
+        $columnName = 'free_quote_image_path';
+
+        $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+        $acceptModal->update([
+            'free_quote_description' => $this->description
+        ]);
+
+        $this->reset('images');
+        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
     }
 
     public function render()

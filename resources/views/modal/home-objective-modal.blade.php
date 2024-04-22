@@ -25,17 +25,21 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
-                    <div class="py-5">
+                    <div class="px-5 py-3">
                         <div class="relative">
                             <div class="flex justify-center">
                                 @if ($this->companyObjectivesItem() && isset($companyImg))
-                                    <img class="rounded-lg w-80" src="{{ $companyImg->temporaryUrl() }}"
+                                    <img class="rounded-lg w-full" src="{{ $companyImg->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
                                     @if ($this->companyObjectivesItem()->company_obj_image_path)
-                                        <img class="rounded-lg w-80"
+                                        <img class="rounded-lg w-full"
                                              src="{{ asset('storage/' . $this->companyObjectivesItem()->company_obj_image_path) }}"
                                              alt="Carousel's image {{ $this->companyObjectivesItem()->id }}" />
+                                    @else
+                                         <img class="rounded-lg w-full"
+                                             src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                                             alt="default image" />
                                     @endif
                                 @endif
                             </div>
@@ -52,15 +56,17 @@
                                        wire:model='companyImg' accept="image/*" wire:change='choosePhoto' />
                             </div>
                             <div
-                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-80 h-full bg-black opacity-50 rounded-lg">
+                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
                             </div>
                         </div>
+                        <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mt-3"
+                                   type="text" wire:model='companyObjective' />
                     </div>
                 </div>
                 <!-- Modal footer -->
                 <div class="flex justify-end items-center p-4 md:p-5 border-t border-gray-200 rounded-b">
                     <button class="text-white bg-primary hover:bg-primary focus:ring-4 focus:outline-none focus:ring-primary font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-                            type="button" wire:click='uploadObjectiveImg'>Upload</button>
+                            type="button" wire:click='saveCompanyObj'>Save</button>
                 </div>
             </div>
         </div>

@@ -11,11 +11,10 @@ class HomeAboutus extends Component
 {
     use UpdateText;
 
-    public $titleStatus = false;
-    public $title = '';
     public $id;
-    public $desStatus = false;
+    public $title = '';
     public $description = '';
+    public $homeAboutusStatus = false;
 
     public $iconsClass = [
         'fa-solid fa-user ',
@@ -37,41 +36,23 @@ class HomeAboutus extends Component
         return $homeAboutus;
     }
 
-    public function updateTitle()
-    {
-        $updateText = $this->title;
-        $acceptModal = $this->aboutusItem();
-        $columnName = 'aboutus_title';
-        $this->updateText($updateText, $acceptModal, $columnName);
-        $this->titleStatus = false;
-    }
-
-
-    public function openEditModeTitle($id)
-    {
-        $this->titleStatus = true;
+    public function openModal($id) {
         $this->id = $id;
+        $this->homeAboutusStatus = true;
         $this->title = $this->aboutusItem()->aboutus_title;
-    }
-
-    public function openEditModeDes($id)
-    {
-        $this->desStatus = true;
-        $this->id = $id;
         $this->description = $this->aboutusItem()->aboutus_descrption;
     }
 
-    public function updateDes()
-    {
-        $updateText = $this->description;
-        $acceptModal = $this->aboutusItem();
-        $columnName = 'aboutus_descrption';
-        $this->updateText($updateText, $acceptModal, $columnName);
-        $this->desStatus = false;
+    public function closeModal() {
+        $this->homeAboutusStatus = false;
     }
 
-    public function mount()
-    {
+    public function save() {
+        $this->aboutusItem()->update([
+            'aboutus_title' => $this->title,
+            'aboutus_descrption' => $this->description,
+        ]);
+        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
     }
 
     public function render()

@@ -1,23 +1,35 @@
 <div>
-    <div class="w-full h-80 bg-primary mt-10 pb-5">
+    <div class="w-full h-80 bg-primary mt-10 pb-5 relative">
         <div class="relative w-full" id="controls-carousel" data-carousel="static">
             <!-- Carousel wrapper -->
             <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
                 @foreach ($this->clientsReview() as $item)
-                    <div class="hidden duration-700 ease-in-out" data-carousel-item wire:ignore.self>
+                    <div class="absolute right-16 top-5 z-30 text-primary">
+                        <button class="bg-secondary  w-10 h-10 flex justify-center items-center rounded-lg text-white focus:ring-seconbg-secondary"
+                                type="button" wire:click='openModal({{ $item->id }})'>
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                 stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="hidden duration-700 ease-in-out" data-carousel-item wire:ignore.self-start>
                         <div class="flex justify-center items-center w-full h-full mt-20 pb-10">
-                            <img class=" block w-20" src="{{ asset('storage/' . $item->client_image_path) }}"
-                                 alt="client review image" wire:click='openModal({{ $item->id }})' />
+                            @if ($item->client_image_path)
+                                <img class=" block w-20 h-20 rounded-full"
+                                     src="{{ asset('storage/' . $item->client_image_path) }}"
+                                     alt="client review image" />
+                            @else
+                                <img class=" block w-20 h-20 rounded-full"
+                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default" />
+                            @endif
                             <div
                                  class="w-[40rem] h-44 bg-secondary absolute left-[33%]
                                  top-0  rounded-lg p-5 flex  justify-center text-white italic mt-5">
                                 <div>
-                                    @if ($reviewStatus)
-                                        <textarea class="border border-gray-600 inline-block py-2 text-gray-800 w-[35rem] italic px-2 mx-4 rounded-lg focus:ring-primary focus:border focus:border-primary  "
-                                               wire:model='review' wire:keydown.enter='updateClientReview' rows="5" cols="10"></textarea>
-                                    @else
-                                        <span class="mt-5 block" wire:click='openClientReview({{ $item->id }})'> {{ $item->client_review }}</span>
-                                    @endif
+                                    <span class="mt-5 block">
+                                        {{ $item->client_review }}</span>
                                 </div>
                                 <div class="absolute left-5 -bottom-[0.9rem]">
                                     <i class="fa-solid fa-play rotate-180 text-xl text-secondary"></i>
@@ -25,30 +37,14 @@
                             </div>
 
                             <div class="text-white ms-6 ">
-                                @if ($clientnameStatus)
-                                    <input class="border border-gray-600 inline-block py-2 text-xl font-bold text-gray-800 w-1/3 px-2 mx-4"
-                                           wire:model='clientName' wire:keydown.enter='updateClientname' />
-                                @else
-                                    <span class="text-xl font-bold"
-                                          wire:click='openEditClientname({{ $item->id }})'>{{ $item->client_name }}
-                                        - </span>
-                                @endif
-                                @if ($companynameStatus)
-                                    <input class="border border-gray-600 inline-block py-2 text-xl font-bold text-gray-800 w-1/3  px-2 mx-4"
-                                           wire:model='companyName' wire:keydown.enter='updateCompanyname' />
-                                @else
-                                    <span class="text-xl font-bold"
-                                          wire:click='openEditCompanyname({{ $item->id }})'>{{ $item->client_company_name }}
-                                    </span>
-                                @endif
-                                @if ($clientPositionStatus)
-                                    <input class="border border-gray-600 inline-block py-2 text-xl font-bold text-gray-800 w-1/3  px-2 mx-4"
-                                           wire:model='clientPositions' wire:keydown.enter='updateClientPositions' />
-                                @else
-                                    <span class="text-xl font-bold"
-                                          wire:click='openEditClientpositions({{ $item->id }})'>
-                                        {{ $item->client_positions }}</span>
-                                @endif
+                                <span class="text-xl font-bold">{{ $item->client_name }}
+                                    - </span>
+
+                                <span class="text-xl font-bold">{{ $item->client_company_name }}
+                                </span>
+
+                                <span class="text-xl font-bold">
+                                    {{ $item->client_positions }}</span>
                             </div>
                         </div>
 

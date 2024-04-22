@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('home_company_objectives', function (Blueprint $table) {
             $table->id();
-            $table->string('company_obj_image_path');
-            $table->string('company_objective');
+            $table->string('company_obj_image_path')->nullable();
+            $table->string('company_objective')->nullable();
             $table->timestamps();
         });
     }

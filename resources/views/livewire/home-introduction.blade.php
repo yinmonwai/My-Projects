@@ -1,49 +1,73 @@
 <div>
     <div class="w-full flex relative">
-        <div class="w-1/2">
-            <img class="w-full h-[40rem]"
-                 src="{{ asset('storage/' . $this->homepageIntroduction()->intro_main_image_path) }}"
-                 alt="intro section image" wire:click='openModal' />
+        <div class="w-1/2 relative">
+            @if ($this->homePageIntroduction()->intro_main_image_path)
+                <img class="w-full h-[45rem]"
+                     src="{{ asset('storage/' . $this->homepageIntroduction()->intro_main_image_path) }}"
+                     alt="intro section image" />
+            @else
+                <img class="w-full h-[45rem]"
+                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
+            @endif
+            <div class="absolute right-5 top-5 z-30 text-primary">
+                <button class="bg-primary  w-10 h-10 flex justify-center items-center rounded-lg text-white focus:ring-primary"
+                        type="button" wire:click='openModal'>
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                         stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                    </svg>
+                </button>
+            </div>
         </div>
-        <div class="w-1/2 flex justify-center mt-10">
+        <div class="w-1/2 flex justify-center mt-10 relative">
             <div class="w-96">
-                @if ($titleStatus)
-                    <input class="border border-gray-600 py-2 text-2xl font-bold text-slate-800 w-full px-2"
-                           wire:model='title' wire:keydown.enter='updateTitle' />
-                @else
-                    <h3 class="text-slate-800 font-bold text-2xl my-3" wire:click='openTitleStatus'> {{ $title }}
-                    </h3>
-                @endif
-
-                @if ($desStatus)
-                    <textarea class="border border-gray-600 py-2  text-slate-800 w-full px-2" wire:model='description'
-                              wire:keydown.enter='updateDescription' rows="5" cols="10"></textarea>
-                @else
-                    <h3 class="text-slate-800" wire:click='openDes'>{{ $description }}</h3>
-                @endif
-
+                <h3 class="text-slate-800 font-bold text-2xl my-3" wire:click='openTitleStatus'>
+                    {{ $this->homepageIntroduction()->intro_title }}
+                </h3>
+                <h3 class="text-slate-800">{{ $this->homepageIntroduction()->intro_description }}</h3>
                 <div class="w-14 h-1 bg-secondary my-3"></div>
+                <div class="absolute right-16 -top-5  z-30 text-primary">
+                    <button class="bg-transparent border border-primary w-10 h-10 flex justify-center items-center rounded-lg hover:bg-primary hover:text-white"
+                            type="button" wire:click='openTextModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
         <div class="absolute left-1/2 top-1/3 -translate-x-1/2 translate-y-20 z-10">
             <div class="flex">
                 @foreach ($this->homepageObjective() as $obj)
-                    <div class="w-72 h-72  mx-10 relative mt-10">
-                        <img class="w-full h-full rounded-lg"
-                             src="{{ asset('storage/' . $obj->company_obj_image_path) }}" alt="objective image path" />
+                    <div class="w-80 h-64  mx-5 relative mt-10">
+                        @if ($obj->company_obj_image_path)
+                            <img class="w-full h-full rounded-lg"
+                                src="{{ asset('storage/' . $obj->company_obj_image_path) }}" alt="objective image path" />
+                        @else
+                             <img class="w-full h-full rounded-lg"
+                                    src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                                    alt="default image">
+                        @endif
                         <div class="absolute left-0 top-1/2 -translate-y-1/2 z-10 px-3">
                             <span class="text-white text-2xl font-bold">0{{ $obj->id }}</span>
-
-                            @if ($companyObjectiveStatus && $homeObjectiveId == $obj->id)
-                                <input class="border border-gray-600 py-2 text-md text-slate-800 w-full px-2"
-                                       wire:model='companyObjective' wire:keydown.enter='updateCompanyObjective' />
-                            @else
-                                <p class="text-white text-md" wire:click='editCompanyObjective({{ $obj->id }})'>
-                                    {{ $obj->company_objective }}</p>
-                            @endif
+                            <p class="text-white text-md" wire:click='editCompanyObjective({{ $obj->id }})'>
+                                {{ $obj->company_objective }}</p>
                         </div>
-                        <div class="w-full h-full absolute left-0 top-0 rounded-lg bg-secondary opacity-50"
-                             wire:click='uploadObjImg({{ $obj->id }})'></div>
+                        <div class="w-full h-full absolute left-0 top-0 rounded-lg bg-secondary opacity-50"></div>
+
+                        <div class="absolute right-5 top-5 z-30 text-primary">
+                            <button class="bg-primary  w-10 h-10 flex justify-center items-center rounded-lg text-white focus:ring-primary"
+                                    type="button" wire:click='openObjModal({{ $obj->id }})'>
+                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -53,4 +77,5 @@
     {{-- modal section --}}
     @include('modal.home-introduction-modal')
     @include('modal.home-objective-modal')
+    @include('modal.home-intro-text-modal')
 </div>

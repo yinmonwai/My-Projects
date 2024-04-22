@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('intro_main_image_path')->nullable();
             $table->string('intro_title')->nullable();
-            $table->string('intro_description')->nullable();
+            $table->longText('intro_description')->nullable();
             $table->timestamps();
         });
     }

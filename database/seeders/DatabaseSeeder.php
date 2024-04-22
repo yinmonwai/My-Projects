@@ -29,15 +29,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $image1 = "bannerImages/banner1.jpg";
-        $image2 = "bannerImages/banner2.jpg";
-        $image3 = "bannerImages/banner3.jpg";
-
         $bannerDatas = [
             "imagePath" => [
-                $image1,
-                $image2,
-                $image3,
+               null, null, null
             ],
             "description" => [
                 "Business and Finicial Services 1",
@@ -58,16 +52,14 @@ class DatabaseSeeder extends Seeder
         }
 
         HomePageIntroduction::create([
-            'intro_main_image_path' => 'companyIntroImages/building.jpg',
+            'intro_main_image_path' => null,
             'intro_title' => 'We’re a group of professional money planner',
             'intro_description' => 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aenean eu leo quam. Pellentesque ornare sem lacinia quam. Nulla vitae elit libero, a pharetra.'
         ]);
 
         $homeCompanyInfos = [
             'imagePath' => [
-                'companyIntroImages/sub_img_1.jpg',
-                'companyIntroImages/sub_img_2.jpg',
-                'companyIntroImages/sub_img_3.jpg',
+               null, null, null,
             ],
             'description' => [
                 'We are group of professional money planner',
@@ -104,17 +96,13 @@ class DatabaseSeeder extends Seeder
         }
 
         HomeFreequote::create([
-            'free_quote_image_path' => 'freequotes/freequotes.avif',
+            'free_quote_image_path' => null,
             "free_quote_description" => 'Lorem Ipsum is simply dummy text of the printing Lorem Ipsum is simply'
         ]);
 
         $homeOurTeam = [
             'our_team_img_path' => [
-                'ourTeamImages/team1.jpg',
-                'ourTeamImages/team2.jpg',
-                'ourTeamImages/team3.jpg',
-                'ourTeamImages/team4.jpg',
-                'ourTeamImages/team5.jpg',
+               null, null, null, null
             ],
             'our_team_description' => [
                 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
@@ -133,7 +121,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $logos = [
-            'logoImages/logo1.png', 'logoImages/logo2.png', 'logoImages/logo3.png', 'logoImages/logo4.png', 'logoImages/logo5.png', 'logoImages/logo6.png'
+            null, null, null, null, null, null,
         ];
 
         foreach ($logos as $key => $value) {
@@ -145,7 +133,7 @@ class DatabaseSeeder extends Seeder
        ModelsClientsReview::create([
         'client_name' => 'Rebecca Garza',
         'client_company_name' =>'Villo steels',
-        'client_image_path' => 'clientsReview/client1.png',
+        'client_image_path' => null,
         'client_positions' => 'CEO',
         'client_review' => 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur',
         'client_ratings' => 5,
