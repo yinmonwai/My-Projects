@@ -15,9 +15,11 @@ class HomePartaners extends Component
     use WithFileUploads;
     use UpdateImage;
 
-    public $partanersStatus = false;
+    public $partanersUpdateStatus = false;
+    public $partanersCreateStatus = false;
     public $id;
     public $images = [];
+    public $createImages;
 
     #[Computed]
     public function homePartaners() {
@@ -32,14 +34,14 @@ class HomePartaners extends Component
     }
 
     public function openModal() {
-        $this->partanersStatus = true;
+        $this->partanersUpdateStatus = true;
     }
 
     public function closeModal() {
-        $this->partanersStatus = false;
+        $this->partanersUpdateStatus = false;
     }
 
-    public function save() {
+    public function update() {
         foreach ($this->images as $id => $image) {
             $this->id = $id;
             $newPhoto = $image;
@@ -55,6 +57,30 @@ class HomePartaners extends Component
 
     public function choosePhoto() {
 
+    }
+
+    public function createPartaners() {
+        $this->partanersCreateStatus = true;
+    }
+
+    public function closeCreateModal() {
+        $this->partanersCreateStatus = false;
+    }
+
+    public function save() {
+        if (isset($this->createImages)) {
+            $hashName = uniqid() . $this->createImages->hashName();
+            $this->createImages->storeAs('public/logoImages', $hashName);
+        }
+        HomePartaner::create([
+            'partaners_image_path' => 'logoImages/' . $hashName
+        ]);
+        $this->reset('createImages');
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
+    public function deletePartaners($id) {
+        HomePartaner::findOrFail($id)->delete();
     }
 
     public function render()

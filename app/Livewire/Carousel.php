@@ -17,10 +17,13 @@ class Carousel extends Component
     use UpdateText;
 
     public $buttonLabel = "Learn More";
-    public $carouselStatus = false;
+    public $carouselUpdateStatus = false;
+    public $carouselCreateStatus = false;
     public $id;
     public $images;
     public $bannerDescription = '';
+    public $createImages;
+    public $createBannerDescription = '';
 
     #[Computed]
     public function carouselItems()
@@ -39,12 +42,11 @@ class Carousel extends Component
     public function openModal($id)
     {
         $this->id = $id;
-        $this->carouselStatus = true;
+        $this->carouselUpdateStatus = true;
         $this->bannerDescription = $this->carouselItem()->banner_description;
     }
 
-    #[On('save')]
-    public function save()
+    public function update()
     {
         $newPhoto = $this->images;
         $oldPhoto = $this->carouselItem()->banner_image_path;
@@ -58,8 +60,7 @@ class Carousel extends Component
             'banner_description' => $this->bannerDescription,
         ]);
 
-        $this->reset('images');
-        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
+        redirect()->route('page@home');
     }
 
     public function choosePhoto()
@@ -68,7 +69,32 @@ class Carousel extends Component
 
     public function closeModal()
     {
-        $this->carouselStatus = false;
+        $this->carouselUpdateStatus = false;
+    }
+
+    public function createBanner() {
+        $this->carouselCreateStatus = true;
+    }
+
+    public function closeCreateModal() {
+        $this->carouselCreateStatus = false;
+    }
+
+    public function save() {
+        if (isset($this->createImages)) {
+            $hashName = uniqid() . $this->createImages->hashName();
+            $this->createImages->storeAs('public/bannerImages', $hashName);
+        }
+        BannerSection::create([
+            'banner_image_path'  => 'bannerImages/' . $hashName,
+            'banner_description' => $this->createBannerDescription,
+        ]);
+        redirect()->route('page@home');
+    }
+
+    public function deleteBanner($id) {
+        BannerSection::findOrFail($id)->delete();
+        redirect()->route('page@home');
     }
 
     public function render()

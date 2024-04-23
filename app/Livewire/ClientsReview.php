@@ -17,7 +17,8 @@ class ClientsReview extends Component
     use UpdateText;
     use UpdateImage;
 
-    public $clientReviewStatus = false;
+    public $clientReviewUpdateStatus = false;
+    public $clientReviewCreateStatus = false;
     public $id;
     public $images;
     public $clientName = '';
@@ -25,6 +26,12 @@ class ClientsReview extends Component
     public $clientPositions = '';
     public $review = '';
     public $rating;
+    public $createImages;
+    public $createClientName = '';
+    public $createCompanyName = '';
+    public $createClientPositions = '';
+    public $createReview = '';
+    public $createRating = '1';
 
     #[Computed]
     public function clientsReview()
@@ -43,7 +50,7 @@ class ClientsReview extends Component
     public function openModal($id)
     {
         $this->id = $id;
-        $this->clientReviewStatus = true;
+        $this->clientReviewUpdateStatus = true;
         $this->clientName = $this->clientReviewItem()->client_name;
         $this->companyName = $this->clientReviewItem()->client_company_name;
         $this->clientPositions = $this->clientReviewItem()->client_positions;
@@ -53,14 +60,14 @@ class ClientsReview extends Component
 
     public function closeModal()
     {
-        $this->clientReviewStatus = false;
+        $this->clientReviewUpdateStatus = false;
     }
 
     public function choosePhoto()
     {
     }
 
-    public function save()
+    public function update()
     {
         $newPhoto = $this->images;
         $oldPhoto = $this->clientReviewItem()->client_image_path;
@@ -68,7 +75,7 @@ class ClientsReview extends Component
         $acceptModal = $this->clientReviewItem();
         $columnName = 'client_image_path';
         $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
-        
+
         $acceptModal->update([
             'client_name' => $this->clientName,
             'client_company_name' => $this->companyName,
@@ -77,8 +84,37 @@ class ClientsReview extends Component
             'client_ratings' => $this->rating,
         ]);
 
-        $this->reset('images');
-        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
+        redirect()->route('page@home');
+    }
+
+    public function createClientReview() {
+        $this->clientReviewCreateStatus = true;
+    }
+
+    public function closeCreateModal() {
+        $this->clientReviewCreateStatus = false;
+    }
+
+    public function save() {
+        if (isset($this->createImages)) {
+            $hashName = uniqid() . $this->createImages->hashName();
+            $this->createImages->storeAs('public/clientsReview', $hashName);
+        }
+
+        ModelsClientsReview::create([
+            'client_image_path' => 'clientsReview/' . $hashName,
+            'client_name' => $this->createClientName,
+            'client_company_name' => $this->createCompanyName,
+            'client_positions' => $this->createClientPositions,
+            'client_review' => $this->createReview,
+            'client_ratings' => $this->createRating,
+        ]);
+        redirect()->route('page@home');
+    }
+
+    public function deleteClientReview($id) {
+        ModelsClientsReview::findOrFail($id)->delete();
+        redirect()->route('page@home');
     }
 
     public function render()

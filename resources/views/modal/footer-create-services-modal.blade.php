@@ -2,7 +2,7 @@
 @if ($footerServicesCreateStatus)
     <div class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 max-h-full bg-[rgba(0,0,0,0.4)]"
          aria-hidden="true" tabindex="-1">
-        <div class="relative p-4 w-full max-w-2xl max-h-full left-1/2 -translate-x-1/2">
+        <div class="relative p-4 w-full max-w-lg max-h-full left-1/2 -translate-x-1/2">
             <!-- Modal content -->
             <div class="relative bg-white rounded-lg shadow">
                 <!-- Modal header -->
@@ -29,7 +29,7 @@
                         @for ($i = 0; $i < $number; $i++)
                             <div class="w-full flex items-center my-3">
                                 <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mx-2 "
-                                       type="text" wire:model='serviceName.{{ $i+1 }}' placeholder="Question" />
+                                       type="text" wire:model='serviceName.{{ $i+1 }}' placeholder="Service name" />
                                 @if ($i == 0)
                                     <button class=" mx-2 bg-transparent hover:bg-primary border border-primary hover:text-white rounded-md p-2"
                                             type="button" wire:click='increaseInput'>

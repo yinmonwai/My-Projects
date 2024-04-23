@@ -10,7 +10,7 @@
                      src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
             @endif
             <div class="absolute right-5 top-5 z-30 text-primary">
-                <button class="bg-primary  w-10 h-10 flex justify-center items-center rounded-lg text-white focus:ring-primary"
+                <button class="bg-secondary  w-10 h-10 flex justify-center items-center rounded-lg text-white focus:ring-seconbg-secondary"
                         type="button" wire:click='openModal'>
                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">

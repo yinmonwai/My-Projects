@@ -2,10 +2,86 @@
 
 namespace App\Livewire;
 
+use App\Models\HomeCompanyContactInfo;
+use App\UpdateImage;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class NavigationBar extends Component
 {
+    use WithFileUploads;
+    use UpdateImage;
+
+    public $updateImageStatus = false;
+    public $updatePhoneStatus = false;
+    public $updateWorkingHourStatus = false;
+    public $createImages;
+    public $phoneNumber = '';
+    public $workingHour = '';
+
+    #[Computed]
+    public function companyContactInfo() {
+        $info = HomeCompanyContactInfo::first();
+        return $info;
+    }
+
+    public function updateImageModal() {
+        $this->updateImageStatus = true;
+    }
+
+    public function closeUpdateImageModal() {
+        $this->updateImageStatus = false;
+    }
+
+    public function saveImage() {
+        $newPhoto = $this->createImages;
+        $oldPhoto = $this->companyContactInfo()->company_logo;
+        $imagePath = 'companyLogo';
+        $acceptModal = $this->companyContactInfo();
+        $columnName = 'company_logo';
+
+        $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+        $this->reset('createImages');
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
+    public function choosePhoto() {
+
+    }
+
+    public function updatePhoneModal() {
+        $this->updatePhoneStatus = true;
+        $this->phoneNumber = $this->companyContactInfo()->phone_number;
+    }
+
+    public function closeUpdatePhoneModal() {
+        $this->updatePhoneStatus = false;
+    }
+
+    public function savePhonenumber() {
+        $this->companyContactInfo()->update([
+            'phone_number' => $this->phoneNumber,
+        ]);
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
+    public function updateWorkingHourModal() {
+        $this->updateWorkingHourStatus = true;
+        $this->workingHour = $this->companyContactInfo()->working_hour;
+    }
+
+    public function closeUpdateWorkingHourModal() {
+        $this->updateWorkingHourStatus = false;
+    }
+
+    public function saveWorkingHour() {
+        $this->companyContactInfo()->update([
+            'working_hour' => $this->workingHour
+        ]);
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
     public function render()
     {
         return view('livewire.navigation-bar');

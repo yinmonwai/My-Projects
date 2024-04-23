@@ -3,14 +3,17 @@
 namespace Database\Seeders;
 
 use App\Livewire\ClientsReview;
+use App\Models\Aboutus;
 use App\Models\BannerSection;
 use App\Models\ClientsReview as ModelsClientsReview;
 use App\Models\HomeAboutus;
+use App\Models\HomeCompanyContactInfo;
 use App\Models\HomeCompanyObjective;
 use App\Models\HomeFreequote;
 use App\Models\HomeOurTeam;
 use App\Models\HomePageIntroduction;
 use App\Models\HomePartaner;
+use App\Models\PartanersAndAssociations;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -34,9 +37,7 @@ class DatabaseSeeder extends Seeder
                null, null, null
             ],
             "description" => [
-                "Business and Finicial Services 1",
-                "Business and Finicial Services 2",
-                "Business and Finicial Services 3"
+                null ,null, null
 
             ]
         ];
@@ -53,8 +54,8 @@ class DatabaseSeeder extends Seeder
 
         HomePageIntroduction::create([
             'intro_main_image_path' => null,
-            'intro_title' => 'We’re a group of professional money planner',
-            'intro_description' => 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aenean eu leo quam. Pellentesque ornare sem lacinia quam. Nulla vitae elit libero, a pharetra.'
+            'intro_title' =>  null,
+            'intro_description' => null,
         ]);
 
         $homeCompanyInfos = [
@@ -62,9 +63,7 @@ class DatabaseSeeder extends Seeder
                null, null, null,
             ],
             'description' => [
-                'We are group of professional money planner',
-                'We are group of professional money planner',
-                'We are group of professional money planner'
+                null, null, null
             ]
         ];
 
@@ -77,14 +76,10 @@ class DatabaseSeeder extends Seeder
 
         $homeAboutus = [
             'title' => [
-                'Ligula Nibh Ridiculus',
-                'Ligula Nibh Ridiculus',
-                'Ligula Nibh Ridiculus',
+                null, null, null,
             ],
             'description' => [
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.'
+               null , null , null
             ]
         ];
 
@@ -97,19 +92,16 @@ class DatabaseSeeder extends Seeder
 
         HomeFreequote::create([
             'free_quote_image_path' => null,
-            "free_quote_description" => 'Lorem Ipsum is simply dummy text of the printing Lorem Ipsum is simply'
+            "free_quote_description" => null,
         ]);
 
         $homeOurTeam = [
             'our_team_img_path' => [
-               null, null, null, null
+               null, null, null, null, null , null
             ],
             'our_team_description' => [
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
-                'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur.',
+                null, null, null, null, null, null
+
             ]
         ];
 
@@ -131,12 +123,34 @@ class DatabaseSeeder extends Seeder
         }
 
        ModelsClientsReview::create([
-        'client_name' => 'Rebecca Garza',
-        'client_company_name' =>'Villo steels',
+        'client_name' =>  null,
+        'client_company_name' => null,
         'client_image_path' => null,
-        'client_positions' => 'CEO',
-        'client_review' => 'Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus etmagnis dis parturie nt montes, nascetur',
-        'client_ratings' => 5,
+        'client_positions' => null,
+        'client_review' => null,
+        'client_ratings' =>  null,
        ]);
+
+        HomeCompanyContactInfo::create([
+            'phone_number' => null,
+            'working_hour' => null,
+            'company_logo' => null,
+        ]);
+
+        Aboutus::create([
+            'intro_image_path' => null,
+            'company_history_description' => null,
+            'title_1' => null,
+            'description_1' => null,
+            'title_2' => null,
+            'description_2' => null,
+            'title_3' => null,
+            'description_3' => null,
+        ]);
+
+        PartanersAndAssociations::create([
+            'main_image_path' => null,
+            'partaners_description' => null,
+        ]);
     }
 }

@@ -1,0 +1,191 @@
+<div>
+    <div class="w-full h-52 relative">
+        @if ($this->aboutus()?->main_image_path)
+            <img class="w-full h-full object-cover" src="{{ asset('storage/' . $this->aboutus?->main_image_path) }}"
+                 alt="image path" />
+        @else
+            <img class="w-full h-full object-cover" src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                 alt="default image" />
+        @endif
+        <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
+        <div class="absolute left-1/2 top-1/2  z-10 -translate-x-1/2 -translate-y-1/2">
+            <h1 class="text-2xl text-white font-bold italic">About us</h1>
+        </div>
+        <div class="absolute right-16 top-5 z-30 text-white">
+            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                    wire:click='updateImageModal'>
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="w-full flex relative">
+        <div class="w-1/2">
+            <div class="mx-10 mt-10">
+                @if ($this->aboutus()?->intro_image_path)
+                    <img src="{{ asset('storage/' . $this->aboutus()?->intro_image_path) }}" alt="intro image path" />
+                @else
+                    <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
+                @endif
+            </div>
+        </div>
+        <div class="w-1/2 flex justify-center">
+            <div class="w-80 mt-20">
+                <h1 class="text-xl font-bold">Our Company History</h1>
+                <div class="w-14 h-1 bg-secondary my-3"></div>
+                @if ($this->aboutus()?->company_history_description)
+                    <p class="my-5">
+                        {{ $this->aboutus()?->company_history_description }}
+                    </p>
+                @else
+                    <p class="my-5">
+                        Company history is not added
+                    </p>
+                @endif
+            </div>
+        </div>
+
+        <div class="absolute right-16 top-5 z-30 text-white">
+            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                    wire:click='updateHistoryModal'>
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="mt-10">
+        <div class="text-center font-bold text-2xl my-5">
+            <h1>Our Mission</h1>
+            <div class="w-full flex justify-center">
+                <div class="w-14 h-1 bg-secondary my-3"></div>
+            </div>
+        </div>
+        <div class="flex w-full justify-center">
+            <div class="w-1/3 my-3 flex ms-20 relative">
+                <div class="my-3 mx-3">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                         stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                    </svg>
+                </div>
+                <div class=" w-60 mx-3">
+                    @if ($this->aboutus()?->title_1)
+                        <h3 class="text-lg font-bold my-3">{{ $this->aboutus()?->title_1 }}</h3>
+                    @else
+                        <h3 class="text-lg font-bold my-3">Title 1 is not added</h3>
+                    @endif
+
+                    @if ($this->aboutus()?->description_1)
+                        <p>
+                            {{ $this->aboutus()?->description_1 }}
+                        </p>
+                    @else
+                        <p>
+                            Description 1 is not added
+                        </p>
+                    @endif
+                </div>
+                <div class="absolute right-16 -top-5 z-30 text-white">
+                    <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                            wire:click='firstMissionModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-1/3 my-3 flex ms-20 relative">
+                <div class="my-3 mx-3">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                         stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672Zm-7.518-.267A8.25 8.25 0 1 1 20.25 10.5M8.288 14.212A5.25 5.25 0 1 1 17.25 10.5" />
+                    </svg>
+                </div>
+                <div class=" w-60 mx-3">
+                    @if ($this->aboutus()?->title_2)
+                        <h3 class="text-lg font-bold my-3">{{ $this->aboutus()?->title_2 }}</h3>
+                    @else
+                        <h3 class="text-lg font-bold my-3">Title 2 is not added</h3>
+                    @endif
+
+                    @if ($this->aboutus()?->description_2)
+                        <p>
+                            {{ $this->aboutus()?->description_2 }}
+                        </p>
+                    @else
+                        <p>
+                            Description 2 is not added
+                        </p>
+                    @endif
+                </div>
+                <div class="absolute right-16 -top-5 z-30 text-white">
+                    <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                            wire:click='secondMissionModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="w-1/3 my-3 flex ms-20 relative">
+                <div class="my-3 mx-3">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                         stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+                    </svg>
+                </div>
+                <div class=" w-60 mx-3">
+                    @if ($this->aboutus()?->title_3)
+                        <h3 class="text-lg font-bold my-3">{{ $this->aboutus()?->title_3 }}</h3>
+                    @else
+                        <h3 class="text-lg font-bold my-3">Title 1 is not added</h3>
+                    @endif
+
+                    @if ($this->aboutus()?->description_3)
+                        <p>
+                            {{ $this->aboutus()?->description_3 }}
+                        </p>
+                    @else
+                        <p>
+                            Description 3 is not added
+                        </p>
+                    @endif
+                </div>
+                <div class="absolute right-16 -top-5 z-30 text-white">
+                    <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                            wire:click='thirdMissionModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {{-- modal area --}}
+    @include('modal.aboutus-update-mainImages-modal')
+    @include('modal.aboutus-update-history-modal')
+    @include('modal.aboutus-update-mission1-modal')
+    @include('modal.aboutus-update-mission2-modal')
+    @include('modal.aboutus-update-mission3-modal')
+</div>

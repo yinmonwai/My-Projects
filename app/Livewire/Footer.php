@@ -19,6 +19,9 @@ class Footer extends Component
     public $footerServicesCreateStatus = false;
     public $number = 1;
     public $serviceName = [];
+    public $serviceId;
+    public $footerServicesUpdateStatus = false;
+    public $updateServiceName = '';
 
     #[Computed]
     public function footer() {
@@ -37,6 +40,13 @@ class Footer extends Component
     public function footerServices()
     {
        $services = FooterServices::get();
+        return $services;
+    }
+
+    #[Computed]
+    public function footerServicesItem()
+    {
+        $services = FooterServices::findOrFail($this->serviceId);
         return $services;
     }
 
@@ -104,6 +114,28 @@ class Footer extends Component
        }
         $this->serviceName = [];
         $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
+    public function openServiceUpdateModal($id) {
+        $this->serviceId = $id;
+        $this->footerServicesUpdateStatus = true;
+        $this->updateServiceName = $this->footerServicesItem()->service_name;
+    }
+
+    public function closeFooterUpdateModal() {
+        $this->footerServicesUpdateStatus = false;
+    }
+
+    public function updateService() {
+        $this->footerServicesItem()->update([
+            'service_name' => $this->updateServiceName
+        ]);
+        $this->reset('updateServiceName');
+        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
+    }
+
+    public function deleteService($id) {
+        FooterServices::findOrFail($id)->delete();
     }
 
     public function render()
