@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('phone_number')->nullable();
             $table->string('working_hour')->nullable();
+            $table->string('address')->nullable();
             $table->string('company_logo')->nullable();
             $table->timestamps();
         });

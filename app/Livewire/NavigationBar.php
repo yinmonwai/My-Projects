@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\ContactForm;
 use App\Models\HomeCompanyContactInfo;
 use App\UpdateImage;
 use Livewire\Attributes\Computed;
@@ -16,14 +17,24 @@ class NavigationBar extends Component
     public $updateImageStatus = false;
     public $updatePhoneStatus = false;
     public $updateWorkingHourStatus = false;
+    public $updateAddressStatus = false;
     public $createImages;
     public $phoneNumber = '';
     public $workingHour = '';
+    public $address = '';
+    public $inboxStatus = false;
 
     #[Computed]
     public function companyContactInfo() {
         $info = HomeCompanyContactInfo::first();
         return $info;
+    }
+
+    #[Computed]
+    public function contactForm()
+    {
+        $form = ContactForm::get();
+        return $form;
     }
 
     public function updateImageModal() {
@@ -80,6 +91,25 @@ class NavigationBar extends Component
             'working_hour' => $this->workingHour
         ]);
         $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
+    public function updateAddressModal() {
+        $this->updateAddressStatus = true;
+    }
+
+    public function closeUpdateAddressModal(){
+        $this->updateAddressStatus = false;
+    }
+
+    public function saveAddress() {
+        $this->companyContactInfo()->update([
+            'address' => $this->address
+        ]);
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
+    public function showHideInbox() {
+        $this->inboxStatus = !$this->inboxStatus;
     }
 
     public function render()

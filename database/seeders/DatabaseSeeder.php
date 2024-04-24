@@ -7,6 +7,7 @@ use App\Models\Aboutus;
 use App\Models\BannerSection;
 use App\Models\ClientsReview as ModelsClientsReview;
 use App\Models\Community;
+use App\Models\Contactus;
 use App\Models\HomeAboutus;
 use App\Models\HomeCompanyContactInfo;
 use App\Models\HomeCompanyObjective;
@@ -15,6 +16,7 @@ use App\Models\HomeOurTeam;
 use App\Models\HomePageIntroduction;
 use App\Models\HomePartaner;
 use App\Models\OurServices;
+use App\Models\OurTeam;
 use App\Models\PartanersAndAssociations;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -136,6 +138,7 @@ class DatabaseSeeder extends Seeder
         HomeCompanyContactInfo::create([
             'phone_number' => null,
             'working_hour' => null,
+            'address' => null,
             'company_logo' => null,
         ]);
 
@@ -174,6 +177,18 @@ class DatabaseSeeder extends Seeder
             'intro_image_path' => null,
             'community_title' => null,
             'community_description' => null,
+        ]);
+
+        Contactus::create([
+            'main_image_path' => null
+        ]);
+
+        OurTeam::create([
+            'main_image_path' => null,
+            'ceo_image_path' => null,
+            'ceo_name' => null,
+            'ceo_description' => null,
+            'quote' => null,
         ]);
     }
 }

@@ -117,7 +117,6 @@
                 </div>
             </div>
         @endforelse
-
     </div>
 
     {{-- modal area --}}

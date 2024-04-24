@@ -1,5 +1,5 @@
 <div>
-    <div class="bg-primary w-full py-10 mt-3">
+    <div class="bg-primary w-full py-10">
         <div class="flex">
             <div class="w-1/3 mt-5">
                 <div class="flex justify-end">

@@ -23,6 +23,9 @@ class CommunityPage extends Component
     public $communityDesc = '';
     public $communityGalleryStatus = false;
     public $createGalleryImages;
+    public $id;
+    public $communityGalleryUpdateStatus = false;
+    public $updateGalleryImage;
 
     #[Computed]
     public function community()
@@ -35,6 +38,13 @@ class CommunityPage extends Component
     public function communityGalleries()
     {
         $gallery = CommunityGallery::get();
+        return $gallery;
+    }
+
+    #[Computed]
+    public function communityGalleryItem()
+    {
+        $gallery = CommunityGallery::findOrFail($this->id);
         return $gallery;
     }
 
@@ -117,6 +127,32 @@ class CommunityPage extends Component
         ]);
         $this->reset('createGalleryImages');
         $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    }
+
+    public function updateCommunityGalleryModal($id) {
+        $this->id = $id;
+        $this->communityGalleryUpdateStatus = true;
+    }
+
+    public function closeCommunityGalleryModal() {
+        $this->communityGalleryUpdateStatus = false;
+    }
+
+    public function updateGallery() {
+        $newPhoto = $this->updateGalleryImage;
+        $oldPhoto = $this->communityGalleryItem()->community_gallery_image_path;
+        $imagePath = 'communityGallery';
+        $acceptModal = $this->communityGalleryItem();
+        $columnName = 'community_gallery_image_path';
+
+        $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+        $this->reset('createImages');
+        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
+    }
+
+    public function deleteGalleryImage($id) {
+        $this->id = $id;
+        $this->communityGalleryItem()->delete();
     }
 
     public function render()

@@ -11,22 +11,32 @@ class SuccessAlert extends Component
     public $alertStatus = false;
 
     #[On('updateSuccess')]
-    public function getUpdateMessage() {
+    public function getUpdateMessage()
+    {
         $this->message = 'Update successfully';
         $this->alertStatus = true;
     }
 
     #[On('createSuccess')]
-    public function getCreateMessage() {
+    public function getCreateMessage()
+    {
         $this->message = 'Create successfully';
         $this->alertStatus = true;
     }
 
-    public function closeAlert() {
+    #[On('submitSuccess')]
+    public function getSubmitMessage()
+    {
+        $this->message = 'Submit successfully';
+        $this->alertStatus = true;
+    }
+
+    public function closeAlert()
+    {
         $this->alertStatus = false;
     }
 
-     public function render()
+    public function render()
     {
         return view('livewire.success-alert');
     }

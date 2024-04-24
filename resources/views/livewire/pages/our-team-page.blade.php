@@ -1,3 +1,67 @@
 <div>
-    our team
+    <div class="w-full h-52 relative">
+        @if ($this->ourTeam()?->main_image_path)
+            <img class="w-full h-full object-cover" src="{{ asset('storage/' . $this->ourTeam()?->main_image_path) }}"
+                 alt="image path" />
+        @else
+            <img class="w-full h-full object-cover" src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                 alt="default image" />
+        @endif
+        <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
+        <div class="absolute left-1/2 top-1/2  z-10 -translate-x-1/2 -translate-y-1/2">
+            <h1 class="text-2xl text-white font-bold italic">Our Team</h1>
+        </div>
+        <div class="absolute right-16 top-5 z-30 text-white">
+            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button" wire:click='ourTeamModal'>
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="w-[90%] mx-auto">
+        <div class="w-full flex justify-end">
+            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                    wire:click='updateOurTeamIntroModal'>
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+            </button>
+        </div>
+        <div class="w-full flex  my-10">
+            <div class="w-1/2 flex justify-end relative">
+                @if ($this->ourTeam()->ceo_image_path)
+                    <img src="{{ asset('storage/' . $this->ourTeam()->ceo_image_path) }}" alt="ceo image" />
+                @else
+                    <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
+                @endif
+                <div class="bg-secondary px-5 py-3 rounded-lg absolute left-0 bottom-0">
+                    <span class="text-2xl text-white bold">Head Of Operation</span>
+                </div>
+            </div>
+            <div class="w-1/2 ms-20 mt-20">
+                <h1 class="my-3 font-bold text-2xl">
+                    {{ $this->ourTeam()->ceo_name ? $this->ourTeam()->ceo_name : 'Ceo name is not added' }}</h1>
+                <span class="font-bold italic text-primary">Head Of Operation</span>
+                <p class="my-3">
+                    {{ $this->ourTeam()->ceo_description ? $this->ourTeam()->ceo_description : 'Ceo description is not added' }}
+                </p>
+                <div class="w-full bg-gray-400 p-10 relative mt-10">
+                    <p class="italic text-sm text-gray-700">{{ $this->ourTeam()->quote }}</p>
+                    <div class="w-3 h-full bg-secondary absolute left-0 top-0">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {{-- modal area --}}
+    @include('modal.ourTeam-update-image-modal')
+    @include('modal.ourteam-update-intro-modal')
 </div>

@@ -76,9 +76,9 @@
 
     <div class="flex justify-center">
         <div class="mt-3">
-            <img class="w-32" src="{{ asset('assets/images/up.png') }}" alt="image" />
+            <img class="w-28" src="{{ asset('assets/images/up.png') }}" alt="image" />
             <h3 class="text-xl font-bold text-center">Gallary</h3>
-            <img class="w-32" src="{{ asset('assets/images/down.png') }}" alt="image" />
+            <img class="w-28" src="{{ asset('assets/images/down.png') }}" alt="image" />
         </div>
     </div>
 
@@ -103,7 +103,7 @@
                         <div class="w-full h-full absolute left-0 top-0 bg-black opacity-50"></div>
                         <div class="absolute right-2 top-2">
                             <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                                    wire:click='createCommunityGalleryModal'>
+                                    wire:click='updateCommunityGalleryModal({{ $item->id }})'>
                                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -111,7 +111,7 @@
                                 </svg>
                             </button>
                             <button class="text-white bg-red-600 rounded-md p-2 mx-1 mt-3" type="button"
-                                    wire:click='createCommunityGalleryModal'>
+                                    wire:click='deleteGalleryImage({{ $item->id }})'>
                                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -121,7 +121,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="text-center my-5">
+                    <div class="mb-5">
                         <span class="text-xl">Community gallery is not added.</span>
                     </div>
                 @endforelse
@@ -132,4 +132,5 @@
     @include('modal.community-update-image-modal')
     @include('modal.community-update-intro-modal')
     @include('modal.community-create-gallery-modal')
+    @include('modal.community-update-gallery-modal')
 </div>
