@@ -46,6 +46,15 @@
                         Company history is not added
                     </p>
                 @endif
+                <div class="mt-10">
+                    <a class="uppercase font-bold" href="">learn more
+                        <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
+                             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -93,6 +102,15 @@
                             Description 1 is not added
                         </p>
                     @endif
+                    <div class="mt-5">
+                        <a class="uppercase font-bold text-sm" href="">learn more
+                            <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
                 <div class="absolute right-16 -top-5 z-30 text-white">
                     <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
@@ -130,6 +148,15 @@
                             Description 2 is not added
                         </p>
                     @endif
+                    <div class="mt-5">
+                        <a class="uppercase font-bold text-sm" href="">learn more
+                            <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
                 <div class="absolute right-16 -top-5 z-30 text-white">
                     <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
@@ -166,6 +193,15 @@
                             Description 3 is not added
                         </p>
                     @endif
+                    <div class="mt-5">
+                        <a class="uppercase font-bold text-sm" href="">learn more
+                            <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
                 <div class="absolute right-16 -top-5 z-30 text-white">
                     <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
@@ -179,7 +215,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 
     {{-- modal area --}}

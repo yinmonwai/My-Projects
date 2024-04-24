@@ -6,6 +6,7 @@ use App\Livewire\ClientsReview;
 use App\Models\Aboutus;
 use App\Models\BannerSection;
 use App\Models\ClientsReview as ModelsClientsReview;
+use App\Models\Community;
 use App\Models\HomeAboutus;
 use App\Models\HomeCompanyContactInfo;
 use App\Models\HomeCompanyObjective;
@@ -13,6 +14,7 @@ use App\Models\HomeFreequote;
 use App\Models\HomeOurTeam;
 use App\Models\HomePageIntroduction;
 use App\Models\HomePartaner;
+use App\Models\OurServices;
 use App\Models\PartanersAndAssociations;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -138,6 +140,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Aboutus::create([
+            'main_image_path' => null,
             'intro_image_path' => null,
             'company_history_description' => null,
             'title_1' => null,
@@ -151,6 +154,26 @@ class DatabaseSeeder extends Seeder
         PartanersAndAssociations::create([
             'main_image_path' => null,
             'partaners_description' => null,
+        ]);
+
+        OurServices::create([
+            'main_image_path' => null,
+            'intro_image_path' => null,
+            'our_services_title' => null,
+            'our_services_description' => null,
+            'title_1' => null,
+            'description_1' => null,
+            'title_2' => null,
+            'description_2' => null,
+            'title_3' => null,
+            'description_3' => null,
+        ]);
+
+        Community::create([
+            'main_image_path' => null,
+            'intro_image_path' => null,
+            'community_title' => null,
+            'community_description' => null,
         ]);
     }
 }

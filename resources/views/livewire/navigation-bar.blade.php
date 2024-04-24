@@ -57,10 +57,10 @@
         <div class="flex items-center">
             <a href="{{ route('page@home') }}">
                 @if ($this->companyContactInfo()->company_logo)
-                    <img class="w-20" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
+                    <img class="w-16" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                          alt="logo image" />
                 @else
-                    <img class="w-20" src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default" />
+                    <img class="w-16" src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default" />
                 @endif
             </a>
             <button class="text-white bg-secondary rounded-md p-2 mx-3 mt-3" type="button"
@@ -77,9 +77,9 @@
             <a class="text-primary mx-2" href="{{ route('page@aboutus') }}" wire:navigate>About us</a>
             <a class="text-primary mx-2" href="{{ route('page@ourteam') }}" wire:navigate>Our Team</a>
             <a class="text-primary mx-2" href="{{ route('page@partaners') }}" wire:navigate>Partners & Associates</a>
-            <a class="text-primary mx-2" href="" wire:navigate>Our Services</a>
+            <a class="text-primary mx-2" href="{{ route('page@ourServices') }}" wire:navigate>Our Services</a>
             <a class="text-primary mx-2" href="" wire:navigate>Blog</a>
-            <a class="text-primary mx-2" href="" wire:navigate>Commnnity</a>
+            <a class="text-primary mx-2" href="{{ route('page@community') }}" wire:navigate>Commnnity</a>
             <a class="text-primary mx-2" href="" wire:navigate>Contacts</a>
         </div>
     </nav>

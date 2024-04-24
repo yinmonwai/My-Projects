@@ -74,13 +74,15 @@ class AboutusPage extends Component
     }
 
     public function updateCompanyHistory() {
-        if (isset($this->historyImages)) {
-            $hashName = uniqid() . $this->historyImages->hashName();
-            $this->historyImages->storeAs('public/aboutusImages', $hashName);
-        }
+        $newPhoto = $this->historyImages;
+        $oldPhoto = $this->aboutus()->intro_image_path;
+        $imagePath = 'aboutusImages';
+        $acceptModal = $this->aboutus();
+        $columnName = 'intro_image_path';
+
+        $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
 
         $this->aboutus()->update([
-            'intro_image_path'  => 'aboutusImages/' . $hashName,
             'company_history_description' => $this->companyHistory,
         ]);
 
