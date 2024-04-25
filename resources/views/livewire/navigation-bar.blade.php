@@ -102,7 +102,7 @@
             <a class="text-primary mx-2" href="{{ route('page@ourteam') }}" wire:navigate>Our Team</a>
             <a class="text-primary mx-2" href="{{ route('page@partaners') }}" wire:navigate>Partners & Associates</a>
             <a class="text-primary mx-2" href="{{ route('page@ourServices') }}" wire:navigate>Our Services</a>
-            <a class="text-primary mx-2" href="" wire:navigate>Blog</a>
+            <a class="text-primary mx-2" href="{{ route('page@blog') }}" wire:navigate>Blog</a>
             <a class="text-primary mx-2" href="{{ route('page@community') }}" wire:navigate>Commnnity</a>
             <a class="text-primary mx-2" href="{{ route('page@contactus') }}" wire:navigate>Contacts</a>
             <span class="relative">

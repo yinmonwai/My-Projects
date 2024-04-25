@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Livewire\ClientsReview;
 use App\Models\Aboutus;
 use App\Models\BannerSection;
+use App\Models\Blog;
 use App\Models\ClientsReview as ModelsClientsReview;
 use App\Models\Community;
 use App\Models\Contactus;
@@ -189,6 +190,11 @@ class DatabaseSeeder extends Seeder
             'ceo_name' => null,
             'ceo_description' => null,
             'quote' => null,
+        ]);
+
+        Blog::create([
+            'main_image_path' => null,
+            'aboutus_description' => null,
         ]);
     }
 }

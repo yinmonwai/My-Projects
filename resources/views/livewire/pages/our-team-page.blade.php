@@ -61,7 +61,53 @@
         </div>
     </div>
 
+    <div class="w-[90%] mx-auto">
+        <div class="flex w-full justify-end">
+            <button class="text-white bg-green-600 rounded-md p-2 mx-1 mt-3" type="button"
+                    wire:click='createTeamMemberModal'>
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+            </button>
+        </div>
+
+        <h3 class="text-2xl font-bold">Our Team Member</h3>
+        <div class="w-14 h-1 bg-secondary my-3"></div>
+
+        <div class="grid grid-cols-3 gap-4">
+            @forelse ($this->ourTeamMembers() as $member)
+                <div>
+                    <img class=" " src="{{ asset('storage/' . $member->team_member_image_path) }}"
+                         alt="team member image path" />
+
+                    <div class="mt-5">
+                        <h3 class="text-xl font-bold">{{ $member->team_member_name }}</h3>
+                        <span
+                              class="text-primary italic font-bold my-2 inline-block">{{ $member->team_member_positions }}</span>
+                        <p>
+                            {{ $member->team_member_description }}
+                        </p>
+
+                        <div class="my-5">
+                            <span class=" italic block my-2">Tel: {{ $member->team_member_phone }}</span>
+                            <span class="italic block my-2">Mail: {{ $member->team_member_mail }}</span>
+                        </div>
+
+                    </div>
+                </div>
+            @empty
+                <span class="text-xl py-5 block">Team Member is not added.</span>
+            @endforelse
+        </div>
+
+        <div class="w-full my-5">
+            {{ $this->ourTeamMembers()->links(data: ['scrollTo' => false]) }}
+        </div>
+    </div>
+
     {{-- modal area --}}
     @include('modal.ourTeam-update-image-modal')
     @include('modal.ourteam-update-intro-modal')
+    @include('modal.ourteam-create-member-modal')
 </div>
