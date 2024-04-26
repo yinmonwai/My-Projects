@@ -6,6 +6,7 @@ use Livewire\Component;
 use App\Models\BlogPosts;
 use App\Models\BlogCategory;
 use App\Livewire\SuccessAlert;
+use App\Livewire\UpdateBlogPosts;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use App\Models\HomeCompanyContactInfo;
@@ -27,6 +28,7 @@ class CreatePosts extends Component
     #[Validate('required')]
     public $photo;
     public $id;
+    public $blogPostsUpdateStatus = false;
 
     #[Computed]
     public function homeCompanyContact()
@@ -45,12 +47,13 @@ class CreatePosts extends Component
     #[Computed]
     public function blogPosts()
     {
-        $posts = BlogPosts::paginate(10);
+        $posts = BlogPosts::paginate(5);
         return $posts;
     }
 
     #[Computed]
-    public function blogPostItem() {
+    public function blogPostItem()
+    {
         $item = BlogPosts::findOrFail($this->id);
         return $item;
     }
@@ -64,25 +67,17 @@ class CreatePosts extends Component
             $this->photo->storeAs('public/blogPostsImage', $hashName);
         }
 
-        if ($this->description && $this->title) {
-            BlogPosts::create([
-                'posts_image_path' => 'blogPostsImage/' . $hashName,
-                'title' => $this->title,
-                'description' => $this->description,
-                'category_id' => $this->categoryId
-            ]);
+        BlogPosts::create([
+            'posts_image_path' => 'blogPostsImage/' . $hashName,
+            'title' => $this->title,
+            'description' => $this->description,
+            'category_id' => $this->categoryId
+        ]);
 
-            $this->reset('title', 'description', 'categoryId');
-            $this->dispatch('createSuccess')->to(SuccessAlert::class);
-        } else {
-            $this->message = 'The description field is required.';
-        }
+        $this->reset('title', 'categoryId', 'photo');
+        $this->description = '';
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
     }
-
-    public function passId($id) {
-        $this->dispatch('passingId')->to(UpdateBlogPosts::class);
-    }
-
 
     public function deletePost($id) {
         $this->id = $id;

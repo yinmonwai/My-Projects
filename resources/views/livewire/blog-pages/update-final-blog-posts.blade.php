@@ -1,18 +1,21 @@
 <div>
-
     <link href="{{ asset('assets/css/quill.snow.css') }}" rel="stylesheet" />
     <script src="{{ asset('assets/js/quill.js') }}"></script>
 
     <div class="h-full">
         <div class="flex w-full">
             <div class="w-1/5 py-2 px-2 border-r border-gray-400 bg-primary">
-                <div class="">
-                    <img class="w-20" class=""
-                         src="{{ asset('storage/' . $this->homeCompanyContact()->company_logo) }}" alt="" />
+                <div class="ms-5">
+                    @if ($this->homeCompanyContact()->company_logo)
+                        <img class="w-20" src="{{ asset('storage/' . $this->homeCompanyContact()->company_logo) }}"
+                             alt="default image" />
+                    @else
+                        <img class="w-14" src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
+                    @endif
                 </div>
                 <ul class="text-white mt-8">
                     <li class="ms-5 my-5">
-                        <a href="">
+                        <a href="{{ route('page@blogDasahboard') }}" wire:navigate>
                             <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none"
                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -21,7 +24,16 @@
                             Trending Post</a>
                     </li>
                     <li class="ms-5 my-5">
-                        <a class="text-white" href="{{ route('page@createCategories') }}">
+                        <a class="text-secondary" href="{{ route('page@blogposts') }}" wire:navigate>
+                            <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                 stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                            Blog Post</a>
+                    </li>
+                    <li class="ms-5 my-5">
+                        <a class="text-white" href="{{ route('page@createCategories') }}" wire:navigate>
                             <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none"
                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -31,7 +43,7 @@
                             Create Category</a>
                     </li>
                     <li class="ms-5 my-5">
-                        <a class="text-secondary" href="{{ route('page@createPosts') }}">
+                        <a class="" href="{{ route('page@createPosts') }}" wire:navigate>
                             <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none"
                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -55,21 +67,36 @@
                     </div>
                     <div class="my-5">
                         @if (isset($photo))
-                            <img class="w-60" src="{{ $photo->temporaryUrl() }}" alt="preview image">
+                            <img class="w-60 rounded-lg" src="{{ $photo->temporaryUrl() }}" alt="preview image">
+                        @else
+                            <label for="uploadPhoto">
+                                @if ($this->finalBlogPostsItem()->posts_image_path)
+                                    <img class="w-1/2 rounded-lg"
+                                         src="{{ asset('storage/' . $this->finalBlogPostsItem()->posts_image_path) }}"
+                                         alt="posts image">
+                                @else
+                                    <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default">
+                                @endif
+                            </label>
                         @endif
-                        <input class="p-3 rounded-md w-1/2 mb-5" type="file" wire:model='photo'>
-                        <input class="p-3 rounded-md w-1/2  border border-gray-500" type="text" wire:model='title'
-                               placeholder="create title" />
-                        <select class="p-3 rounded-md w-1/3 border border-gray-500 ms-10" wire:model='categoryId'>
-                            <option value="" selected>Choose category</option>
-                            @foreach ($this->categories() as $item)
-                                <option value="{{ $item->id }}">{{ $item->category_name }}</option>
-                            @endforeach
-                        </select>
+
+                        <input class="hidden" id="uploadPhoto" type="file" wire:model='photo'>
+
+                        <div class="w-full flex mt-5">
+                            <input class="p-3 rounded-md w-1/2  border border-gray-500" type="text"
+                                   wire:model='title' placeholder="create title" />
+                            <select class="p-3 rounded-md w-1/2 border border-gray-500 ms-10" wire:model='categoryId'>
+                                <option value="" selected>Choose category</option>
+                                @foreach ($this->categories() as $item)
+                                    <option value="{{ $item->id }}">{{ $item->category_name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         <div class="my-5" wire:ignore>
                             <div id="editor" x-data="{
                                 value: @entangle('description')
                             }" x-on:input="value = $event.target.innerHTML">
+                                {!! $description !!}
                             </div>
                         </div>
                         @error('title')
@@ -78,22 +105,24 @@
                         @error('categoryId')
                             <div class="text-red-600">{{ $message }}</div>
                         @enderror
-                        @error('photo')
-                            <div class="text-red-600">{{ $message }}</div>
-                        @enderror
-                        <div class="text-red-600 mt-2">{{ $message }}</div>
+                        <div class="text-red-600">{{ $message }}</div>
                     </div>
                 </div>
                 <div class="w-[90%] mx-auto">
                     <div class="mt-5">
-                        <button class="px-4 py-3 bg-primary rounded-lg text-white text-sm" type="button"
-                                wire:click='saveDraft'>
-                            Save Draft
+                        <button class="px-4 py-3 bg-secondary rounded-lg text-white text-sm mr-2" type="button"
+                                wire:click='UpdateDraft'>
+                            Update
+                        </button>
+                        <button class="px-4 py-3 bg-primary rounded-lg text-white text-sm mr-2" type="button"
+                                wire:click='save' wire:confirm='Are you sure want to save the blog post'>
+                            Save
                         </button>
                     </div>
                 </div>
             </div>
         </div>
+
     </div>
 
     <script>
@@ -102,4 +131,3 @@
         });
     </script>
 </div>
-

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{{ $title ?? 'Dennis Finance' }}</title>
-
+    @livewireStyles
     @vite('resources/css/app.css')
 </head>
 
@@ -15,6 +15,7 @@
 
     {{-- flowbite js --}}
     <script src="{{ asset('assets/js/flowbite.min.js') }}"></script>
+    @livewireScripts
 </body>
 
 </html>

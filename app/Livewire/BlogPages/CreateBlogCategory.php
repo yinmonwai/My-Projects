@@ -6,6 +6,7 @@ use App\Livewire\SuccessAlert;
 use App\Models\BlogCategory;
 use App\Models\HomeCompanyContactInfo;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -13,6 +14,7 @@ class CreateBlogCategory extends Component
 {
     use WithPagination;
 
+    #[Validate('required')]
     public $category = '';
     public $updateModalStatus = false;
     public $id;
@@ -27,7 +29,7 @@ class CreateBlogCategory extends Component
 
     #[Computed]
     public function categories() {
-        $category = BlogCategory::paginate(10);
+        $category = BlogCategory::paginate(3);
         return $category;
     }
 
@@ -38,6 +40,7 @@ class CreateBlogCategory extends Component
     }
 
     public function createCategory() {
+        $this->validate();
         BlogCategory::create([
             'category_name' => $this->category
         ]);

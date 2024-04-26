@@ -1,9 +1,14 @@
 <?php
 
 use App\Livewire\BlogPages\BlogPageDashboard;
+use App\Livewire\BlogPages\BlogPosts;
 use App\Livewire\BlogPages\CreateBlogCategory;
 use App\Livewire\BlogPages\CreatePosts;
+use App\Livewire\BlogPages\TrendingPosts;
+use App\Livewire\BlogPages\UpdateBlogPage;
 use App\Livewire\BlogPages\UpdateBlogPosts;
+use App\Livewire\BlogPages\UpdateFinalBlogPosts;
+use App\Livewire\BlogPageUpdate;
 use App\Livewire\Pages\AboutusPage;
 use App\Livewire\Pages\BlogPage;
 use App\Livewire\Pages\CommunityPage;
@@ -13,6 +18,7 @@ use App\Livewire\Pages\HomePage;
 use App\Livewire\Pages\OurServicesPage;
 use App\Livewire\Pages\OurTeamPage;
 use App\Livewire\Pages\Partaners;
+use App\Livewire\Pages\ViewBlogPost;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomePage::class)->name('page@home');
@@ -23,12 +29,15 @@ Route::get('/ourservices', OurServicesPage::class)->name('page@ourServices');
 Route::get('/community', CommunityPage::class)->name('page@community');
 Route::get('/contactus', ContactusPage::class)->name('page@contactus');
 Route::get('/blog', BlogPage::class)->name('page@blog');
-Route::get('/createblog', BlogPageDashboard::class)->name('page@blogDasahboard');
+Route::get('/viewBlogposts/{id?}', ViewBlogPost::class)->name('page@viewBlogPosts');
 
 // blog
+Route::get('/createblog', BlogPageDashboard::class)->name('page@blogDasahboard');
 Route::get('/createCategories', CreateBlogCategory::class)->name('page@createCategories');
+Route::get('/blogPosts', BlogPosts::class)->name('page@blogposts');
 Route::get('/createPosts', CreatePosts::class)->name('page@createPosts');
-Route::get('/updatePosts', UpdateBlogPosts::class)->name('page@updatePosts');
+Route::get('/updatePosts/{id?}', UpdateBlogPage::class)->name('page@updatePosts');
+Route::get('/updateBlog/{id?}', UpdateFinalBlogPosts::class)->name('page@finalBlogPostsUpdate');
 
 Route::middleware([
     'auth:sanctum',
