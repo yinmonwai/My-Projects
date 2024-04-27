@@ -1,10 +1,10 @@
 <div>
     <div class="relative">
-        <div class="relative w-full" id="animation-carousel" data-carousel="static">
+        <div class="relative w-full" id="animation-carousel" data-carousel="slide">
             <!-- Carousel wrapper -->
             <div class="relative h-56 overflow-hidden md:h-96">
-                @foreach ($this->carouselItems() as $item)
-                    <div class="hidden duration-200 ease-linear" data-carousel-item wire:key='{{ $item->id }}'
+                @forelse ($this->carouselItems() as $item)
+                    <div class="hidden duration-200 ease-in-out" data-carousel-item wire:key='{{ $item->id }}'
                          wire:ignore.self-start>
                         <div class="w-full">
                             @if ($item->banner_image_path)
@@ -31,8 +31,8 @@
                                               d="M12 4.5v15m7.5-7.5h-15" />
                                     </svg>
                                 </button>
-                                <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3"
-                                        type="button" wire:click='openModal({{ $item->id }})'>
+                                <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                                        wire:click='openModal({{ $item->id }})'>
                                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
                                          viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -50,7 +50,35 @@
                             </div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="hidden duration-200 ease-linear" data-carousel-item
+                         wire:ignore.self-start>
+                        <div class="w-full">
+
+                            <img class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 "
+                                 src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
+                            <div class="absolute bg-black opacity-50 inset-0"></div>
+                            <div class="absolute left-28 top-20">
+                                <p class="text-white font-bold text-2xl py-1">Welcome To </p>
+                                <p class="text-secondary font-bold text-7xl py-1">Dennis Finance</p>
+                                <p class="text-white font-bold text-2xl py-1 mb-5">No description is not added.</p>
+                                <livewire:button :label="$buttonLabel" />
+                            </div>
+                            <div class="absolute right-16 top-5 z-30 text-white">
+                                <button class="text-white bg-green-600 rounded-md p-2 mx-1 mt-3" type="button"
+                                        wire:click='createBanner'>
+                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                              d="M12 4.5v15m7.5-7.5h-15" />
+                                    </svg>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                @endforelse
+
             </div>
             <!-- Slider controls -->
             <button class="absolute top-0 z-40 start-0 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"

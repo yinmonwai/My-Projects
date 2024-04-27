@@ -7,6 +7,7 @@ use App\Models\BlogPosts;
 use App\Models\BlogCategory;
 use App\Livewire\SuccessAlert;
 use App\Livewire\UpdateBlogPosts;
+use App\Models\FinalBlogPosts;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use App\Models\HomeCompanyContactInfo;
@@ -81,6 +82,19 @@ class CreatePosts extends Component
 
     public function deletePost($id) {
         $this->id = $id;
+        $this->blogPostItem()->delete();
+    }
+
+    public function save($id)
+    {
+        $this->id = $id;
+        FinalBlogPosts::create([
+            'posts_image_path' => $this->blogPostItem()->posts_image_path,
+            'title' => $this->blogPostItem()->title,
+            'category_id' => $this->blogPostItem()->category_id,
+            'description' => $this->blogPostItem()->description,
+        ]);
+
         $this->blogPostItem()->delete();
     }
 

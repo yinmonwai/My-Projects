@@ -121,8 +121,8 @@ class HomeIntroduction extends Component
 
     public function mount()
     {
-        $this->title = $this->homepageIntroduction()->intro_title;
-        $this->description = $this->homepageIntroduction()->intro_description;
+        $this->title = $this->homepageIntroduction()?->intro_title;
+        $this->description = $this->homepageIntroduction()?->intro_description;
     }
 
     public function render()

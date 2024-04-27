@@ -28,14 +28,14 @@
                     <div class="py-5 flex justify-center">
                         <div class=" relative">
                             @if ($this->ourTeam()->ceo_image_path && isset($ceoImages))
-                                <img class="rounded-lg w-full h-full" src="{{ $ceoImages->temporaryUrl() }}"
+                                <img class="rounded-lg w-1/2 mx-auto h-full" src="{{ $ceoImages->temporaryUrl() }}"
                                      alt="preview image" />
                             @else
                                 @if ($this->ourTeam()->ceo_image_path)
-                                    <img src="{{ asset('storage/' . $this->ourTeam()->ceo_image_path) }}"
+                                    <img class="rounded-lg w-1/2 mx-auto h-full" src="{{ asset('storage/' . $this->ourTeam()->ceo_image_path) }}"
                                          alt="ceo image" />
                                 @else
-                                    <img class="rounded-lg w-full h-full"
+                                    <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                                 @endif
                             @endif
@@ -53,7 +53,7 @@
                                            wire:model='ceoImages' accept="image/*" wire:change='choosePhoto' />
                                 </div>
                                 <div
-                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 mx-auto h-full bg-black opacity-50 rounded-lg">
                                 </div>
                         </div>
                     </div>

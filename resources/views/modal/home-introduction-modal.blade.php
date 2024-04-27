@@ -25,37 +25,37 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
-                    <div class="p-5">
+                    <div class="px-5 mb-5">
                         <div class="relative">
                             <div class="flex justify-center">
                                 @if ($this->homepageIntroduction() && isset($introMainImage))
-                                    <img class="rounded-lg w-full" src="{{ $introMainImage->temporaryUrl() }}"
+                                    <img class="rounded-lg w-1/2" src="{{ $introMainImage->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
-                                    @if ($this->homepageIntroduction()->intro_main_image_path)
-                                        <img class="rounded-lg w-full"
-                                             src="{{ asset('storage/' . $this->homepageIntroduction()->intro_main_image_path) }}"
-                                             alt="Carousel's image {{ $this->homepageIntroduction()->id }}" />
+                                    @if ($this->homepageIntroduction()?->intro_main_image_path)
+                                        <img class="rounded-lg w-1/2"
+                                             src="{{ asset('storage/' . $this->homepageIntroduction()?->intro_main_image_path) }}"
+                                             alt="Carousel's image {{ $this->homepageIntroduction()?->id }}" />
                                     @else
-                                        <img class="rounded-lg w-full"
+                                        <img class="rounded-lg w-1/2"
                                              src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="defult image" />
                                     @endif
                                 @endif
                             </div>
                             <div
                                  class="w-14 h-14 bg-primary rounded-full border-3 border-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center text-white z-10">
-                                <label for="file{{ $this->homepageIntroduction()->id }}">
+                                <label for="file{{ $this->homepageIntroduction()?->id }}">
                                     <svg class="w-6 h-6 cursor-pointer" xmlns="http://www.w3.org/2000/svg"
                                          fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                               d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
                                     </svg>
                                 </label>
-                                <input class="hidden" id="file{{ $this->homepageIntroduction()->id }}" type="file"
+                                <input class="hidden" id="file{{ $this->homepageIntroduction()?->id }}" type="file"
                                        wire:model='introMainImage' accept="image/*" wire:change='choosePhoto' />
                             </div>
                             <div
-                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 h-full bg-black opacity-50 rounded-lg">
                             </div>
                         </div>
                     </div>

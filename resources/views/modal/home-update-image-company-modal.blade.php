@@ -2,7 +2,7 @@
 @if ($updateImageStatus)
     <div class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 max-h-full bg-[rgba(0,0,0,0.4)]"
          aria-hidden="true" tabindex="-1">
-        <div class="relative p-4 w-full max-w-lg max-h-full left-1/2 -translate-x-1/2">
+        <div class="relative p-4 w-full max-w-md max-h-full left-1/2 -translate-x-1/2">
             <!-- Modal content -->
             <div class="relative bg-white rounded-lg shadow">
                 <!-- Modal header -->
@@ -25,17 +25,17 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
-                    <div class="py-5 flex justify-center">
+                    <div class=" flex justify-center mb-5">
                         <div class="mx-3 relative">
                             @if (isset($createImages))
-                                <img class="rounded-lg w-32 h-full" src="{{ $createImages->temporaryUrl() }}"
+                                <img class="rounded-lg w-1/2 h-full mx-auto" src="{{ $createImages->temporaryUrl() }}"
                                      alt="preview image" />
                             @else
                                 @if ($this->companyContactInfo()->company_logo)
-                                    <img class="rounded-lg w-32 h-full" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
+                                    <img class="rounded-lg w-1/2 h-full mx-auto" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                                      alt="logo image" />
                                 @else
-                                    <img class="rounded-lg w-32 h-full" src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                                    <img class="rounded-lg w-1/2 h-full mx-auto" src="{{ asset('defaultImage/defaultImage.jpg') }}"
                                         alt="default image" />
                                 @endif
                             @endif
@@ -52,7 +52,7 @@
                                        accept="image/*" wire:change='choosePhoto' />
                             </div>
                             <div
-                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-32 h-full bg-black opacity-50 rounded-lg">
+                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 h-full mx-auto bg-black opacity-50 rounded-lg">
                             </div>
                         </div>
                     </div>

@@ -8,7 +8,7 @@
                 <!-- Modal header -->
                 <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t">
                     <h3 class="text-xl font-semibold text-gray-900">
-                        Edit introduction image
+                        Edit quote
                     </h3>
                     <button class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
                             type="button" wire:click='closeModal'>
@@ -29,15 +29,15 @@
                         <div class="relative">
                             <div class="flex justify-center">
                                 @if ($this->homeFreequote() && isset($images))
-                                    <img class="rounded-lg w-full" src="{{ $images->temporaryUrl() }}"
+                                    <img class="rounded-lg w-full h-48 object-cover" src="{{ $images->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
                                     @if ($this->homeFreequote()->free_quote_image_path)
-                                        <img class="rounded-lg w-full"
+                                        <img class="rounded-lg w-full h-48 object-cover"
                                              src="{{ asset('storage/' . $this->homeFreequote()->free_quote_image_path) }}"
                                              alt="Carousel's image {{ $this->homeFreequote()->id }}" />
                                     @else
-                                        <img class="rounded-lg w-full"
+                                        <img class="rounded-lg w-full h-48 object-cover"
                                              src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                                     @endif
                                 @endif
@@ -59,7 +59,7 @@
                             </div>
                         </div>
                         <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full" type="text"
-                                  wire:model='description' rows="5" cols="10"></textarea>
+                                  wire:model='description' rows="5" cols="10" placeholder="Description"></textarea>
                     </div>
                 </div>
                 <!-- Modal footer -->

@@ -29,10 +29,10 @@
                         <div class=" flex justify-center">
                             <div class=" relative">
                                 @if (isset($createTeamMemberImages))
-                                    <img class="rounded-lg w-full h-full"
+                                    <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ $createTeamMemberImages->temporaryUrl() }}" alt="preview image" />
                                 @else
-                                    <img class="rounded-lg w-full h-full"
+                                    <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                                 @endif
                                 <div
@@ -50,7 +50,7 @@
                                            wire:change='choosePhoto' />
                                 </div>
                                 <div
-                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 mx-auto h-full bg-black opacity-50 rounded-lg">
                                 </div>
                             </div>
                         </div>

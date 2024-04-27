@@ -102,3 +102,14 @@ class Carousel extends Component
         return view('livewire.carousel')->layout('components.layouts.app');
     }
 }
+
+
+
+
+
+
+
+
+
+
+

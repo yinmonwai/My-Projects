@@ -28,9 +28,9 @@
                     <div class="px-5 py-3">
                         <div class="w-full">
                             <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full"
-                                   type="text" wire:model='title' />
+                                   type="text" wire:model='title' placeholder="Title"/>
                             <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
-                                   type="text" wire:model='description' rows="5" cols="10"></textarea>
+                                   type="text" wire:model='description' rows="5" cols="10" placeholder="Description"></textarea>
                         </div>
                     </div>
                 </div>

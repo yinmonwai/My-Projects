@@ -37,104 +37,31 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $bannerDatas = [
-            "imagePath" => [
-               null, null, null
-            ],
-            "description" => [
-                null ,null, null
-
-            ]
-        ];
-
-        foreach ($bannerDatas["imagePath"] as $key => $filePath) {
-            $imageFilePath = $filePath;
-            $index = $key;
-
-            BannerSection::create([
-                "banner_image_path" =>  $imageFilePath,
-                "banner_description" => $bannerDatas['description'][$index],
-            ]);
-        }
-
         HomePageIntroduction::create([
             'intro_main_image_path' => null,
-            'intro_title' =>  null,
+            'intro_title' => null,
             'intro_description' => null,
         ]);
 
-        $homeCompanyInfos = [
-            'imagePath' => [
-               null, null, null,
-            ],
-            'description' => [
-                null, null, null
-            ]
-        ];
-
-        foreach ($homeCompanyInfos['imagePath'] as $index => $imgPath) {
+        for ($i=0; $i < 3; $i++) {
             HomeCompanyObjective::create([
-                'company_obj_image_path' => $imgPath,
-                'company_objective' => $homeCompanyInfos['description'][$index]
+                'company_obj_image_path' => null,
+                'company_objective' => null,
             ]);
-        }
 
-        $homeAboutus = [
-            'title' => [
-                null, null, null,
-            ],
-            'description' => [
-               null , null , null
-            ]
-        ];
-
-        foreach ($homeAboutus['title'] as $key => $value) {
             HomeAboutus::create([
-                'aboutus_title' => $value,
-                'aboutus_descrption' => $homeAboutus['description'][$key]
+                'aboutus_title' => null,
+                'aboutus_descrption' => null
             ]);
         }
+
 
         HomeFreequote::create([
             'free_quote_image_path' => null,
             "free_quote_description" => null,
         ]);
 
-        $homeOurTeam = [
-            'our_team_img_path' => [
-               null, null, null, null, null , null
-            ],
-            'our_team_description' => [
-                null, null, null, null, null, null
 
-            ]
-        ];
-
-        foreach ($homeOurTeam['our_team_img_path'] as $key => $value) {
-            HomeOurTeam::create([
-                'our_team_img_path' => $value,
-                'our_team_description' => $homeOurTeam['our_team_description'][$key]
-            ]);
-        }
-
-        $logos = [
-            null, null, null, null, null, null,
-        ];
-
-        foreach ($logos as $key => $value) {
-            HomePartaner::create([
-                'partaners_image_path' => $value,
-            ]);
-        }
-
-       ModelsClientsReview::create([
-        'client_name' =>  null,
-        'client_company_name' => null,
-        'client_image_path' => null,
-        'client_positions' => null,
-        'client_review' => null,
-        'client_ratings' =>  null,
-       ]);
 
         HomeCompanyContactInfo::create([
             'phone_number' => null,

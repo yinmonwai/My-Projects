@@ -120,8 +120,5 @@
 
         </div>
     </div>
-</div>
-
-{{-- modal area --}}
-@include('modal.contactus-update-image-modal')
+        @include('modal.contactus-update-image-modal')
 </div>

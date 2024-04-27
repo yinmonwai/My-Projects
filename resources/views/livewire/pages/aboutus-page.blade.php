@@ -78,7 +78,7 @@
             </div>
         </div>
         <div class="flex w-full justify-center">
-            <div class="w-1/3 my-3 flex ms-20 relative">
+            <div class="w-1/3 my-3 flex ms-20 relative mb-10">
                 <div class="my-3 mx-3">
                     <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
@@ -86,11 +86,11 @@
                               d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                     </svg>
                 </div>
-                <div class=" w-60 mx-3">
+                <div class=" w-full mx-3">
                     @if ($this->aboutus()?->title_1)
-                        <h3 class="text-lg font-bold my-3">{{ $this->aboutus()?->title_1 }}</h3>
+                        <h3 class="text-xl font-bold my-3">{{ $this->aboutus()?->title_1 }}</h3>
                     @else
-                        <h3 class="text-lg font-bold my-3">Title 1 is not added</h3>
+                        <h3 class="text-xl font-bold my-3">Title 1 is not added</h3>
                     @endif
 
                     @if ($this->aboutus()?->description_1)
@@ -124,7 +124,7 @@
                 </div>
             </div>
 
-            <div class="w-1/3 my-3 flex ms-20 relative">
+            <div class="w-1/3 my-3 flex ms-20 relative mb-10">
                 <div class="my-3 mx-3">
                     <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
@@ -132,11 +132,11 @@
                               d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672Zm-7.518-.267A8.25 8.25 0 1 1 20.25 10.5M8.288 14.212A5.25 5.25 0 1 1 17.25 10.5" />
                     </svg>
                 </div>
-                <div class=" w-60 mx-3">
+                <div class="w-full mx-3">
                     @if ($this->aboutus()?->title_2)
-                        <h3 class="text-lg font-bold my-3">{{ $this->aboutus()?->title_2 }}</h3>
+                        <h3 class="text-xl font-bold my-3">{{ $this->aboutus()?->title_2 }}</h3>
                     @else
-                        <h3 class="text-lg font-bold my-3">Title 2 is not added</h3>
+                        <h3 class="text-xl font-bold my-3">Title 2 is not added</h3>
                     @endif
 
                     @if ($this->aboutus()?->description_2)
@@ -169,7 +169,7 @@
                     </button>
                 </div>
             </div>
-            <div class="w-1/3 my-3 flex ms-20 relative">
+            <div class="w-1/3 my-3 flex ms-20 relative mb-10">
                 <div class="my-3 mx-3">
                     <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
@@ -177,11 +177,11 @@
                               d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
                     </svg>
                 </div>
-                <div class=" w-60 mx-3">
+                <div class=" w-full mx-3">
                     @if ($this->aboutus()?->title_3)
-                        <h3 class="text-lg font-bold my-3">{{ $this->aboutus()?->title_3 }}</h3>
+                        <h3 class="text-xl font-bold my-3">{{ $this->aboutus()?->title_3 }}</h3>
                     @else
-                        <h3 class="text-lg font-bold my-3">Title 1 is not added</h3>
+                        <h3 class="text-xl font-bold my-3">Title 1 is not added</h3>
                     @endif
 
                     @if ($this->aboutus()?->description_3)

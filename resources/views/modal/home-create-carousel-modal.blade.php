@@ -2,7 +2,7 @@
 @if ($carouselCreateStatus)
     <div class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 max-h-full bg-[rgba(0,0,0,0.4)]"
          aria-hidden="true" tabindex="-1">
-        <div class="relative p-4 w-full max-w-lg max-h-full left-1/2 -translate-x-1/2">
+        <div class="relative p-4 w-full max-w-2xl max-h-full left-1/2 -translate-x-1/2">
             <!-- Modal content -->
             <div class="relative bg-white rounded-lg shadow">
                 <!-- Modal header -->
@@ -25,14 +25,14 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
-                    <div class="p-3">
+                    <div class="p-5">
                         <div class="relative">
-                            <div class="flex justify-center">
+                            <div class="flex justify-center h-44">
                                 @if (isset($createImages))
-                                    <img class="rounded-lg w-full" src="{{ $createImages->temporaryUrl() }}"
+                                    <img class="rounded-lg w-full h-full object-cover" src="{{ $createImages->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
-                                    <img class="rounded-lg w-full" src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                                    <img class="rounded-lg w-full h-full object-cover" src="{{ asset('defaultImage/defaultImage.jpg') }}"
                                          alt="default image" />
                                 @endif
                             </div>
@@ -52,9 +52,9 @@
                                  class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
                             </div>
                         </div>
-                        <div>
+                        <div class="mt-3">
                             <input class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
-                                   type="text" wire:model='createBannerDescription' />
+                                   type="text" wire:model='createBannerDescription' placeholder="Banner description" />
                         </div>
                     </div>
                 </div>

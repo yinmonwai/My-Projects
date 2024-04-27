@@ -28,15 +28,15 @@
                     <div class="flex justify-center">
                         <div class=" relative">
                             @if ($this->ourServices()->intro_image_path && isset($introImages))
-                                <img class="rounded-lg w-full h-full" src="{{ $introImages->temporaryUrl() }}"
+                                <img class="rounded-lg w-1/2 mx-auto h-full" src="{{ $introImages->temporaryUrl() }}"
                                      alt="preview image" />
                             @else
                                 @if ($this->ourServices()->intro_image_path)
-                                    <img class="rounded-lg w-full h-full"
+                                    <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ asset('storage/' . $this->ourServices()->intro_image_path) }}"
                                          alt="intro image" />
                                 @else
-                                    <img class="rounded-lg w-full h-full"
+                                    <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                                 @endif
                             @endif
@@ -53,7 +53,7 @@
                                        accept="image/*" wire:change='choosePhoto' />
                             </div>
                             <div
-                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 mx-auto h-full bg-black opacity-50 rounded-lg">
                             </div>
                         </div>
                     </div>

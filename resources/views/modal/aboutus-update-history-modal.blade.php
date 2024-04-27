@@ -21,17 +21,17 @@
                     </button>
                 </div>
                 <!-- Modal body -->
-                <div class="px-10 py-5">
-                    <div class="mt-5">
+                <div class="p-10">
+                    <div class="mt-3">
                         <livewire:success-alert />
                     </div>
-                    <div class="py-5 flex justify-center">
+                    <div class="pb-5 flex justify-center">
                         <div class=" relative">
                             @if (isset($historyImages))
-                                <img class="rounded-lg w-full h-full" src="{{ $historyImages->temporaryUrl() }}"
+                                <img class="rounded-lg w-1/2 mx-auto h-full" src="{{ $historyImages->temporaryUrl() }}"
                                      alt="preview image" />
                             @else
-                                <img class="rounded-lg w-full h-full" src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                                <img class="rounded-lg w-1/2 mx-auto h-full" src="{{ asset('defaultImage/defaultImage.jpg') }}"
                                      alt="default image" />
                             @endif
                             <div
@@ -47,13 +47,13 @@
                                        accept="image/*" wire:change='choosePhoto' />
                             </div>
                             <div
-                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 mx-auto h-full bg-black opacity-50 rounded-lg">
                             </div>
                         </div>
                     </div>
                     <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mt-3"
                               type="text" wire:model='companyHistory' placeholder="Company history" rows="5"
-                              cols="10"><textarea>
+                              cols="10"></textarea>
                 </div>
                 <!-- Modal footer -->
                 <div class="flex justify-end items-center p-4 md:p-5 border-t border-gray-200 rounded-b">

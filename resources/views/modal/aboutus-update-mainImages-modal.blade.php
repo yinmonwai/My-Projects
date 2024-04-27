@@ -25,19 +25,19 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
-                    <div class="py-5 flex justify-center">
-                        <div class="py-5 flex justify-center">
-                            <div class="mx-3 relative">
+                    <div class="pb-5 flex justify-center">
+                        <div class=" flex justify-center">
+                            <div class="mx-3 relative w-full ">
                                 @if ($this->aboutus()?->main_image_path && isset($createImages))
-                                    <img class="rounded-lg w-full h-full" src="{{ $createImages->temporaryUrl() }}"
+                                    <img class="rounded-lg w-full h-36 object-cover" src="{{ $createImages->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
                                     @if ($this->aboutus()->main_image_path)
-                                        <img class="rounded-lg w-full h-full"
+                                        <img class="rounded-lg w-full h-36 object-cover"
                                              src="{{ asset('storage/' . $this->aboutus()->main_image_path) }}"
                                              alt="main image" />
                                     @else
-                                        <img class="rounded-lg w-full h-full"
+                                        <img class="rounded-lg w-full h-36 object-cover"
                                              src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                                     @endif
                                 @endif

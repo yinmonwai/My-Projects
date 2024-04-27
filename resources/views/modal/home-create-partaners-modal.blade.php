@@ -26,32 +26,32 @@
                         <livewire:success-alert />
                     </div>
                     <div class="py-5 flex justify-center">
-                            <div class="mx-3 relative">
+                        <div class="mx-3 relative">
+                            <div class="relative">
                                 @if (isset($createImages))
-                                    <img class="rounded-lg w-full h-full" src="{{ $createImages->temporaryUrl() }}"
+                                    <img class="rounded-lg w-20 h-20 mx-auto" src="{{ $createImages->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
-
-                                        <img class="rounded-lg w-full h-full" src="{{ asset('defaultImage/defaultImage.jpg') }}"
-                                             alt="default image" />
+                                    <img class="rounded-lg w-20 h-20 mx-auto"
+                                         src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                                 @endif
                                 <div
-                                     class="w-10 h-10 bg-primary rounded-full border-3 border-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center text-white z-10">
+                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-20 h-full bg-black opacity-50 rounded-lg">
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-primary rounded-full border-3 border-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center text-white z-10">
                                     <label for="createFile">
                                         <svg class="w-5 h-5 cursor-pointer" xmlns="http://www.w3.org/2000/svg"
-                                             fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                             stroke="currentColor">
+                                            fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                                d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
                                         </svg>
                                     </label>
-                                    <input class="hidden" id="createFile" type="file"
-                                           wire:model='createImages' accept="image/*" wire:change='choosePhoto' />
-                                </div>
-                                 <div
-                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                    <input class="hidden" id="createFile" type="file" wire:model='createImages'
+                                        accept="image/*" wire:change='choosePhoto' />
                                 </div>
                             </div>
+                        </div>
                     </div>
                 </div>
                 <!-- Modal footer -->

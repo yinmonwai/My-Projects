@@ -132,8 +132,8 @@ class OurServicesPage extends Component
     public function services2Save()
     {
         $this->ourServices()->update([
-            'title_3' => $this->title3,
-            'description_3' => $this->des3,
+            'title_2' => $this->title2,
+            'description_2' => $this->des2,
         ]);
 
         $this->dispatch('updateSuccess')->to(SuccessAlert::class);
@@ -166,14 +166,3 @@ class OurServicesPage extends Component
         return view('livewire.pages.our-services-page');
     }
 }
-
-// main_image_path' => null,
-//             'intro_image_path' => null,
-//             'our_services_title' => null,
-//             'our_services_description' => null,
-//             'title_1' => null,
-//             'description_1' => null,
-//             'title_3' => null,
-//             'description_2' => null,
-//             'title_3' => null,
-//             'description_3' => null,

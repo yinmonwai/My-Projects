@@ -8,7 +8,7 @@
                 <!-- Modal header -->
                 <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t">
                     <h3 class="text-xl font-semibold text-gray-900">
-                        Edit introduction image
+                       Create about us
                     </h3>
                     <button class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
                             type="button" wire:click='closeSecondMissionModal'>
@@ -26,9 +26,9 @@
                         <livewire:success-alert />
                     </div>
                     <div class="px-5 py-3">
-                        <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mt-3"
+                        <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mb-3"
                                type="text" wire:model='title2' placeholder="Mission title" />
-                        <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mt-3" wire:model='des2'
+                        <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mb-3" wire:model='des2'
                                   cols="10" rows="5" placeholder="Mission description"></textarea>
                     </div>
                 </div>

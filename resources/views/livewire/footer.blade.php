@@ -1,7 +1,7 @@
 <div>
     <div class="bg-primary w-full py-10">
         <div class="flex">
-            <div class="w-1/3 mt-5">
+            <div class="w-1/2 mt-5">
                 <div class="flex justify-end">
                     <button class="text-white bg-green-600 rounded-md p-2 mx-1 mt-3" type="button" wire:click='createModal'>
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -14,7 +14,7 @@
                 @foreach ($this->footer() as $item)
                     <div class="text-white ms-10 mt-5">
                         <div class="w-full flex items-center justify-between">
-                            <h3 class="font-bold text-xl">{{ $item->title }}</h3>
+                            <h3 class="font-bold text-2xl">{{ $item->title }}</h3>
                             <div>
                                 <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
                                         wire:click='openUpdateModal({{ $item->id }})'>
@@ -40,8 +40,8 @@
                     </div>
                 @endforeach
             </div>
-            <div class="2/3 w-full">
-                <div class="w-1/3">
+            <div class="w-1/2">
+                <div class="w-1/2">
                     <div class="ms-20 mt-5">
                         <h3 class="font-bold text-xl text-white flex items-center">
                             <span>Our Services</span>

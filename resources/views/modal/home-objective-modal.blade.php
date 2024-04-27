@@ -8,7 +8,7 @@
                 <!-- Modal header -->
                 <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t">
                     <h3 class="text-xl font-semibold text-gray-900">
-                        Edit introduction image
+                        Edit introduction objectives image
                     </h3>
                     <button class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
                             type="button" wire:click='closeCompanyObjModal'>
@@ -29,15 +29,15 @@
                         <div class="relative">
                             <div class="flex justify-center">
                                 @if ($this->companyObjectivesItem() && isset($companyImg))
-                                    <img class="rounded-lg w-full" src="{{ $companyImg->temporaryUrl() }}"
+                                    <img class="rounded-lg w-1/2" src="{{ $companyImg->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
                                     @if ($this->companyObjectivesItem()->company_obj_image_path)
-                                        <img class="rounded-lg w-full"
+                                        <img class="rounded-lg w-1/2"
                                              src="{{ asset('storage/' . $this->companyObjectivesItem()->company_obj_image_path) }}"
                                              alt="Carousel's image {{ $this->companyObjectivesItem()->id }}" />
                                     @else
-                                         <img class="rounded-lg w-full"
+                                         <img class="rounded-lg w-1/2"
                                              src="{{ asset('defaultImage/defaultImage.jpg') }}"
                                              alt="default image" />
                                     @endif
@@ -56,7 +56,7 @@
                                        wire:model='companyImg' accept="image/*" wire:change='choosePhoto' />
                             </div>
                             <div
-                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                 class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 h-full bg-black opacity-50 rounded-lg">
                             </div>
                         </div>
                         <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mt-3"

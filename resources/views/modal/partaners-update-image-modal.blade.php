@@ -25,19 +25,19 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
-                    <div class=" flex justify-center">
+                    <div class="mb-5 flex justify-center">
                         <div class=" flex justify-center">
                             <div class="mx-3 relative">
                                 @if ($this->partanersAndAssociates()?->main_image_path && isset($createImages))
-                                    <img class="rounded-lg w-full h-full" src="{{ $createImages->temporaryUrl() }}"
+                                    <img class="rounded-lg w-1/2 mx-auto h-full" src="{{ $createImages->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
                                     @if ($this->partanersAndAssociates()->main_image_path)
-                                        <img class="rounded-lg w-full h-full"
+                                        <img class="rounded-lg w-1/2 mx-auto h-full"
                                              src="{{ asset('storage/' . $this->partanersAndAssociates()->main_image_path) }}"
                                              alt="main image" />
                                     @else
-                                        <img class="rounded-lg w-full h-full"
+                                        <img class="rounded-lg w-1/2 mx-auto h-full"
                                              src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                                     @endif
                                 @endif
@@ -55,7 +55,7 @@
                                            accept="image/*" wire:change='choosePhoto' />
                                 </div>
                                 <div
-                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-full h-full bg-black opacity-50 rounded-lg">
+                                     class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 mx-auto h-full bg-black opacity-50 rounded-lg">
                                 </div>
                             </div>
                         </div>

@@ -1,9 +1,12 @@
 <div>
     <div class="my-10">
-        <div class="text-center font-bold text-2xl text-slate-800 my-5">
+        <div class="text-center font-bold text-2xl text-slate-800 mt-5 mb-3">
             <h3>About us</h3>
         </div>
-        <div class="flex">
+        <div class="flex justify-center">
+                <div class="w-14 h-1 bg-secondary "></div>
+        </div>
+        <div class="flex mt-10">
             @foreach ($this->homeAboutus() as $key => $item)
                 <div class="w-1/3 flex justify-center ms-10 relative">
                     <div class="w-80 text-slate-800 flex">

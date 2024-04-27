@@ -93,14 +93,14 @@
             </button>
         </div>
 
-        <div class="w-full my-5">
-            <div class="columns-3 gap-5 mx-20">
+        <div class="w-[90%] mx-auto my-5">
+                <div class="grid grid-cols-3 gap-3">
                 @forelse ($this->communityGalleries() as $item)
                     <div class="relative">
                         <img class="w-full h-60 mb-5"
                              src="{{ asset('storage/' . $item->community_gallery_image_path) }}"
                              alt="community gallery image" />
-                        <div class="w-full h-full absolute left-0 top-0 bg-black opacity-50"></div>
+                        <div class="w-full h-60 absolute left-0 top-0 bg-black opacity-50"></div>
                         <div class="absolute right-2 top-2">
                             <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
                                     wire:click='updateCommunityGalleryModal({{ $item->id }})'>
@@ -125,7 +125,7 @@
                         <span class="text-xl">Community gallery is not added.</span>
                     </div>
                 @endforelse
-            </div>
+                </div>
         </div>
     </div>
     {{-- modal area --}}

@@ -34,6 +34,7 @@ class SuccessAlert extends Component
     public function closeAlert()
     {
         $this->alertStatus = false;
+        $this->reset('message');
     }
 
     public function render()

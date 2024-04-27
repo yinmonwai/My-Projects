@@ -1,13 +1,12 @@
 <div>
     <div class="w-full flex relative">
         <div class="w-1/2 relative">
-            @if ($this->homePageIntroduction()->intro_main_image_path)
+            @if ($this->homePageIntroduction()?->intro_main_image_path)
                 <img class="w-full h-[45rem]"
-                     src="{{ asset('storage/' . $this->homepageIntroduction()->intro_main_image_path) }}"
+                     src="{{ asset('storage/' . $this->homepageIntroduction()?->intro_main_image_path) }}"
                      alt="intro section image" />
             @else
-                <img class="w-full h-[45rem]"
-                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
+                <img class="w-full h-[45rem]" src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
             @endif
             <div class="absolute right-5 top-5 z-30 text-primary">
                 <button class="bg-secondary  w-10 h-10 flex justify-center items-center rounded-lg text-white focus:ring-seconbg-secondary"
@@ -23,11 +22,13 @@
         <div class="w-1/2 flex justify-center mt-10 relative">
             <div class="w-96">
                 <h3 class="text-slate-800 font-bold text-2xl my-3" wire:click='openTitleStatus'>
-                    {{ $this->homepageIntroduction()->intro_title }}
+                    {{ $this->homepageIntroduction()?->intro_title ? $this->homepageIntroduction()->intro_title : 'Title is not added.' }}
                 </h3>
-                <h3 class="text-slate-800">{{ $this->homepageIntroduction()->intro_description }}</h3>
                 <div class="w-14 h-1 bg-secondary my-3"></div>
-                <div class="absolute right-16 -top-5  z-30 text-primary">
+                <h3 class="text-slate-800 mb-5">
+                    {{ $this->homepageIntroduction()?->intro_description ? $this->homepageIntroduction()->intro_description : 'Description is not added.' }}
+                </h3>
+                <div class="absolute right-16 -top-5  z-30 text-primary ">
                     <button class="bg-transparent border border-primary w-10 h-10 flex justify-center items-center rounded-lg hover:bg-primary hover:text-white"
                             type="button" wire:click='openTextModal'>
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -37,6 +38,14 @@
                         </svg>
                     </button>
                 </div>
+                <a href="" class="text-gray-700 font-bold">
+                    <span>Learn More <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                             fill="currentColor">
+                            <path fill-rule="evenodd"
+                                  d="M16.72 7.72a.75.75 0 0 1 1.06 0l3.75 3.75a.75.75 0 0 1 0 1.06l-3.75 3.75a.75.75 0 1 1-1.06-1.06l2.47-2.47H3a.75.75 0 0 1 0-1.5h16.19l-2.47-2.47a.75.75 0 0 1 0-1.06Z"
+                                  clip-rule="evenodd" />
+                        </svg></span>
+                </a>
             </div>
         </div>
         <div class="absolute left-1/2 top-1/3 -translate-x-1/2 translate-y-20 z-10">
@@ -45,11 +54,11 @@
                     <div class="w-80 h-64  mx-5 relative mt-10">
                         @if ($obj->company_obj_image_path)
                             <img class="w-full h-full rounded-lg"
-                                src="{{ asset('storage/' . $obj->company_obj_image_path) }}" alt="objective image path" />
+                                 src="{{ asset('storage/' . $obj->company_obj_image_path) }}"
+                                 alt="objective image path" />
                         @else
-                             <img class="w-full h-full rounded-lg"
-                                    src="{{ asset('defaultImage/defaultImage.jpg') }}"
-                                    alt="default image">
+                            <img class="w-full h-full rounded-lg" src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                                 alt="default image">
                         @endif
                         <div class="absolute left-0 top-1/2 -translate-y-1/2 z-10 px-3">
                             <span class="text-white text-2xl font-bold">0{{ $obj->id }}</span>

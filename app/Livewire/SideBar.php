@@ -146,8 +146,8 @@ class SideBar extends Component
             $this->bannerInformation[$item->id] = $item->banner_description;
         }
 
-        $this->introTitle = $homePageIntro->intro_title;
-        $this->introDescription = $homePageIntro->intro_description;
+        $this->introTitle = $homePageIntro?->intro_title;
+        $this->introDescription = $homePageIntro?->intro_description;
 
         foreach ($companyObjective as $key => $item) {
             $this->objectivesDes[$item->id] = $item->company_objective;

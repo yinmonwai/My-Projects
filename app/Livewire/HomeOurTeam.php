@@ -20,6 +20,9 @@ class HomeOurTeam extends Component
     public $ourTeamStatus = false;
     public $ourTeamDesStatus = false;
     public $description = '';
+    public $ourTeamCreatetatus = false;
+    public $createImages;
+    public $createDescription = '';
 
     #[Computed]
     public function homeOurTeam() {
@@ -46,7 +49,7 @@ class HomeOurTeam extends Component
 
     }
 
-    public function save() {
+    public function update() {
         foreach ($this->images as $id => $image) {
             $this->id = $id;
             $newPhoto = $image;
@@ -63,6 +66,33 @@ class HomeOurTeam extends Component
 
         $this->reset('images');
         $this->dispatch('updateSuccess')->to(SuccessAlert::class);
+    }
+
+    public function ourTeamModal() {
+        $this->ourTeamCreatetatus = true;
+    }
+
+    public function closeOurTeamModal() {
+        $this->ourTeamCreatetatus = false;
+    }
+
+    public function save() {
+         if (isset($this->createImages)) {
+            $hashName = uniqid() . $this->createImages->hashName();
+            $this->createImages->storeAs('public/ourTeamImages', $hashName);
+        }
+
+        ModelsHomeOurTeam::create([
+            'our_team_img_path' => 'ourTeamImages/' . $hashName,
+
+        ]);
+
+        ModelsHomeOurTeam::query()->update([
+            'our_team_description' => $this->createDescription,
+        ]);
+
+        $this->reset('createImages', 'createDescription');
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
     }
 
     public function render()
