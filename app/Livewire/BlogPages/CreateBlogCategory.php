@@ -29,7 +29,7 @@ class CreateBlogCategory extends Component
 
     #[Computed]
     public function categories() {
-        $category = BlogCategory::paginate(3);
+        $category = BlogCategory::paginate(10);
         return $category;
     }
 

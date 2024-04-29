@@ -32,19 +32,19 @@ Route::get('/blog', BlogPage::class)->name('page@blog');
 Route::get('/viewBlogposts/{id?}', ViewBlogPost::class)->name('page@viewBlogPosts');
 
 // blog
-Route::get('/createblog', BlogPageDashboard::class)->name('page@blogDasahboard');
+Route::get('/trendingPosts', BlogPageDashboard::class)->name('page@trendingPosts');
 Route::get('/createCategories', CreateBlogCategory::class)->name('page@createCategories');
 Route::get('/blogPosts', BlogPosts::class)->name('page@blogposts');
 Route::get('/createPosts', CreatePosts::class)->name('page@createPosts');
 Route::get('/updatePosts/{id?}', UpdateBlogPage::class)->name('page@updatePosts');
 Route::get('/updateBlog/{id?}', UpdateFinalBlogPosts::class)->name('page@finalBlogPostsUpdate');
 
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
-])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
-});
+// Route::middleware([
+//     'auth:sanctum',
+//     config('jetstream.auth_session'),
+//     'verified',
+// ])->group(function () {
+//     Route::get('/', function () {
+//         return view('livewire.pages.home-page');
+//     })->name('dashboard');
+// });

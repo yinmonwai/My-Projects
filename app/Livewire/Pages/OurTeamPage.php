@@ -136,6 +136,7 @@ class OurTeamPage extends Component
 
     public function render()
     {
+        // dd('our team page');
         return view('livewire.pages.our-team-page')->layout('components.layouts.app');
     }
 }

@@ -8,6 +8,7 @@ use App\Models\BlogCategory;
 use App\Models\FinalBlogPosts;
 use App\UpdateImage;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -132,6 +133,8 @@ class BlogPage extends Component
         ->orderBy('view', 'desc')
         ->whereBetween('view', [max(1, $maxValue - 5), $maxValue])
         ->get();
+
+        // dd($finalBlogPosts);
 
         $this->trendingPosts = $finalBlogPosts;
     }

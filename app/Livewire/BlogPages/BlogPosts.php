@@ -22,7 +22,7 @@ class BlogPosts extends Component
 
     #[Computed]
     public function blogPosts() {
-        $posts = FinalBlogPosts::paginate(1);
+        $posts = FinalBlogPosts::paginate(10);
         return $posts;
     }
 

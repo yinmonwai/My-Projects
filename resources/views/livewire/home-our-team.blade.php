@@ -1,23 +1,23 @@
 <div>
-    {{-- swiper  --}}
-    <link href="{{ asset('assets/css/swiper-bundle.min.css') }}" rel="stylesheet">
 
     <div class="bg-primary pb-5 px-10 relative">
         <div class="absolute right-5 top-5  z-30 text-primary">
             <div class="flex items-center">
-                <button class="text-white bg-green-600 rounded-md p-2 mr-3" type="button" wire:click='ourTeamModal'>
-                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                         stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
-                </button>
-                <button class="text-white bg-secondary rounded-md p-2" type="button" wire:click='openModal'>
-                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                         stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                              d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                    </svg>
-                </button>
+                @can('edit-settings')
+                    <button class="text-white bg-green-600 rounded-md p-2 mr-3" type="button" wire:click='ourTeamModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </button>
+                    <button class="text-white bg-secondary rounded-md p-2" type="button" wire:click='openModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
+                @endcan
             </div>
         </div>
         <div class="text-center font-bold text-2xl text-slate-800 text-white py-5">
@@ -40,7 +40,9 @@
                             @endif
                         </div>
                     @empty
-                        iei
+                        <div class="text-center w-full text-lg">
+                            <span class="text-white">Our team is not added</span>
+                        </div>
                     @endforelse
                 </div>
                 <!-- If we need pagination -->
@@ -79,29 +81,4 @@
         @include('modal.home-ourteam-modal')
         @include('modal.home-create-ourTeam-modal')
     </div>
-
-    {{-- swiper  --}}
-    <script src="{{ asset('assets/js/swiper-bundle.min.js') }}"></script>
-    <script>
-        const swiper = new Swiper('.swiper', {
-            // Optional parameters
-            direction: 'horizontal',
-            loop: true,
-
-            // If we need pagination
-            pagination: {
-                el: '.swiper-pagination',
-            },
-
-            // Navigation arrows
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-
-            autoHeight: true,
-            slidesPerView: 4,
-            spaceBetween: 10,
-        });
-    </script>
 </div>

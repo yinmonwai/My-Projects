@@ -60,7 +60,7 @@
                             </div>
                         </div>
                         <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mt-3"
-                                   type="text" wire:model='companyObjective' />
+                                   type="text" wire:model='companyObjective' placeholder="company objective"/>
                     </div>
                 </div>
                 <!-- Modal footer -->

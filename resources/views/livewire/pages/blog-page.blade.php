@@ -12,26 +12,30 @@
             <h1 class="text-2xl text-white font-bold italic">Blog</h1>
         </div>
         <div class="absolute right-16 top-5 z-30 text-white">
-            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                    wire:click='updateMainImageModal'>
-                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                     stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                </svg>
-            </button>
+            @can('edit-settings')
+                <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                        wire:click='updateMainImageModal'>
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                    </svg>
+                </button>
+            @endcan
         </div>
     </div>
 
     <div class="w-[90%]  mx-auto flex justify-end my-5">
-        <a class="px-4 py-3 rounded-lg bg-green-600 text-white text-sm mr-10 flex items-center"
-           href="{{ route('page@blogDasahboard') }}" wire:navigate>Create Post
-            <svg class="w-5 h-5 inline ms-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                 stroke-width="1.5" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-            </svg>
-        </a>
+        @can('edit-settings')
+            <a class="px-4 py-3 rounded-lg bg-green-600 text-white text-sm mr-10 flex items-center"
+            href="{{ route('page@trendingPosts') }}" wire:navigate>Create Post
+                <svg class="w-5 h-5 inline ms-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+            </a>
+        @endcan
     </div>
 
     <div class="w-[90%] mx-auto flex my-10">
@@ -112,14 +116,16 @@
                 <div class="my-5">
                     <div class="flex justify-between items-end my-5">
                         <h3 class="font-bold my-3 text-lg">About us</h3>
-                        <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                                wire:click='aboutusIntroModal'>
-                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                 stroke-width="1.5" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                            </svg>
-                        </button>
+                        @can('edit-settings')
+                            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                                    wire:click='aboutusIntroModal'>
+                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                                </svg>
+                            </button>
+                        @endcan
                     </div>
                     <p>
                         {{ $this->blog()->aboutus_description }}
@@ -127,8 +133,8 @@
                 </div>
 
                 <div>
-                    <h3 class="italic">Popular posts</h3>
-                    <div class="mt-4">
+                    <h3 class="italic font-bold">Popular posts</h3>
+                    <div class="mt-2">
                         @forelse ($trendingPosts as $item)
                             <div class="w-full flex">
                                 <div class="w-[40%]">
@@ -148,18 +154,25 @@
                                         <span>{{ \Carbon\Carbon::parse($item->created_at)->format("M d") }}</span>
                                     </div>
                                     <div class="ms-5 text-sm">
-                                        {!! Str::substr($item->description, 0, 70) !!}...
+                                        @if (strlen($item->description) > 70)
+                                            {!! Str::substr($item->description, 0, 70) !!}
+                                        @else
+                                            {!! $item->description !!}
+                                        @endif
                                     </div>
                                 </div>
                             </div>
                         @empty
+                            <div class="w-full">
+                                <span>There is no trending posts</span>
+                            </div>
                         @endforelse
                     </div>
                 </div>
 
-                <div>
-                    <h3 class="italic">Categories</h3>
-                    <ul class="mt-4">
+                <div class="mt-10">
+                    <h3 class="italic font-bold">Categories</h3>
+                    <ul class="mt-2">
                         @forelse ($this->blogCategories() as $category)
                             <li class="py-3 border-b border-gray-400">
                                 <button class="{{ $category->id == $categoryId ? 'text-primary' : '' }}"
@@ -176,7 +189,7 @@
                                 </button>
                             </li>
                         @empty
-                            <li class="text-2xl">There is no category.</li>
+                            <li class="">There is no category.</li>
                         @endforelse
                     </ul>
                 </div>

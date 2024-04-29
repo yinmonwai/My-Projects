@@ -7,7 +7,7 @@
         <livewire:home-our-team />
         <livewire:home-partaners />
         <livewire:clients-review />
-        <div class="w-full flex">
+        <div class="w-full flex py-10">
             <div class="w-1/2">
                 <livewire:frequently-asked-question />
             </div>

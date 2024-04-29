@@ -12,14 +12,16 @@
             <h1 class="text-2xl text-white font-bold italic">About us</h1>
         </div>
         <div class="absolute right-16 top-5 z-30 text-white">
-            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                    wire:click='updateImageModal'>
-                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                     stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                </svg>
-            </button>
+            @can('edit-settings')
+                <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                        wire:click='updateImageModal'>
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                    </svg>
+                </button>
+            @endcan
         </div>
     </div>
 
@@ -59,14 +61,16 @@
         </div>
 
         <div class="absolute right-16 top-5 z-30 text-white">
-            <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                    wire:click='updateHistoryModal'>
-                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                     stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                </svg>
-            </button>
+            @can('edit-settings')
+                <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                        wire:click='updateHistoryModal'>
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                    </svg>
+                </button>
+            @endcan
         </div>
     </div>
 
@@ -80,7 +84,7 @@
         <div class="flex w-full justify-center">
             <div class="w-1/3 my-3 flex ms-20 relative mb-10">
                 <div class="my-3 mx-3">
-                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                               d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
@@ -90,7 +94,7 @@
                     @if ($this->aboutus()?->title_1)
                         <h3 class="text-xl font-bold my-3">{{ $this->aboutus()?->title_1 }}</h3>
                     @else
-                        <h3 class="text-xl font-bold my-3">Title 1 is not added</h3>
+                        <h3 class="text-xl font-bold my-3">Title 1</h3>
                     @endif
 
                     @if ($this->aboutus()?->description_1)
@@ -99,7 +103,7 @@
                         </p>
                     @else
                         <p>
-                            Description 1 is not added
+                            Description 1
                         </p>
                     @endif
                     <div class="mt-5">
@@ -113,14 +117,16 @@
                     </div>
                 </div>
                 <div class="absolute right-16 -top-5 z-30 text-white">
-                    <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                            wire:click='firstMissionModal'>
-                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                             stroke-width="1.5" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                        </svg>
-                    </button>
+                    @can('edit-settings')
+                        <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                                wire:click='firstMissionModal'>
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                        </button>
+                    @endcan
                 </div>
             </div>
 
@@ -136,7 +142,7 @@
                     @if ($this->aboutus()?->title_2)
                         <h3 class="text-xl font-bold my-3">{{ $this->aboutus()?->title_2 }}</h3>
                     @else
-                        <h3 class="text-xl font-bold my-3">Title 2 is not added</h3>
+                        <h3 class="text-xl font-bold my-3">Title 2</h3>
                     @endif
 
                     @if ($this->aboutus()?->description_2)
@@ -145,7 +151,7 @@
                         </p>
                     @else
                         <p>
-                            Description 2 is not added
+                            Description 2
                         </p>
                     @endif
                     <div class="mt-5">
@@ -159,14 +165,16 @@
                     </div>
                 </div>
                 <div class="absolute right-16 -top-5 z-30 text-white">
-                    <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                            wire:click='secondMissionModal'>
-                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                             stroke-width="1.5" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                        </svg>
-                    </button>
+                    @can('edit-settings')
+                        <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                                wire:click='secondMissionModal'>
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                        </button>
+                    @endcan
                 </div>
             </div>
             <div class="w-1/3 my-3 flex ms-20 relative mb-10">
@@ -181,7 +189,7 @@
                     @if ($this->aboutus()?->title_3)
                         <h3 class="text-xl font-bold my-3">{{ $this->aboutus()?->title_3 }}</h3>
                     @else
-                        <h3 class="text-xl font-bold my-3">Title 1 is not added</h3>
+                        <h3 class="text-xl font-bold my-3">Title 1</h3>
                     @endif
 
                     @if ($this->aboutus()?->description_3)
@@ -190,7 +198,7 @@
                         </p>
                     @else
                         <p>
-                            Description 3 is not added
+                            Description 3
                         </p>
                     @endif
                     <div class="mt-5">
@@ -204,14 +212,16 @@
                     </div>
                 </div>
                 <div class="absolute right-16 -top-5 z-30 text-white">
-                    <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
-                            wire:click='thirdMissionModal'>
-                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                             stroke-width="1.5" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                        </svg>
-                    </button>
+                    @can('edit-settings')
+                        <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button"
+                                wire:click='thirdMissionModal'>
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                        </button>
+                    @endcan
                 </div>
             </div>
         </div>

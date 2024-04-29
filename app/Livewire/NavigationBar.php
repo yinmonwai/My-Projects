@@ -8,11 +8,13 @@ use App\UpdateImage;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 
 class NavigationBar extends Component
 {
     use WithFileUploads;
     use UpdateImage;
+    use WithPagination;
 
     public $updateImageStatus = false;
     public $updatePhoneStatus = false;
@@ -33,7 +35,7 @@ class NavigationBar extends Component
     #[Computed]
     public function contactForm()
     {
-        $form = ContactForm::get();
+        $form = ContactForm::simplePaginate(2);
         return $form;
     }
 
@@ -109,7 +111,11 @@ class NavigationBar extends Component
     }
 
     public function showHideInbox() {
-        $this->inboxStatus = !$this->inboxStatus;
+        $this->inboxStatus = true;
+    }
+
+    public function closeInbox() {
+        $this->inboxStatus = false;
     }
 
     public function render()

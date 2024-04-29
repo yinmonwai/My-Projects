@@ -6,8 +6,11 @@ use Livewire\Component;
 
 class HomePage extends Component
 {
+
+
     public function render()
     {
+        $this->dispatch('refresh');
         return view('livewire.pages.home-page')->layout('components.layouts.app');
     }
 }

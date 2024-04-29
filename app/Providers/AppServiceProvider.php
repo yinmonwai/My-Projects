@@ -2,10 +2,10 @@
 
 namespace App\Providers;
 
-use App\Events\CreateEvent;
-use App\Listeners\CreateListener;
-use Illuminate\Console\Scheduling\Event;
+use App\Models\User;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,5 +24,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::unguard();
+        Gate::define('edit-settings', function (User $user) {
+            return $user->is_admin ? Response::allow() : Response::deny('You must be an administrator');
+        });
     }
 }

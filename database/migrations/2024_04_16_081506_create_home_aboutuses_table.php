@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('home_aboutuses', function (Blueprint $table) {
             $table->id();
             $table->string('aboutus_title')->nullable();
-            $table->string('aboutus_descrption')->nullable();
+            $table->longText('aboutus_descrption')->nullable();
             $table->timestamps();
         });
     }
