@@ -16,6 +16,13 @@
     @endphp
 
     <div class="">
+
+        {{-- home button --}}
+        <div class="fixed bottom-5 right-5">
+            <a class="w-16 h-16 rounded-full bg-primary text-center block text-white flex justify-center items-center"
+               href="{{ route('page@home') }}">Home</a>
+        </div>
+
         <div class="flex w-full">
             <div class="w-1/5 py-2 px-2 border-r border-gray-400 bg-primary h-[130vh]">
                 <div class="ms-5 mt-5">
@@ -28,7 +35,8 @@
                 </div>
                 <ul class="text-white mt-8">
                     <li class="ms-5 my-5">
-                        <a class=" {{ Route::currentRouteName() == 'page@trendingPosts' ? 'text-secondary': '' }}" href="{{ route('page@trendingPosts') }}" wire:navigate>
+                        <a class=" {{ Route::currentRouteName() == 'page@trendingPosts' ? 'text-secondary' : '' }}"
+                           href="{{ route('page@trendingPosts') }}">
                             <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none"
                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -37,7 +45,8 @@
                             Trending Post</a>
                     </li>
                     <li class="ms-5 my-5">
-                        <a class="{{ Route::currentRouteName() == 'page@blogposts' ? 'text-secondary' : '' }}" href="{{ route('page@blogposts') }}" wire:navigate>
+                        <a class="{{ Route::currentRouteName() == 'page@blogposts' || Route::currentRouteName() == 'page@finalBlogPostsUpdate' ? 'text-secondary' : '' }}"
+                           href="{{ route('page@blogposts') }}">
                             <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none"
                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -46,7 +55,8 @@
                             Blog Post</a>
                     </li>
                     <li class="ms-5 my-5">
-                        <a class="{{ Route::currentRouteName() == 'page@createCategories' ? 'text-secondary' : '' }}" href="{{ route('page@createCategories') }}" wire:navigate>
+                        <a class="{{ Route::currentRouteName() == 'page@createCategories' ? 'text-secondary' : '' }}"
+                           href="{{ route('page@createCategories') }}">
                             <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none"
                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -56,7 +66,8 @@
                             Create Category</a>
                     </li>
                     <li class="ms-5 my-5">
-                        <a class="{{ Route::currentRouteName() == 'page@createPosts' ? 'text-secondary' : '' }}" href="{{ route('page@createPosts') }}" wire:navigate>
+                        <a class="{{ Route::currentRouteName() == 'page@createPosts' || Route::currentRouteName() == 'page@updatePosts' ? 'text-secondary' : '' }}"
+                           href="{{ route('page@createPosts') }}">
                             <svg class="w-5 h-5 inline mr-4" xmlns="http://www.w3.org/2000/svg" fill="none"
                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -66,7 +77,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="w-4/5 py-5 overflow-auto h-screen">
+            <div class="w-4/5 py-5 overflow-auto h-[95vh]">
                 <nav class="border-b border-gray-400 pb-5 px-2">
                     <h3 class="font-bold text-xl ms-10">Dennis Finance Blog</h3>
                 </nav>

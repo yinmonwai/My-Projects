@@ -99,17 +99,6 @@ class Carousel extends Component
 
     public function render()
     {
-        return view('livewire.carousel')->layout('components.layouts.app');
+        return view('livewire.carousel')->layout('components.layouts0.app');
     }
 }
-
-
-
-
-
-
-
-
-
-
-

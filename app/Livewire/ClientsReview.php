@@ -8,6 +8,7 @@ use App\UpdateImage;
 use App\UpdateImages;
 use App\UpdateText;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -84,18 +85,21 @@ class ClientsReview extends Component
             'client_ratings' => $this->rating,
         ]);
 
-        redirect()->route('page@home');
+        $this->dispatch('updateSuccess')->to(SuccessAlert::class);
     }
 
-    public function createClientReview() {
+    public function createClientReview()
+    {
         $this->clientReviewCreateStatus = true;
     }
 
-    public function closeCreateModal() {
+    public function closeCreateModal()
+    {
         $this->clientReviewCreateStatus = false;
     }
 
-    public function save() {
+    public function save()
+    {
         if (isset($this->createImages)) {
             $hashName = uniqid() . $this->createImages->hashName();
             $this->createImages->storeAs('public/clientsReview', $hashName);
@@ -112,13 +116,15 @@ class ClientsReview extends Component
         redirect()->route('page@home');
     }
 
-    public function deleteClientReview($id) {
+    public function deleteClientReview($id)
+    {
         ModelsClientsReview::findOrFail($id)->delete();
         redirect()->route('page@home');
     }
 
     public function render()
     {
-        return view('livewire.clients-review')->layout('components.layouts.app');
+        $clientsReview = $this->clientsReview();
+        return view('livewire.clients-review', compact('clientsReview'))->layout('components.layouts.app');
     }
 }

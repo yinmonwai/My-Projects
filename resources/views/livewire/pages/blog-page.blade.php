@@ -105,7 +105,7 @@
                 <div class="relative w-full">
                     <input class="outline-none border-none focus:border focus:border-primary p-3 bg-gray-200 w-full rounded-lg placeholder:text-primary"
                            type="text" placeholder="Type key workd" wire:model='search' wire:keyup='searchBlog' />
-                    <div class="absolute -right-[90%] top-[50%] -translate-y-3 w-full h-full">
+                    <div class="absolute right-3 top-[50%] -translate-y-3">
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                              stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"

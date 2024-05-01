@@ -16,6 +16,7 @@
         "vite": "^5.0"
     },
     "dependencies": {
+        "alpine-splide": "^1.2.0",
         "flowbite": "^2.3.0",
         "quill": "^2.0.0",
         "swiper": "^11.1.1"

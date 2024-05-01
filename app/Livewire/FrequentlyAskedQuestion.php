@@ -75,7 +75,7 @@ class FrequentlyAskedQuestion extends Component
     public function delete($id) {
         ModelsFrequentlyAskedQuestion::where('id', $id)->delete();
     }
-
+    
     private function initialAccordion() {
         foreach ($this->frequentlyAskedQuestion() as $item) {
             $this->accordion[$item->id] = false;

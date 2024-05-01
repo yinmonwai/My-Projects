@@ -1,5 +1,4 @@
 import './bootstrap';
-// import 'flowbite';
 
 var swiper = new Swiper('.swiper', {
     // Optional parameters

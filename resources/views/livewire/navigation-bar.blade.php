@@ -93,7 +93,7 @@
         </div>
     </div>
     {{-- {{ auth()->user() }} --}}
-    <nav class="px-5 py-3 flex items-center justify-between">
+    <nav class="px-5 py-5 flex items-center justify-between">
         <div class="flex items-center">
             <a href="{{ route('page@home') }}">
                 @if ($this->companyContactInfo()->company_logo)
@@ -115,72 +115,82 @@
             @endcan
         </div>
         <div>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@home') == 'page@home' ? 'font-bold border-b-2 border-primary pb-3' : '' }} " href="{{ route('page@home') }}" wire:navigate>Home</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@aboutus') == 'page@aboutus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}" href="{{ route('page@aboutus') }}" wire:navigate>About us</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@ourteam') == 'page@ourteam' ? 'font-bold border-b-2 border-primary pb-3' : '' }}" href="{{ route('page@ourteam') }}" wire:navigate>Our Team</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@partaners') == 'page@partaners' ? 'font-bold border-b-2 border-primary pb-3' : '' }}" href="{{ route('page@partaners') }}" wire:navigate>Partners & Associates</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@ourServices') == 'page@ourServices' ? 'font-bold border-b-2 border-primary pb-3' : '' }}" href="{{ route('page@ourServices') }}" wire:navigate>Our Services</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@blog') == 'page@blog' ? 'font-bold border-b-2 border-primary pb-3' : '' }}" href="{{ route('page@blog') }}" wire:navigate>Blog</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@community') == 'page@community' ? 'font-bold border-b-2 border-primary pb-3' : '' }}" href="{{ route('page@community') }}" wire:navigate>Commnnity</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@contactus') == 'page@contactus' ? 'font-bold border-b-2 border-primary pb-3' :'' }}" href="{{ route('page@contactus') }}" wire:navigate>Contacts</a>
-            <span class="relative">
-                <button class="mx-5 text-primary" type="button" wire:click='showHideInbox'>
-                    <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
-                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                              d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-                    </svg>
-                </button>
-                <span
-                      class=" w-5 h-w-5 rounded-full bg-red-600 absolute right-4 -top-3 text-white flex justify-center text-sm">{{ $this->contactForm()->count() }}</span>
-                @if ($inboxStatus)
-                    <div
-                         class="w-96 py-10 bg-white shadow-lg border border-gray-400 absolute right-0 top-9 z-40 p-5 rounded-md overflow-auto">
-                        <div class="flex w-full justify-end">
-                            <button type="button" wire:click='closeInbox'>
-                                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                                </svg>
-                            </button>
-                        </div>
-                        @forelse ($this->contactForm() as $item)
-                            <div>
-                                <h3 class="font-bold text-lg">{{ $item->subject }}</h3>
-                                <span class="text-sm pt-1 italic block mt-3">
-                                    <svg class="w-4 h-4 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                              d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-                                    </svg>
-                                    {{ $item->first_name }} {{ $item->last_name }}
-                                </span>
-                                <span class="text-sm pt-1 italic block">
-                                    <svg class="w-4 h-4 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                              d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                                    </svg>
-                                    {{ $item->phone_number }}
-                                </span>
-                                <p class="mt-5">{{ $item->message }}</p>
-                                @if (!$loop->last)
-                                    <div class="w-full h-1 bg-secondary my-3"></div>
-                                @endif
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@home') == 'page@home' ? 'font-bold border-b-2 border-primary pb-3' : '' }} "
+               href="{{ route('page@home') }}">Home</a>
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@aboutus') == 'page@aboutus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@aboutus') }}">About us</a>
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@ourteam') == 'page@ourteam' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@ourteam') }}">Our Team</a>
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@partaners') == 'page@partaners' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@partaners') }}">Partners & Associates</a>
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@ourServices') == 'page@ourServices' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@ourServices') }}">Our Services</a>
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@blog') == 'page@blog' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@blog') }}">Blog</a>
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@community') == 'page@community' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@community') }}">Commnnity</a>
+            <a class="text-primary mx-2 {{ Route::currentRouteName('page@contactus') == 'page@contactus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@contactus') }}">Contacts</a>
+               @can('edit-settings')
+                    <span class="relative">
+                        <button class="mx-5 text-primary" type="button" wire:click='showHideInbox'>
+                            <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                            </svg>
+                        </button>
+                        <span
+                            class=" w-5 h-w-5 rounded-full bg-red-600 absolute right-4 -top-3 text-white flex justify-center text-sm">{{ $this->contactForm()->count() }}</span>
+                        @if ($inboxStatus)
+                            <div
+                                class="w-96 py-10 bg-white shadow-lg border border-gray-400 absolute right-0 top-9 z-40 p-5 rounded-md overflow-auto">
+                                <div class="flex w-full justify-end">
+                                    <button type="button" wire:click='closeInbox'>
+                                        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                @forelse ($this->contactForm() as $item)
+                                    <div>
+                                        <h3 class="font-bold text-lg">{{ $item->subject }}</h3>
+                                        <span class="text-sm pt-1 italic block mt-3">
+                                            <svg class="w-4 h-4 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                                            </svg>
+                                            {{ $item->first_name }} {{ $item->last_name }}
+                                        </span>
+                                        <span class="text-sm pt-1 italic block">
+                                            <svg class="w-4 h-4 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                                            </svg>
+                                            {{ $item->phone_number }}
+                                        </span>
+                                        <p class="mt-5">{{ $item->message }}</p>
+                                        @if (!$loop->last)
+                                            <div class="w-full h-1 bg-secondary my-3"></div>
+                                        @endif
+                                    </div>
+
+                                @empty
+                                    <div>
+                                        <span>There is no inbox</span>
+                                    </div>
+                                @endforelse
+                                <div class="mt-5">
+                                    {{ $this->contactForm()->links(data: ['scrollTo' => false]) }}
+                                </div>
                             </div>
 
-                        @empty
-                            <div>
-                                <span>There is no inbox</span>
-                            </div>
-                        @endforelse
-                        <div class="mt-5">
-                            {{ $this->contactForm()->links(data: ['scrollTo' => false]) }}
-                        </div>
-                    </div>
-
-                @endif
-            </span>
+                        @endif
+                    </span>
+               @endcan
         </div>
     </nav>
 
