@@ -8,7 +8,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                               d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
                     </svg>
-                    @if ($this->companyContactInfo()->phone_number)
+                    @if ($this->companyContactInfo()?->phone_number)
                         <span class="px-3">{{ $this->companyContactInfo()->phone_number }}</span>
                     @else
                         <span class="px-3">Phone number is not add</span>
@@ -32,7 +32,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                               d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                     </svg>
-                    @if ($this->companyContactInfo()->working_hour)
+                    @if ($this->companyContactInfo()?->working_hour)
                         <span>{{ $this->companyContactInfo()->working_hour }}</span>
                     @else
                         <span>Working hour is not added</span>
@@ -58,7 +58,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                               d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                     </svg>
-                    @if ($this->companyContactInfo()->address)
+                    @if ($this->companyContactInfo()?->address)
                         <span>{{ $this->companyContactInfo()->address }}</span>
                     @else
                         <span>Address is not added</span>
@@ -96,7 +96,7 @@
     <nav class="px-5 py-5 flex items-center justify-between">
         <div class="flex items-center">
             <a href="{{ route('page@home') }}">
-                @if ($this->companyContactInfo()->company_logo)
+                @if ($this->companyContactInfo()?->company_logo)
                     <img class="w-44" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                          alt="logo image" />
                 @else
@@ -128,7 +128,7 @@
             <a class="text-primary mx-2 {{ Route::currentRouteName('page@blog') == 'page@blog' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
                href="{{ route('page@blog') }}">Blog</a>
             <a class="text-primary mx-2 {{ Route::currentRouteName('page@community') == 'page@community' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
-               href="{{ route('page@community') }}">Commnnity</a>
+               href="{{ route('page@community') }}">Community</a>
             <a class="text-primary mx-2 {{ Route::currentRouteName('page@contactus') == 'page@contactus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
                href="{{ route('page@contactus') }}">Contacts</a>
                @can('edit-settings')

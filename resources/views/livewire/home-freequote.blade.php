@@ -1,6 +1,6 @@
 <div>
     <div class="w-full h-56 overflow-hidden mt-10 relative">
-        @if ($this->homeFreequote()->free_quote_image_path)
+        @if ($this->homeFreequote()?->free_quote_image_path)
             <img class="w-full h-full object-cover"
                 src="{{ asset('storage/' . $this->homeFreequote()->free_quote_image_path) }}" alt="freequote image " />
         @else
@@ -11,7 +11,7 @@
             <div class="w-1/2 text-white flex justify-center">
                 <div class="mt-16 ms-24">
                     <h1 class="font-bold text-5xl">Get a free quote today</h1>
-                    <p class="my-5">{{ $this->homeFreequote()->free_quote_description }}</p>
+                    <p class="my-5">{{ $this->homeFreequote()?->free_quote_description }}</p>
                 </div>
             </div>
             <div class="w-1/2 relative">
