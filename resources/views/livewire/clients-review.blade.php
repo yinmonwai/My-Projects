@@ -13,7 +13,6 @@
                 @click="forward()">
             <i class="fas fa-chevron-right text-2xl font-bold text-gray-500"></i>
         </button>
-
         <div class="relative h-80 mx-auto mt-10" style="width: 40rem">
             <template x-for="(item, index) in clientsReview">
                 <div class="absolute top-0" x-show="currentIndex == index + 1"
@@ -84,6 +83,8 @@
                     </div>
                 </div>
             </template>
+            
+
         </div>
     </div>
 
