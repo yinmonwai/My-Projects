@@ -97,7 +97,7 @@
         <div class="flex items-center">
             <a href="{{ route('page@home') }}">
                 @if ($this->companyContactInfo()?->company_logo)
-                    <img class="w-44" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
+                    <img class="w-16" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                          alt="logo image" />
                 @else
                     <img class="w-16" src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default" />
