@@ -66,14 +66,8 @@
         </div>
         <div class="flex justify-center my-5">
             <div>
-                <button class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white"
-                        type="button">
-                    Contact us
-                </button>
-                <button class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white"
-                        type="button">
-                    About us
-                </button>
+                <a href="{{route('page@contactus')}}" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white">Contact us</a>
+                <a href="{{route('page@aboutus')}}" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white">About us</a>
             </div>
         </div>
 
