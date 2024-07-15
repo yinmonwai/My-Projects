@@ -60,10 +60,26 @@
                             </div>
                         </div>
                         <div class="flex items-center mt-10 ">
-                            <div>
+                            {{-- <div>
                                 <img class="rounded-full w-20 h-20" alt="item"
                                      :src="`http://127.0.0.1:8000/storage/${item.client_image_path}`" />
+                            </div> --}}
+                            {{-- @if ($this->clientReviewItem()?->client_image_path)
+                                <img class="rounded-full w-20 h-20" alt="item" src="{{ asset('storage/' . $this->clientReviewItem()->client_image_path) }}"
+                                alt="logo image" />
+                            @else
+                                <img class="rounded-full w-20 h-20" alt="item" src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default" />
+
+                            @endif --}}
+                            {{-- <div>
+                                <img class="rounded-full w-20 h-20" alt="item" src="{{asset('storage/' . $this->clientReviewItem()->client_image_path) }}" alt="default" />
+                                
+                            </div> --}}
+                            <div>
+                                <img class="rounded-full w-20 h-20" alt="item"
+                                     :src="`storage/${item.client_image_path}`" />
                             </div>
+                            
                             <div class="ms-5 text-lg font-bold text-white">
                                 <div>
                                     <span x-text="item.client_name"> </span>
