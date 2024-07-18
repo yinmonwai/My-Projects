@@ -9,7 +9,7 @@
         @endif
         <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
         <div class="absolute left-1/2 top-1/2  z-10 -translate-x-1/2 -translate-y-1/2">
-            <h1 class="text-2xl text-white font-bold italic">Partaners & Associates</h1>
+            <h1 class="text-2xl text-white font-bold italic">Partners & Associates</h1>
         </div>
         <div class="absolute right-16 top-5 z-30 text-white">
             @can('edit-settings')
@@ -28,7 +28,7 @@
     <div class="w-[90%] mx-auto">
         <div class="my-5">
             <div class="flex justify-between w-full">
-                <h3 class="text-2xl font-bold">Our Partaners</h3>
+                <h3 class="text-2xl font-bold">Our Partners</h3>
                 @can('edit-settings')
                     <button class="text-white bg-secondary rounded-md p-2 mx-1 mt-3" type="button" wire:click='updateDesModal'>
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -45,7 +45,7 @@
             @if ($this->partanersAndAssociates()->partaners_description)
                 <p>{{ $this->partanersAndAssociates()->partaners_description }}</p>
             @else
-                <p>Partaners descrption is not added</p>
+                <p>Partners descrption is not added</p>
             @endif
         </div>
 
