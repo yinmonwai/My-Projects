@@ -78,7 +78,7 @@
             @endcan
         </div>
 
-        <h3 class="text-2xl font-bold mt-5">Our Team Member</h3>
+        <h3 class="text-2xl font-bold mt-5">Our Team Members</h3>
         <div class="w-14 h-1 bg-secondary my-3"></div>
 
         <div class="grid grid-cols-3 gap-4">

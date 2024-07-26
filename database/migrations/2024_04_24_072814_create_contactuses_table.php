@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('contactuses', function (Blueprint $table) {
             $table->id();
             $table->string('main_image_path')->nullable();
+            $table->string('form_image_path')->nullable();
             $table->timestamps();
         });
     }

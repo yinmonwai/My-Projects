@@ -1,5 +1,4 @@
 <!-- Main modal -->
-@if ($contactusStatus)
     <div class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 max-h-full bg-[rgba(0,0,0,0.4)]"
          aria-hidden="true" tabindex="-1">
         <div class="relative p-4 w-full max-w-lg max-h-full left-1/2 -translate-x-1/2">
@@ -27,14 +26,18 @@
                     </div>
                     <div class="mb-5 flex justify-center">
                         <div class="mx-3 relative">
-                            @if ($this->contactus()->main_image_path && isset($createImages))
+                            @if (isset($createImages))
                                 <img class="rounded-lg w-1/2 mx-auto h-full" src="{{ $createImages->temporaryUrl() }}"
                                      alt="preview image" />
                             @else
-                                @if ($this->contactus()->main_image_path)
+                                @if ($this->contactus()->main_image_path && $this->contact_us_type == 'background')
                                     <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ asset('storage/' . $this->contactus()->main_image_path) }}"
                                          alt="main image" />
+                                @elseif ($this->contactus()->form_image_path && $this->contact_us_type == 'image')
+                                    <img class="rounded-lg w-1/2 mx-auto h-full"
+                                        src="{{ asset('storage/' . $this->contactus()->form_image_path) }}"
+                                        alt="main image" />
                                 @else
                                     <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
@@ -61,9 +64,8 @@
                 <!-- Modal footer -->
                 <div class="flex justify-end items-center p-4 md:p-5 border-t border-gray-200 rounded-b">
                     <button class="text-white bg-primary hover:bg-primary focus:ring-4 focus:outline-none focus:ring-primary font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-                            type="button" wire:click='updateImage'>Save</button>
+                            type="button" wire:click='{{$contact_us_type == 'background' ? 'updateImage' : 'updateFormImage'}}'>Save</button>
                 </div>
             </div>
         </div>
     </div>
-@endif

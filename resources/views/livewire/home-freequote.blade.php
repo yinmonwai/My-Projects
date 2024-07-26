@@ -16,10 +16,9 @@
             </div>
             <div class="w-1/2 relative">
                 <div class=" flex justify-center w-full h-full items-center">
-                    <button class="bg-primary px-4 py-3 rounded-lg focus:border-primary focus:ring-primary text-white"
-                            type="button">
+                    <a href="" class="bg-primary px-4 py-3 rounded-lg focus:border-primary focus:ring-primary text-white">
                         Call us today
-                    </button>
+                    </a>
                 </div>
                 <div class="absolute right-5 top-5  z-30 text-primary">
                     @can('edit-settings')

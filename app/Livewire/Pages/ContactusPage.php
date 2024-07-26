@@ -18,6 +18,7 @@ class ContactusPage extends Component
     use UpdateImage;
 
     public $contactusStatus = false;
+    public $contact_us_type;
     public $createImages;
     #[Validate('required')]
     public $firstName = '';
@@ -42,13 +43,19 @@ class ContactusPage extends Component
         return $info;
     }
 
-    public function contactusModal() {
+    public function contactusModal($type) {
+        $this->reset('createImages');
+        $this->contact_us_type = $type;
         $this->contactusStatus = true;
     }
 
     public function closeContactusModal() {
         $this->contactusStatus = false;
     }
+
+    // public function closeContactusImageModal() {
+    //     $this->contactusStatus = false;
+    // }
 
     public function choosePhoto() {
 
@@ -63,6 +70,18 @@ class ContactusPage extends Component
 
         $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
         $this->dispatch('updateSuccess')->to(SuccessAlert::class);
+    }
+
+    public function updateFormImage() {
+        $newPhoto = $this->createImages;
+        $oldPhoto = $this->contactus()->form_image_path;
+        $imagePath = 'formImages';
+        $acceptModal = $this->contactus();
+        $columnName = 'form_image_path';
+
+        $this->updateSingleImage($newPhoto, $oldPhoto, $imagePath, $acceptModal, $columnName);
+
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
     }
 
     public function submitContactForm() {

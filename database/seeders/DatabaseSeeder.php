@@ -116,7 +116,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Contactus::create([
-            'main_image_path' => null
+            'main_image_path' => null,
+            'form_image_path' => null
         ]);
 
         OurTeam::create([
