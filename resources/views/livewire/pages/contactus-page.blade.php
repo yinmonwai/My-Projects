@@ -1,6 +1,6 @@
 <div>
     <div class="w-full h-52 relative">
-       
+
         @if ($this->contactus()?->main_image_path)
             <img class="w-full h-full object-cover" src="{{ asset('storage/' . $this->contactus()?->main_image_path) }}"
                  alt="image path" />
@@ -63,7 +63,7 @@
                 </label>
                 <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="email" type="email" placeholder="you@example.com">
               </div>
-              
+
               <div class="mb-4">
                 <label class="block text-gray-700 text-sm font-bold mb-2">
                   Select a topic:
@@ -79,14 +79,14 @@
                   <button type="button" class="bg-gray-200 text-gray-700 py-2 px-4 rounded-full">Slack Connect</button>
                 </div>
               </div>
-        
+
               <div class="mb-4">
                 <label class="block text-gray-700 text-sm font-bold mb-2" for="message">
                   Or tell us what you need help with:
                 </label>
                 <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="message" placeholder="Your message here..."></textarea>
               </div>
-              
+
               <div class="flex items-center justify-between">
                 <button class="bg-purple-800 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="button">
                   Submit
@@ -94,8 +94,8 @@
               </div>
             </form>
         </div> --}}
-        
-       
+
+
         {{-- <div>
             <img class="absolute left-0 bottom-0 w-full" src="{{ asset('assets/images/wave.png') }}" alt="wave" />
         </div> --}}
@@ -105,8 +105,8 @@
             <h3>Get in touch</h3>
         </div>
 
-        
-        
+
+
         <div class="w-full flex justify-center">
             <div class=" w-[60%] ">
                 <div>
@@ -194,11 +194,11 @@
                     </div>
                 </div>
             </div>
-        
+
             <div class="w-3/5 flex justify-center border bg-contactus-secondary shadow-lg">
                 <div class="w-full md:w-3/5 lg:w-2/5 px-4">
                     <h3 class="text-center text-white font-bold pt-5 pb-5 text-2xl">Get in touch</h3>
-                
+
                     <div>
                         <livewire:success-alert />
                     </div>
@@ -283,13 +283,13 @@
     </div>
 
     <div class="flex justify-center min-h-screen items-center bg-gray-100">
-        <div class="flex flex-col md:flex-row bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="flex flex-row bg-white rounded-lg shadow-lg overflow-hidden">
             @if ($this->contactus()?->form_image_path)
-                 <div class="md:w-1/2">
+                 <div class="w-1/2">
                     <img src="{{ asset('storage/' . $this->contactus()?->form_image_path) }}" alt="Contact Us Image" class="w-full h-full object-cover">
                 </div>
             @else
-                <div class="md:w-1/2">
+                <div class="w-1/2">
                     <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Contact Us Image" class="w-80 h-full object-cover">
                 </div>
             @endif
@@ -304,7 +304,7 @@
                     </button>
                 @endcan
             </div>
-            <div class="md:w-1/2 p-6 bg-white">
+            <div class="w-1/2 p-6 bg-white">
                 <h3 class="text-center font-bold text-2xl mb-4">Contact Us</h3>
                 <form action="" wire:submit.prevent='submitContactForm'>
                     <div class="flex space-x-4 mb-4">
@@ -358,10 +358,10 @@
             </div>
         </div>
     </div>
-    
-    
-    
-    
+
+
+
+
    {{-- <div class="flex justify-center">
         <div class="w-2/5 bg-white bg-opacity-50 backdrop-blur-lg rounded-lg shadow-lg">
             <h3 class="text-center font-bold pt-5 pb-5 text-2xl">Get in touch</h3>
@@ -370,7 +370,7 @@
 
     <div class="flex justify-center my-4">
         <div class="w-2/5 flex justify-center bg-slate-500 shadow-lg">
-            
+
             <div class="w-full md:w-3/5 lg:w-2/5 px-4">
                 <div>
                     <livewire:success-alert />
@@ -430,7 +430,7 @@
 
     {{-- <div class="flex flex-row bg-contactus-secondary">
                 <div class="w-full md:w-4/5 lg:w-1/2 h-screen flex flex-col  justify-center ">
-                    
+
                         <h3 class="font-bold italic text-3xl text-center text-white">Visit</h3>
                         <div class="flex flex-col  text-white divide-y justify-center">
                             <div class="w-full  px-5 py-3">
@@ -446,13 +446,13 @@
                                 <span>{{ $this->companyContactInfo()->phone_number ? $this->companyContactInfo()->phone_number : 'Phone number is not added' }}</span>
                             </div>
                         </div>
-                    
+
                 </div>
 
 
                 <div class="flex justify-center w-full h-screen">
                     <div class="w-full md:w-3/5 lg:w-1/2  shadow-lg p-6 items-center">
-                        
+
                         <h3 class="font-bold text-3xl text-center text-white py-2">Get in touch</h3>
                         <div class="w-full">
                             <livewire:success-alert />
@@ -510,14 +510,14 @@
                 </div>
     </div> --}}
 
-      
-    
-    
-   
 
-    
-    
-    
+
+
+
+
+
+
+
 
     @if ($contactusStatus)
         @include('modal.contactus-update-image-modal')
