@@ -15,8 +15,8 @@ export default {
     theme: {
         extend: {
             colors: {
-                'primary': '#280274',
-                'secondary': '#FE7A36',
+                'primary': '#092c48',
+                'secondary': '#dab688',
                 'white': '#ffff',
                 'contactus-primary': "#96E9C6",
                 'contactus-secondary': "#3652AD",
@@ -24,6 +24,7 @@ export default {
             },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                arial: ['Arial', 'sans-serif'],
             },
         },
     },

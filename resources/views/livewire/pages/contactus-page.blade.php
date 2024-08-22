@@ -10,7 +10,7 @@
         @endif
         <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
         <div class="absolute left-1/2 top-1/2  z-10 -translate-x-1/2 -translate-y-1/2">
-            <h1 class="text-2xl text-white font-bold italic">Contact us</h1>
+            <h1 class="text-2xl text-white font-bold italic font-arial">Contact Us</h1>
         </div>
         <div class="absolute right-16 top-5 z-30 text-white">
             @can('edit-settings')
@@ -262,21 +262,21 @@
         </div>
     </div> --}}
 
-    <div class="flex flex-col items-center w-full text-white bg-contactus-secondary">
+    <div class="flex flex-col items-center w-full text-white bg-primary">
         <div class="w-full text-center">
-            <h3 class="font-bold italic text-2xl pt-3">Visit</h3>
+            <h3 class="font-bold italic text-2xl pt-3 font-arial">Visit</h3>
         </div>
-        <div class="w-full my-3 text-white flex flex-col items-center">
-            <div class="flex w-96 px-5 mb-3">
-                <h4 class="font-bold text-lg mr-2">Opening Hour</h4>
+        <div class="w-full my-3 text-white flex flex-col items-center font-arial">
+            <div class="flex w-96 px-5 mb-3 items-center">
+                <h4 class="font-bold text-lg mr-2 text-secondary">Opening Hour</h4>
                 <p>{{ $this->companyContactInfo()->working_hour ? $this->companyContactInfo()->working_hour : 'Working hour is not added' }}</p>
             </div>
-            <div class="flex w-96 px-5 mb-3">
-                <h4 class="font-bold text-lg mr-2">Address</h4>
+            <div class="flex w-96 px-5 mb-3 items-center">
+                <h4 class="font-bold text-lg mr-2 text-secondary">Address</h4>
                 <p>{{ $this->companyContactInfo()->address ? $this->companyContactInfo()->address : 'Address is not added' }}</p>
             </div>
-            <div class="flex w-96 px-5 mb-3">
-                <h4 class="font-bold text-lg mr-2">Phone</h4>
+            <div class="flex w-96 px-5 mb-3 items-center">
+                <h4 class="font-bold text-lg mr-2 text-secondary">Phone</h4>
                 <p>{{ $this->companyContactInfo()->phone_number ? $this->companyContactInfo()->phone_number : 'Phone number is not added' }}</p>
             </div>
         </div>
@@ -305,28 +305,28 @@
                 @endcan
             </div>
             <div class="w-1/2 p-6 bg-white">
-                <h3 class="text-center font-bold text-2xl mb-4">Contact Us</h3>
+                <h3 class="text-center font-bold text-2xl mb-4 font-arial text-primary">Contact Us</h3>
                 <form action="" wire:submit.prevent='submitContactForm'>
                     <div class="flex space-x-4 mb-4">
                         <div class="w-1/2">
-                            <input class="py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='firstName' placeholder="First Name" />
+                            <input class="font-arial py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='firstName' placeholder="First Name" />
                             @error('firstName')
-                                <div class="text-red-500 text-sm mt-1">
+                                <div class="text-red-500 text-sm mt-1 font-arial">
                                     {{ $message }}
                                 </div>
                             @enderror
                         </div>
                         <div class="w-1/2">
-                            <input class="py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='lastName' placeholder="Last Name" />
+                            <input class="font-arial py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='lastName' placeholder="Last Name" />
                             @error('lastName')
-                                <div class="text-red-500 text-sm mt-1">
+                                <div class="text-red-500 text-sm mt-1 font-arial">
                                     {{ $message }}
                                 </div>
                             @enderror
                         </div>
                     </div>
                     <div class="mb-4">
-                        <input class="py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='phoneNumber' placeholder="Phone Number" />
+                        <input class="font-arial py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='phoneNumber' placeholder="Phone Number" />
                         @error('phoneNumber')
                             <div class="text-red-500 text-sm mt-1">
                                 {{ $message }}
@@ -334,7 +334,7 @@
                         @enderror
                     </div>
                     <div class="mb-4">
-                        <input class="py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='subject' placeholder="Subject" />
+                        <input class="font-arial py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" type="text" wire:model='subject' placeholder="Subject" />
                         @error('subject')
                             <div class="text-red-500 text-sm mt-1">
                                 {{ $message }}
@@ -342,7 +342,7 @@
                         @enderror
                     </div>
                     <div class="mb-4">
-                        <textarea class="py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" wire:model='message' placeholder="Leave us a few words" rows="5"></textarea>
+                        <textarea class="font-arial py-2 px-3 border border-gray-300 rounded-md w-full placeholder-gray-400" wire:model='message' placeholder="Leave us a few words" rows="5"></textarea>
                         @error('message')
                             <div class="text-red-500 text-sm mt-1">
                                 {{ $message }}
@@ -350,7 +350,7 @@
                         @enderror
                     </div>
                     <div class="flex justify-center">
-                        <button class="px-6 py-2 bg-red-500 hover:bg-red-600 rounded-md text-white font-bold" type="submit">
+                        <button class="px-6 py-2 bg-secondary hover:bg-secondary/90 rounded-md text-white font-bold font-arial" type="submit">
                             Submit
                         </button>
                     </div>

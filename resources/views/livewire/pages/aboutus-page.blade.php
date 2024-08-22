@@ -9,7 +9,7 @@
         @endif
         <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
         <div class="absolute left-1/2 top-1/2  z-10 -translate-x-1/2 -translate-y-1/2">
-            <h1 class="text-2xl text-white font-bold italic">About us</h1>
+            <h1 class="text-2xl text-white font-bold italic font-arial">About Us</h1>
         </div>
         <div class="absolute right-16 top-5 z-30 text-white">
             @can('edit-settings')
@@ -24,10 +24,10 @@
             @endcan
         </div>
     </div>
-
+    <livewire:home-our-team />
     <div class="w-full flex relative">
         <div class="w-1/2">
-            <div class="mx-10 mt-10">
+            <div class="mx-10 my-10">
                 @if ($this->aboutus()?->intro_image_path)
                     <img src="{{ asset('storage/' . $this->aboutus()?->intro_image_path) }}" alt="intro image path" />
                 @else
@@ -37,19 +37,19 @@
         </div>
         <div class="w-1/2 flex justify-center">
             <div class="w-80 mt-20">
-                <h1 class="text-xl font-bold">Our Company History</h1>
+                <h1 class="text-xl font-bold font-arial">Background and Expertise</h1>
                 <div class="w-14 h-1 bg-secondary my-3"></div>
                 @if ($this->aboutus()?->company_history_description)
                     <p class="my-5">
                         {{ $this->aboutus()?->company_history_description }}
                     </p>
                 @else
-                    <p class="my-5">
-                        Company history is not added
+                    <p class="my-5 font-arial">
+                        Information is not added
                     </p>
                 @endif
                 <div class="mt-10">
-                    <a class="uppercase font-bold" href="">learn more
+                    <a class="uppercase font-bold font-arial" href="">learn more
                         <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
                              viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -74,7 +74,7 @@
         </div>
     </div>
 
-    <div class="mt-10">
+    {{-- <div class="mt-10">
         <div class="text-center font-bold text-2xl my-5">
             <h1>Our Mission</h1>
             <div class="w-full flex justify-center">
@@ -225,7 +225,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
     {{-- modal area --}}
     @include('modal.aboutus-update-mainImages-modal')

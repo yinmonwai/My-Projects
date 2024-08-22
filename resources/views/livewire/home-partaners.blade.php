@@ -1,7 +1,7 @@
 <div>
     <div class="relative">
-        <div class="text-center font-bold text-2xl text-slate-800 py-5">
-            <h3>Our Partaners</h3>
+        <div class="text-center font-bold text-2xl text-slate-800 py-5 font-arial">
+            <h3>Our Partners</h3>
         </div>
         <div class="flex justify-center my-5 overflow-auto w-full pb-10">
             <div class="flex">
@@ -27,7 +27,7 @@
                              alt="partaners image" />
                     @endif
                 @empty
-                    <p class="text-2xl">Partaners image is not added.</p>
+                    <p class="text-2xl font-arial">Partners image is not added.</p>
                 @endforelse
 
             </div>

@@ -6,8 +6,6 @@ use Livewire\Component;
 
 class HomePage extends Component
 {
-
-
     public function render()
     {
         $this->dispatch('refresh');

@@ -1,5 +1,5 @@
 <div>
-    <div class="text-2xl font-bold ms-20 my-5">
+    <div class="text-2xl font-bold ms-20 my-5 font-arial">
         <h3>Latest News</h3>
     </div>
     @forelse ($this->finalBlogPosts as $item)
@@ -11,7 +11,7 @@
                 </div>
                 <div class="w-2/5 ps-10">
                     <div class="mt-5 ms-5">
-                        <h3 class="font-bold text-xl">{{ $item->title }}</h3>
+                        <h3 class="font-bold text-xl font-arial">{{ $item->title }}</h3>
                     </div>
                     <div class="ms-5 text-md mt-5">
                         @if (strlen($item->description) > 70)
@@ -32,13 +32,13 @@
             </div>
         </div>
     @empty
-        <div class="w-full ps-20">
+        <div class="w-full ps-20 font-arial">
             <span>There is no trending posts</span>
         </div>
     @endforelse
 
     <div class="w-full flex justify-center mt-5">
-        <button class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white" type="button">
+        <button class="font-arial mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white" type="button">
             See More
         </button>
     </div>

@@ -9,6 +9,7 @@ use App\Livewire\BlogPages\UpdateBlogPage;
 use App\Livewire\BlogPages\UpdateBlogPosts;
 use App\Livewire\BlogPages\UpdateFinalBlogPosts;
 use App\Livewire\BlogPageUpdate;
+use App\Livewire\NewsInsightsPage;
 use App\Livewire\Pages\AboutusPage;
 use App\Livewire\Pages\BlogPage;
 use App\Livewire\Pages\CommunityPage;
@@ -19,6 +20,8 @@ use App\Livewire\Pages\OurServicesPage;
 use App\Livewire\Pages\OurTeamPage;
 use App\Livewire\Pages\Partaners;
 use App\Livewire\Pages\ViewBlogPost;
+use App\Livewire\SolutionsPage;
+use App\Livewire\ToolsAndResourcesPage;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomePage::class)->name('page@home');
@@ -30,6 +33,9 @@ Route::get('/community', CommunityPage::class)->name('page@community');
 Route::get('/contactus', ContactusPage::class)->name('page@contactus');
 Route::get('/blog', BlogPage::class)->name('page@blog');
 Route::get('/viewBlogposts/{id?}', ViewBlogPost::class)->name('page@viewBlogPosts');
+Route::get('/solutions', SolutionsPage::class)->name('page@solution');
+Route::get('/news_insights', NewsInsightsPage::class)->name('page@newsInsights');
+Route::get('/tools_&_resources', ToolsAndResourcesPage::class)->name('page@toolsAndResources');
 
 // blog
 Route::get('/trendingPosts', BlogPageDashboard::class)->name('page@trendingPosts');

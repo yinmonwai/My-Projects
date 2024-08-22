@@ -20,7 +20,7 @@
                 @endcan
             </div>
         </div>
-        <div class="text-center font-bold text-2xl text-slate-800 text-white py-5">
+        <div class="text-center font-bold text-2xl text-slate-800 text-white py-5 font-arial">
             <h3>Our Team</h3>
         </div>
         <div class="mt-5">
@@ -41,7 +41,7 @@
                         </div>
                     @empty
                         <div class="text-center w-full text-lg">
-                            <span class="text-white">Our team is not added</span>
+                            <span class="text-white font-arial">Our team is not added</span>
                         </div>
                     @endforelse
                 </div>
@@ -59,15 +59,15 @@
                 <input class="border border-gray-600 py-2 w-1/2 px-2 text-gray-700" wire:model='description'
                        wire:keydown.enter='updateDes' />
             @else
-                <p>
+                <p class="font-arial">
                     {{ isset($this->homeOurTeam()[0]) ? $this->homeOurTeam()[0]->our_team_description : 'No description is not added' }}
                 </p>
             @endif
         </div>
         <div class="flex justify-center my-5">
             <div>
-                <a href="{{route('page@contactus')}}" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white">Contact us</a>
-                <a href="{{route('page@aboutus')}}" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white">About us</a>
+                <a href="{{route('page@contactus')}}" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white font-arial">Contact Us</a>
+                {{-- <a href="{{route('page@aboutus')}}" class="mx-3 px-4 py-3 bg-secondary rounded-lg focus:border-secondary focus:ring-secondary text-white font-arial">About Us</a> --}}
             </div>
         </div>
 

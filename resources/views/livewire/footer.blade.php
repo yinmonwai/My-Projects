@@ -47,7 +47,7 @@
             <div class="w-1/2">
                 <div class="w-1/2">
                     <div class="ms-20 mt-5">
-                        <h3 class="font-bold text-xl text-white flex items-center">
+                        <h3 class="font-bold text-xl text-white flex items-center font-arial">
                             <span>Our Services</span>
                             <span class="ms-10">
                                 @can('edit-settings')

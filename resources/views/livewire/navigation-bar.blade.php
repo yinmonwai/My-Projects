@@ -2,16 +2,16 @@
     <div class="bg-primary flex items-center justify-between px-5 py-3">
         <div class="flex items-center">
             <div class="flex items-center">
-                <span class="text-white text-sm mx-3">
-                    <svg class="w-5 h-5 inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                <span class="text-white text-sm mx-3 font-arial flex items-center justify-center gap-1">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                               d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
                     </svg>
                     @if ($this->companyContactInfo()?->phone_number)
-                        <span class="px-3">{{ $this->companyContactInfo()->phone_number }}</span>
+                        <span>{{ $this->companyContactInfo()->phone_number }}</span>
                     @else
-                        <span class="px-3">Phone number is not add</span>
+                        <span>Phone number is not add</span>
                     @endif
                 </span>
                 @can('edit-settings')
@@ -26,8 +26,8 @@
                 @endcan
             </div>
             <div class="flex items-center">
-                <span class="text-white text-sm mx-3">
-                    <svg class="w-5 h-5 inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                <span class="text-white text-sm mx-3 font-arial flex items-center gap-1">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                               d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -50,8 +50,8 @@
                 @endcan
             </div>
             <div class="flex items-center">
-                <span class="text-white text-sm mx-3">
-                    <svg class="w-5 h-5 inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                <span class="text-white text-sm mx-3 font-arial flex items-center justify-center gap-1">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                               d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -100,7 +100,7 @@
                     <img class="w-16" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                          alt="logo image" />
                 @else
-                    <img class="w-16" src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default" />
+                    <img class="w-32" src="{{ asset('assets/images/dennis_logo.png') }}" alt="default" />
                 @endif
             </a>
             @can('edit-settings')
@@ -115,22 +115,28 @@
             @endcan
         </div>
         <div>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@home') == 'page@home' ? 'font-bold border-b-2 border-primary pb-3' : '' }} "
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@home') == 'page@home' ? 'font-bold border-b-2 border-primary pb-3' : '' }} "
                href="{{ route('page@home') }}">Home</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@aboutus') == 'page@aboutus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
-               href="{{ route('page@aboutus') }}">About us</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@ourteam') == 'page@ourteam' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
-               href="{{ route('page@ourteam') }}">Our Team</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@partaners') == 'page@partaners' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
-               href="{{ route('page@partaners') }}">Partners & Associates</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@ourServices') == 'page@ourServices' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@aboutus') == 'page@aboutus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@aboutus') }}">About Us</a>
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@solution') == 'page@solution' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@solution') }}">Solutions</a>
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@newsInsights') == 'page@newsInsights' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@newsInsights') }}">News & Insights</a>
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@toolsAndResources') == 'page@toolsAndResources' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@toolsAndResources') }}">Tools & Resources</a>
+            {{-- <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@ourteam') == 'page@ourteam' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@ourteam') }}">Our Team</a> --}}
+            {{-- <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@partaners') == 'page@partaners' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@partaners') }}">Partners & Associates</a> --}}
+            {{-- <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@ourServices') == 'page@ourServices' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
                href="{{ route('page@ourServices') }}">Our Services</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@blog') == 'page@blog' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@blog') == 'page@blog' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
                href="{{ route('page@blog') }}">Blog</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@community') == 'page@community' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
-               href="{{ route('page@community') }}">Community</a>
-            <a class="text-primary mx-2 {{ Route::currentRouteName('page@contactus') == 'page@contactus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
-               href="{{ route('page@contactus') }}">Contacts</a>
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@community') == 'page@community' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@community') }}">Community</a> --}}
+            <a class="text-primary font-arial mx-2 {{ Route::currentRouteName('page@contactus') == 'page@contactus' ? 'font-bold border-b-2 border-primary pb-3' : '' }}"
+               href="{{ route('page@contactus') }}">Contact Us</a>
                @can('edit-settings')
                     <span class="relative">
                         <button class="mx-5 text-primary" type="button" wire:click='showHideInbox'>

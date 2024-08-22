@@ -1,6 +1,6 @@
 <div>
     <div class="relative">
-        <div class="text-2xl font-bold ms-10 my-5">
+        <div class="text-2xl font-bold ms-10 my-5 font-arial">
             <h3>Frequently Asked Question</h3>
         </div>
         @forelse ($this->frequentlyAskedQuestion() as $item)
@@ -50,7 +50,7 @@
                 </div>
             </div>
         @empty
-            <div class="ms-10">
+            <div class="ms-10 font-arial">
                 <span>There is no frequently asked question.</span>
             </div>
         @endforelse
