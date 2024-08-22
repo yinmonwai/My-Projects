@@ -24,7 +24,8 @@
             @endcan
         </div>
     </div>
-    <livewire:home-our-team />
+    {{-- <livewire:home-our-team /> --}}
+    <livewire:pages.our-team-page />
     <div class="w-full flex relative">
         <div class="w-1/2">
             <div class="mx-10 my-10">
@@ -40,7 +41,7 @@
                 <h1 class="text-xl font-bold font-arial">Background and Expertise</h1>
                 <div class="w-14 h-1 bg-secondary my-3"></div>
                 @if ($this->aboutus()?->company_history_description)
-                    <p class="my-5">
+                    <p class="my-5 font-arial">
                         {{ $this->aboutus()?->company_history_description }}
                     </p>
                 @else

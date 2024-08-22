@@ -1,5 +1,5 @@
 <div>
-    <div class="w-full h-52 relative">
+    {{-- <div class="w-full h-52 relative">
         @if ($this->ourTeam()?->main_image_path)
             <img class="w-full h-full object-cover" src="{{ asset('storage/' . $this->ourTeam()?->main_image_path) }}"
                  alt="image path" />
@@ -22,7 +22,7 @@
                 </button>
             @endcan
         </div>
-    </div>
+    </div> --}}
 
     <div class="w-[90%] mx-auto">
         <div class="w-full flex justify-end">
@@ -45,18 +45,18 @@
                     <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
                 @endif
                 <div class="bg-secondary px-5 py-3 rounded-lg absolute left-0 bottom-0">
-                    <span class="text-2xl text-white bold">Head Of Operation</span>
+                    <span class="text-2xl text-white bold font-arial">Head Of Operation</span>
                 </div>
             </div>
             <div class="w-1/2 ms-20 mt-20">
-                <h1 class="my-3 font-bold text-2xl">
+                <h1 class="my-3 font-bold text-2xl font-arial">
                     {{ $this->ourTeam()->ceo_name ? $this->ourTeam()->ceo_name : 'Ceo name is not added' }}</h1>
                 <span class="font-bold italic text-primary mt-8 block">Head Of Operation</span>
-                <p class="my-3">
+                <p class="my-3 font-arial">
                     {{ $this->ourTeam()->ceo_description ? $this->ourTeam()->ceo_description : 'Ceo description is not added' }}
                 </p>
                 <div class="w-full bg-gray-400 p-10 relative mt-10">
-                    <p class="italic text-sm text-gray-700">{{ $this->ourTeam()->quote ? $this->ourTeam()->quote : '...' }}</p>
+                    <p class="italic text-sm text-gray-700 font-arial">{{ $this->ourTeam()->quote ? $this->ourTeam()->quote : '...' }}</p>
                     <div class="w-3 h-full bg-secondary absolute left-0 top-0">
                     </div>
                 </div>
@@ -78,7 +78,7 @@
             @endcan
         </div>
 
-        <h3 class="text-2xl font-bold mt-5">Our Team Members</h3>
+        <h3 class="text-2xl font-bold mt-5 font-arial">Our Team Members</h3>
         <div class="w-14 h-1 bg-secondary my-3"></div>
 
         <div class="grid grid-cols-3 gap-4">
@@ -88,14 +88,14 @@
                          alt="team member image path" />
 
                     <div class="mt-5">
-                        <h3 class="text-xl font-bold">{{ $member->team_member_name }}</h3>
+                        <h3 class="text-xl font-bold font-arial">{{ $member->team_member_name }}</h3>
                         <span
-                              class="text-primary italic font-bold my-2 inline-block">{{ $member->team_member_positions }}</span>
-                        <p>
+                              class="text-primary italic font-bold my-2 inline-block font-arial">{{ $member->team_member_positions }}</span>
+                        <p class="font-arial">
                             {{ $member->team_member_description }}
                         </p>
 
-                        <div class="my-5">
+                        <div class="my-5 font-arial">
                             <span class=" italic block my-2">Tel: {{ $member->team_member_phone }}</span>
                             <span class="italic block my-2">Mail: {{ $member->team_member_mail }}</span>
                         </div>
@@ -103,7 +103,7 @@
                     </div>
                 </div>
             @empty
-                <span class="text-xl py-5 block">Team Member is not added.</span>
+                <span class="text-xl py-5 block font-arial">Team Member is not added.</span>
             @endforelse
         </div>
 
