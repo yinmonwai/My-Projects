@@ -49,7 +49,7 @@
                         </div>
                     </div>
                     <div>
-                        <div class="p-10 bg-secondary rounded-lg mb-5 text-white relative ms-10"
+                        <div class="p-10 bg-secondary rounded-lg mb-5 text-white relative ms-10 font-arial"
                              x-data="{
                                  hasClientsReview: item.client_review !== ''
                              }">
@@ -73,14 +73,14 @@
                             @endif --}}
                             {{-- <div>
                                 <img class="rounded-full w-20 h-20" alt="item" src="{{asset('storage/' . $this->clientReviewItem()->client_image_path) }}" alt="default" />
-                                
+
                             </div> --}}
                             <div>
                                 <img class="rounded-full w-20 h-20" alt="item"
                                      :src="`storage/${item.client_image_path}`" />
                             </div>
-                            
-                            <div class="ms-5 text-lg font-bold text-white">
+
+                            <div class="ms-5 text-lg font-bold text-white font-arial">
                                 <div>
                                     <span x-text="item.client_name"> </span>
                                     <span x-text="item.client_company_name">Client company name</span>

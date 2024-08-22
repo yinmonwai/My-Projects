@@ -8,7 +8,7 @@
         </div>
         <div class="flex mt-10">
             @foreach ($this->homeAboutus() as $key => $item)
-                <div class="w-1/3 flex justify-center ms-10 relative">
+                <div class="w-1/3 flex justify-center ms-10 relative font-arial">
                     <div class="w-80 text-slate-800 flex">
                         <i
                            class="text-2xl @foreach ($iconsClass as $iconKey => $icon)

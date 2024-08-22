@@ -13,7 +13,7 @@
                     <div class="mt-5 ms-5">
                         <h3 class="font-bold text-xl font-arial">{{ $item->title }}</h3>
                     </div>
-                    <div class="ms-5 text-md mt-5">
+                    <div class="ms-5 text-md mt-5 font-arial">
                         @if (strlen($item->description) > 70)
                             {!! Str::substr($item->description, 0, 70) !!}
                         @else

@@ -22,7 +22,7 @@
                 </div>
                 <div class="ms-5 my-5 w-full">
                     <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-xl">{{ $item->question }}</h3>
+                        <h3 class="font-bold text-xl font-arial">{{ $item->question }}</h3>
                         <div class="mt-2 ms-5">
                             @can('edit-settings')
                                 <button class="text-primary border border-primary p-2 rounded-md hover:bg-primary hover:text-white mx-2"

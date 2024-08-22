@@ -14,7 +14,7 @@
                 </div>
 
                 @foreach ($this->footer() as $item)
-                    <div class="text-white ms-10 mt-5">
+                    <div class="text-white ms-10 mt-5 font-arial">
                         <div class="w-full flex items-center justify-between">
                             <h3 class="font-bold text-2xl">{{ $item->title }}</h3>
                             <div>
@@ -38,7 +38,7 @@
                                 @endcan
                             </div>
                         </div>
-                        <p class="mt-5">
+                        <p class="mt-5 font-arial">
                             {{ $item->description }}
                         </p>
                     </div>
@@ -61,7 +61,7 @@
                                 @endcan
                             </span>
                         </h3>
-                        <ul class="text-white">
+                        <ul class="text-white font-arial">
                             @foreach ($this->footerServices() as $item)
                                 <li class="flex w-full items-center justify-between">
                                     <div class="mx-2 my-2">

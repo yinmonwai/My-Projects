@@ -96,12 +96,12 @@
     <nav class="px-5 py-5 flex items-center justify-between">
         <div class="flex items-center">
             <a href="{{ route('page@home') }}">
-                @if ($this->companyContactInfo()?->company_logo)
+                {{-- @if ($this->companyContactInfo()?->company_logo)
                     <img class="w-16" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                          alt="logo image" />
-                @else
+                @else --}}
                     <img class="w-32" src="{{ asset('assets/images/dennis_logo.png') }}" alt="default" />
-                @endif
+                {{-- @endif --}}
             </a>
             @can('edit-settings')
                 <button class="text-white bg-secondary rounded-md p-2 mx-3 mt-3" type="button"

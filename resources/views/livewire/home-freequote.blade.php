@@ -11,7 +11,7 @@
             <div class="w-1/2 text-white flex justify-center">
                 <div class="mt-16 ms-24">
                     <h1 class="font-bold text-5xl font-arial">Get a free quote today</h1>
-                    <p class="my-5">{{ $this->homeFreequote()?->free_quote_description }}</p>
+                    <p class="my-5 font-arial">{{ $this->homeFreequote()?->free_quote_description }}</p>
                 </div>
             </div>
             <div class="w-1/2 relative">
