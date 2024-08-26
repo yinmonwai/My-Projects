@@ -25,11 +25,11 @@
         </div>
     </div>
     {{-- <livewire:home-our-team /> --}}
-    <div class="max-w-7xl flex relative mx-auto">
+    <div class="max-w-6xl flex relative mx-auto">
         <div class="w-1/2 flex items-center">
-            <div class="mx-10 my-10">
+            <div class="w-full py-10">
                 @if ($this->aboutus()?->intro_image_path)
-                    <img src="{{ asset('storage/' . $this->aboutus()?->intro_image_path) }}" alt="intro image path" />
+                    <img src="{{ asset('storage/' . $this->aboutus()?->intro_image_path) }}" alt="intro image path" class="w-full h-auto rounded-md" />
                 @else
                     <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image" />
                 @endif
