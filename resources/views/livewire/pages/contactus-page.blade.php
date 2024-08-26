@@ -283,14 +283,14 @@
     </div>
 
     <div class="flex justify-center min-h-screen items-center bg-gray-100">
-        <div class="flex flex-row bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="flex flex-row bg-white rounded-lg shadow-lg overflow-hidden mx-5">
             @if ($this->contactus()?->form_image_path)
                  <div class="w-1/2">
                     <img src="{{ asset('storage/' . $this->contactus()?->form_image_path) }}" alt="Contact Us Image" class="w-full h-full object-cover">
                 </div>
             @else
                 <div class="w-1/2">
-                    <img src="{{ asset('assets/images/contact_us.jpg') }}" alt="Default Contact Us Image" class="w-80 h-full object-cover">
+                    <img src="{{ asset('assets/images/contact_us.jpg') }}" alt="Default Contact Us Image" class="w-full h-full object-cover">
                 </div>
             @endif
             <div class="absolute text-white">
