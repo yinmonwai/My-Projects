@@ -37,7 +37,7 @@
                 </button>
             @endcan
         </div>
-        <div class="w-full flex  my-10">
+        {{-- <div class="w-full flex  my-10">
             <div class="w-1/2 flex justify-end relative">
                 @if ($this->ourTeam()->ceo_image_path)
                     <img src="{{ asset('storage/' . $this->ourTeam()->ceo_image_path) }}" alt="ceo image" />
@@ -62,7 +62,7 @@
                 </div>
             </div>
 
-        </div>
+        </div> --}}
     </div>
 
     <div class="w-[90%] mx-auto">

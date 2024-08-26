@@ -25,9 +25,8 @@
         </div>
     </div>
     {{-- <livewire:home-our-team /> --}}
-    <livewire:pages.our-team-page />
-    <div class="w-full flex relative">
-        <div class="w-1/2">
+    <div class="max-w-7xl flex relative mx-auto">
+        <div class="w-1/2 flex items-center">
             <div class="mx-10 my-10">
                 @if ($this->aboutus()?->intro_image_path)
                     <img src="{{ asset('storage/' . $this->aboutus()?->intro_image_path) }}" alt="intro image path" />
@@ -74,6 +73,7 @@
             @endcan
         </div>
     </div>
+    <livewire:pages.our-team-page />
 
     {{-- <div class="mt-10">
         <div class="text-center font-bold text-2xl my-5">
