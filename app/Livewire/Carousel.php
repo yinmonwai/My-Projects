@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\BannerSection;
 use App\UpdateImage;
 use App\UpdateText;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -81,12 +82,12 @@ class Carousel extends Component
     }
 
     public function save() {
-        if (isset($this->createImages)) {
-            $hashName = uniqid() . $this->createImages->hashName();
-            $this->createImages->storeAs('public/bannerImages', $hashName);
+        if ($this->createImages) {
+            $this->createImages = Storage::disk('public')->put('bannerImages', $this->createImages);
         }
+
         BannerSection::create([
-            'banner_image_path'  => 'bannerImages/' . $hashName,
+            'banner_image_path'  => $this->createImages,
             'banner_description' => $this->createBannerDescription,
         ]);
         redirect()->route('page@home');

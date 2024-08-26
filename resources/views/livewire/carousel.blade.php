@@ -20,7 +20,7 @@
                             <div class="absolute left-28 top-20">
                                 <p class="text-white font-bold text-2xl py-1 font-arial">Welcome To </p>
                                 <p class="text-secondary font-bold text-7xl py-1 font-arial">Dennis Finance Solutions</p>
-                                <p class="text-white font-bold text-2xl py-1 mb-5 font-arial">{{ $item->banner_description }}</p>
+                                <p class="text-white font-bold text-2xl py-1 mb-5 font-arial">{{ $item->banner_description ? $item->banner_description : 'Intelligent Financing Solutions' }}</p>
                                 <livewire:button :label="$buttonLabel" />
                             </div>
                             <div class="absolute right-16 top-5 z-30 text-white">

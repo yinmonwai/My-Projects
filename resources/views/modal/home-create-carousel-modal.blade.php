@@ -28,13 +28,18 @@
                     <div class="p-5">
                         <div class="relative">
                             <div class="flex justify-center h-44">
-                                @if (isset($createImages))
+                                @if ($createImages)
+                                    <img src="{{ $createImages ? $createImages->temporaryUrl() : ''}}" class="rounded-lg w-full h-full object-cover">
+                                @else
+                                    <img src="{{ $createImages ? $createImages->temporaryUrl() : asset('defaultImage/defaultImage.jpg') }}" class="rounded-lg w-full h-full object-cover">
+                                @endif
+                                {{-- @if (isset($createImages))
                                     <img class="rounded-lg w-full h-full object-cover" src="{{ $createImages->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
                                     <img class="rounded-lg w-full h-full object-cover" src="{{ asset('defaultImage/defaultImage.jpg') }}"
                                          alt="default image" />
-                                @endif
+                                @endif --}}
                             </div>
                             <div
                                  class="w-14 h-14 bg-primary rounded-full border-3 border-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center text-white z-10">
