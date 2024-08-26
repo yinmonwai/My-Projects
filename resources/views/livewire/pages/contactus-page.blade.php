@@ -290,7 +290,7 @@
                 </div>
             @else
                 <div class="w-1/2">
-                    <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Contact Us Image" class="w-80 h-full object-cover">
+                    <img src="{{ asset('assets/images/contact_us.jpg') }}" alt="Default Contact Us Image" class="w-80 h-full object-cover">
                 </div>
             @endif
             <div class="absolute text-white">
