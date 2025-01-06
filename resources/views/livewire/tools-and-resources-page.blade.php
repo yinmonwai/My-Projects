@@ -90,6 +90,103 @@
                     <img src="{{ asset('assets/images/tools6.jpg') }}" alt="Understanding Asset Finance" class="h-auto w-1/2 object-cover">
                 </a>
             </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#home-loans" class="flex">
+                    <img src="{{ asset('assets/images/h3.jpg') }}" alt="home loans" class="h-auto w-1/2 object-cover">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Home Loans</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            We can find the loan that best suits your needs and arrange a pre-approval, allowing you to feel confident throughout your home hunting journey.
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#investment-loans" class="flex">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Investment Loans</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            We have all the resources to assist you with this process, so there is no need to sift through countless lenders, loans features and rates. That is what we do!
+                        </p>
+                    </div>
+                    <img src="{{ asset('assets/images/i4.jpg') }}" alt="Investment Loans" class="h-auto w-1/2 object-cover">
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#refinancing" class="flex">
+                    <img src="{{ asset('assets/images/rc1.jpg') }}" alt="Refinancing" class="h-auto w-1/2 object-cover">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Refinancing</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            We can talk you through the options of refinancing your current loan, whilst highlighting the savings and benefits associated with the process.
+                        </p>
+                    </div>
+                </a>
+            </div>
+    
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#personal-loans" class="flex">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Personal Loans</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            Need a personal loan? Just give us a call so that we can discuss your needs. We can help find the right loan for you and begin your next steps together.
+                        </p>
+                    </div>
+                    <img src="{{ asset('assets/images/p3.jpg') }}" alt="Personal Loans" class="h-auto w-1/2 object-cover">
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#motor-vehicle" class="flex">
+                    <img src="{{ asset('assets/images/motor2.jpg') }}" alt="Motor Vehicle" class="h-auto w-1/2 object-cover">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Motor Vehicle</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            We can talk you through the options of refinancing your current loan, whilst highlighting the savings and benefits associated with the process.
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#commercial-finance" class="flex">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Commercial Finance</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            Finding the right loan for your commercial asset can make a huge difference to your return on investment in the future. Let us help.
+                        </p>
+                    </div>
+                    <img src="{{ asset('assets/images/commercial2.jpg') }}" alt="Commercial Finance" class="h-auto w-1/2 object-cover">
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#debt-consolidation" class="flex">
+                    <img src="{{ asset('assets/images/d2.jpg') }}" alt="Debt Consolidation" class="h-auto w-1/2 object-cover">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Debt Consolidation</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            Are your debts becoming unmanageable? We can help you consolidate them and take the weight off of your shoulders.
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow flex">
+                <a href="#budgeting" class="flex">
+                    <div class="p-6 w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4 text-secondary font-arial">Budgeting</h3>
+                        <p class="text-base text-primary mb-4 font-arial">
+                            Need help budgeting for your future? Let us help by providing the right advice for you so you can reach your goals.
+                        </p>
+                    </div>
+                    <img src="{{ asset('assets/images/budget1.jpg') }}" alt="Budgeting" class="h-auto w-1/2 object-cover">
+                </a>
+            </div>
         </div>
     </section>
 

@@ -279,6 +279,10 @@
                 <h4 class="font-bold text-lg mr-2 text-secondary">Phone</h4>
                 <p>{{ $this->companyContactInfo()->phone_number ? $this->companyContactInfo()->phone_number : 'Phone number is not added' }}</p>
             </div>
+            <div class="flex w-96 px-5 mb-3 items-center">
+                <h4 class="font-bold text-lg mr-2 text-secondary">Email</h4>
+                <p></p>
+            </div>
         </div>
     </div>
 
