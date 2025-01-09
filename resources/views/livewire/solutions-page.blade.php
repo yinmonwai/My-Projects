@@ -1,12 +1,7 @@
 <div>
     <div class="w-full h-52 relative">
-        {{-- @if ($this->newsinsights()?->main_image_path)
-            <img class="w-full h-full object-cover" src="{{ asset('storage/' . $this->aboutus?->main_image_path) }}"
-                 alt="image path" />
-        @else --}}
             <img class="w-full h-full object-cover" src="{{ asset('assets/images/solution_dennis.jpg') }}"
                  alt="default image" />
-        {{-- @endif --}}
         <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
         <div class="absolute left-1/2 top-1/2  z-10 -translate-x-1/2 -translate-y-1/2">
             <h1 class="text-2xl text-white font-bold italic font-arial">Solutions</h1>

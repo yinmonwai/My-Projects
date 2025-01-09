@@ -1,5 +1,5 @@
 <!-- Main modal -->
- @if ($newinsightsMainImageUpdateStatus)
+@if ($ToolResourcesMainImageUpdateStatus)
     <div class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 max-h-full bg-[rgba(0,0,0,0.4)]"
          aria-hidden="true" tabindex="-1">
         <div class="relative p-4 w-full max-w-lg max-h-full left-1/2 -translate-x-1/2">
@@ -8,7 +8,7 @@
                 <!-- Modal header -->
                 <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t">
                     <h3 class="text-xl font-semibold text-gray-900">
-                        Create NewInsights image
+                        Create ToolsAndResource image
                     </h3>
                     <button class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
                             type="button" wire:click='closeUpdateImageModal'>
@@ -28,13 +28,13 @@
                     <div class="pb-5 flex justify-center">
                         <div class=" flex justify-center">
                             <div class="mx-3 relative w-full ">
-                                @if ($this->newinsights()?->main_image_path && isset($createImages))
+                                @if ($this->ToolResources()?->main_image_path && isset($createImages))
                                     <img class="rounded-lg w-full h-36 object-cover" src="{{ $createImages->temporaryUrl() }}"
                                          alt="preview image" />
                                 @else
-                                    @if ($this->newinsights()->main_image_path)
+                                    @if ($this->ToolResources()->main_image_path)
                                         <img class="rounded-lg w-full h-36 object-cover"
-                                             src="{{ asset('storage/' . $this->newinsights()->main_image_path) }}"
+                                             src="{{ asset('storage/' . $this->ToolResources()->main_image_path) }}"
                                              alt="main image" />
                                     @else
                                         <img class="rounded-lg w-full h-36 object-cover"
@@ -69,8 +69,4 @@
             </div>
         </div>
     </div>
-@endif 
-
-
-
-
+@endif
