@@ -1,4 +1,4 @@
-<div>
+{{-- <div>
     <div class="relative">
         <div class="text-2xl font-bold ms-10 my-5 font-arial">
             <h3>Frequently Asked Question</h3>
@@ -67,8 +67,6 @@
             @endcan
         </div>
     </div>
-
-    {{-- modal area --}}
     @include('modal.home-create-frequenly-asked-question-modal')
     @include('modal.home-update-frequently-asked-question-modal')
-</div>
+</div> --}}

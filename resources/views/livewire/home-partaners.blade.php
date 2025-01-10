@@ -1,8 +1,8 @@
 <div>
     <div class="relative">
-        <div class="text-center font-bold text-2xl text-slate-800 py-5 font-arial">
+         <div class="text-center font-bold text-2xl text-slate-800 py-5 font-arial">
             <h3>Our Partners</h3>
-        </div>
+        </div> 
         <div class="flex justify-center my-5 overflow-auto w-full pb-10">
             <div class="flex">
                 @forelse ($this->homePartaners as $item)

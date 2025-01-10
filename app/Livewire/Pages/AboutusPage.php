@@ -13,7 +13,6 @@ class AboutusPage extends Component
 {
     use WithFileUploads;
     use UpdateImage;
-
     public $aboutusMainImageUpdateStatus = false;
     public $updateHistoryStatus = false;
     public $createImages;

@@ -124,9 +124,6 @@
                         @endcan
                     </div>
                 </div>
-
-
-
             </div>
         </section>
 
@@ -220,7 +217,7 @@
                                 <h3 class="text-2xl font-semibold mb-2 font-arial text-secondary">
                                     {{ $newInsights->title_2 }}</h3>
                             @else
-                                <h3 class="text-2xl font-semibold mb-2 font-arial text-black">Market Trends</h3>
+                                <h3 class="text-2xl font-semibold mb-2 font-arial text-secondary">Market Trends</h3>
                             @endif
                         </p>
                         @if ( $newInsights && $newInsights->description_2)

@@ -71,10 +71,6 @@ class NewsInsightsPage extends Component
     {
         return NewInsight::first();
     }
-    public function choosePhoto()
-    {
-      
-    }
     public function updateImageModal()
     {
         $this->NewInsightsMainImageUpdateStatus = true;
@@ -147,8 +143,6 @@ class NewsInsightsPage extends Component
         $this->des16=$newInsights->description_16 ?? '';
         $this->title17=$newInsights->title_17 ?? '';
         $this->des17=$newInsights->description_17 ?? '';
-       
-       
     }
     public function openEditModal1()
     {

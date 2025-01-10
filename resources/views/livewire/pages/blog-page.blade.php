@@ -130,7 +130,7 @@
                     <p>
                         {{ $this->blog()->aboutus_description }}
                     </p>
-                </div>
+                </div> 
 
                 <div>
                     <h3 class="italic font-bold">Popular posts</h3>
