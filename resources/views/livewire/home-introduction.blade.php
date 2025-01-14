@@ -21,7 +21,7 @@
                 @endcan
             </div>
         </div>
-        <div class="w-1/2 flex justify-center mt-10 relative">
+         <div class="w-1/2 flex justify-center mt-10 relative">
             <div class="w-96">
                 <h3 class="text-slate-800 font-bold text-2xl my-3 font-arial" wire:click='openTitleStatus'>
                     {{ $this->homepageIntroduction()?->intro_title ? $this->homepageIntroduction()->intro_title : 'Title is not added.' }}
@@ -51,8 +51,8 @@
                         </svg></span>
                 </a>
             </div>
-        </div>
-        <div class="absolute left-1/2 top-1/3 -translate-x-1/2 translate-y-20 z-10">
+        </div> 
+        {{-- <div class="absolute left-1/2 top-1/3 -translate-x-1/2 translate-y-20 z-10">
             <div class="flex">
                 @foreach ($this->homepageObjective() as $obj)
                     <div class="w-80 h-64  mx-5 relative mt-10">
@@ -87,8 +87,8 @@
                     </div>
                 @endforeach
             </div>
-        </div>
-    </div>
+        </div> --}}
+    </div> 
 
     {{-- modal section --}}
     @include('modal.home-introduction-modal')

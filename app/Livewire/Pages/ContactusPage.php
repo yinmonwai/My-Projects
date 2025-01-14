@@ -31,6 +31,15 @@ class ContactusPage extends Component
     #[Validate('required')]
     public $message = '';
 
+    public $updateImageStatus = false;
+    public $updatePhoneStatus = false;
+    public $updateAddressStatus = false;
+    public $workingHour = '';
+    public $address = '';
+    public $email='';
+    public $phone_number='';
+    public $inboxStatus = false;
+
     #[Computed]
     public function contactus() {
         $contactus = Contactus::first();
@@ -42,6 +51,16 @@ class ContactusPage extends Component
         $info = HomeCompanyContactInfo::first();
         return $info;
     }
+
+    #[Computed]
+    public function contactForm()
+    {
+        $form = ContactForm::simplePaginate(2);
+        return $form;
+    }
+
+
+
 
     public function contactusModal($type) {
         $this->reset('createImages');
@@ -96,6 +115,27 @@ class ContactusPage extends Component
         ]);
         $this->reset('firstName', 'lastName', 'phoneNumber', 'subject', 'message');
         $this->dispatch('submitSuccess')->to(SuccessAlert::class);
+    }
+    public function updatePhoneModal() {
+        $this->updatePhoneStatus = true;
+        $this->phone_number = $this->companyContactInfo()->phone_number;
+        $this->email=$this->companyContactInfo()->email;
+        $this->workingHour=$this->companyContactInfo()->working_hour;
+        $this->address=$this->companyContactInfo()->address;
+    }
+
+    public function closeUpdatePhoneModal() {
+        $this->updatePhoneStatus = false;
+    }
+
+    public function savePhonenumber() {
+        $this->companyContactInfo()->update([
+            'phone_number' => $this->phone_number,
+            'email'=>$this->email,
+            'working_hour'=>$this->workingHour,
+            'address'=>$this->address,
+        ]);
+        $this->dispatch('createSuccess')->to(SuccessAlert::class);
     }
 
 

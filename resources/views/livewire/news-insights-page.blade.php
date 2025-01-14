@@ -63,7 +63,7 @@
     @endif
 
     <div class="w-full bg-white">
-        <section class="mb-7 max-w-6xl mx-auto py-5">
+        {{-- <section class="mb-7 max-w-6xl mx-auto py-5">
             <h2 class="text-4xl font-semibold mb-6 font-arial uppercase">
                 <span class="text-primary">Monthly Finance Newsletter -</span>
                 <span class="text-secondary">August 2024</span>
@@ -125,7 +125,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> --}}
 
         <!-- Edit Modal -->
         @if ($editModalVisible1)
@@ -1548,13 +1548,13 @@
                                 <h3 class="text-2xl font-semibold mb-2 font-arial text-secondary">
                                     {{ $newInsights->title_14 }}</h3>
                             @else
-                                <h3 class="text-2xl font-semibold mb-2 font-arial text-secondary">Annual Finance Summit 2024</h3>
+                                <h3 class="text-2xl font-semibold mb-2 font-arial text-secondary">Annual Finance Summit </h3>
                             @endif
                         </p>
                         @if ($newInsights && $newInsights->description_14)
                             <p class="text-base font-arial text-justify">{{ $newInsights->description_14 }}</p>
                         @else
-                            <p class="text-base font-arial text-justify">Our team participated in the Annual Finance Summit 2024, where industry leaders discussed
+                            <p class="text-base font-arial text-justify">Our team participated in the Annual Finance Summit , where industry leaders discussed
                                 the future of global markets and investment strategies. It was an insightful event with key
                                 takeaways for all attendees.</p>
                         @endif

@@ -79,7 +79,7 @@
         </div>
     </div>
 
-    <div class="flex w-full justify-center mt-20">
+     <div class="flex w-full justify-center mt-20">
         <div class="w-1/3 my-3 flex ms-20 relative">
             <div class="my-3 mx-3">
                 <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -222,7 +222,7 @@
                 @endcan
             </div>
         </div>
-    </div>
+    </div> 
 
     {{-- modal area --}}
     @include('modal.ourservices-update-mainImages-modal')

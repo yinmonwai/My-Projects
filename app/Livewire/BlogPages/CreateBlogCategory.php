@@ -71,8 +71,6 @@ class CreateBlogCategory extends Component
         $this->id = $id;
         $this->categoryItem()->delete();
     }
-
-
     public function render()
     {
         return view('livewire.blog-pages.create-blog-category')->layout('components.layouts.blog-app');

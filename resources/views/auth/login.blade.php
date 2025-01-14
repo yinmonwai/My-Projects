@@ -1,8 +1,8 @@
-<x-guest-layout>
+ <x-guest-layout>
     <div class="min-h-screen bg-cover bg-center flex items-center justify-center" style="background-image: url('{{ asset('assets/images/Ac1.jpg') }}');">
         <div class="bg-white shadow-md rounded-lg p-6 w-full max-w-md">
             <x-authentication-card>
-                 <x-slot name="logo">
+                 <x-slot name="logo" class="flex items-center justify-end mt-4">
                     <x-authentication-card-logo />
                 </x-slot> 
                 <x-validation-errors class="mb-2" />
@@ -47,4 +47,4 @@
             </x-authentication-card>
         </div>
     </div>
-</x-guest-layout> 
+</x-guest-layout>  

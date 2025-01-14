@@ -17,7 +17,7 @@
 
     <div class="">
 
-        {{-- home button --}}
+    
         <div class="fixed bottom-5 right-5">
             <a class="w-16 h-16 rounded-full bg-primary text-center block text-white flex justify-center items-center"
                href="{{ route('page@home') }}">Home</a>
@@ -88,9 +88,9 @@
         </div>
     </div>
 
-    {{-- flowbite js --}}
+    
     <script src="{{ asset('assets/js/flowbite.min.js') }}"></script>
     @livewireScripts
-</body>
+</body> 
 
 </html>

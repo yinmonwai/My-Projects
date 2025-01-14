@@ -1,7 +1,7 @@
 <div>
     <div class="bg-primary flex items-center justify-between px-5 py-3">
-        <div class="flex items-center">
-            <div class="flex items-center">
+        {{-- <div class="flex items-center">
+             <div class="flex items-center">
                 <span class="text-white text-sm mx-3 font-arial flex items-center justify-center gap-1">
                     <svg class="w-5 h-5 text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
@@ -24,8 +24,32 @@
                         </svg>
                     </button>
                 @endcan
-            </div>
+            </div> 
+
             <div class="flex items-center">
+                <span class="text-white text-sm mx-3 font-arial flex items-center justify-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.013 1.244h3.218a2.25 2.25 0 0 0 2.013-1.244l.256-.512a2.25 2.25 0 0 1 2.013-1.244h3.859m-19.5.338V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H6.911a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661Z" />
+                      </svg>
+                      
+                    @if ($this->companyContactInfo()?->email)
+                        <span>{{ $this->companyContactInfo()->email }}</span>
+                    @else
+                        <span>Email is not add</span>
+                    @endif
+                </span>
+                @can('edit-settings')
+                    <button class="text-white bg-secondary rounded-md p-2 mr-3" type="button"
+                            wire:click='updateEmailModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
+                @endcan
+            </div> 
+             <div class="flex items-center">
                 <span class="text-white text-sm mx-3 font-arial flex items-center gap-1">
                     <svg class="w-5 h-5 text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
@@ -48,8 +72,8 @@
                         </svg>
                     </button>
                 @endcan
-            </div>
-            <div class="flex items-center">
+            </div> 
+             <div class="flex items-center">
                 <span class="text-white text-sm mx-3 font-arial flex items-center justify-center gap-1">
                     <svg class="w-5 h-5 text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                          stroke-width="1.5" stroke="currentColor">
@@ -74,28 +98,48 @@
                         </svg>
                     @endcan
                 </button>
-            </div>
-        </div>
-        <div class="text-white mr-3 flex items-center">
+            </div>  
+        </div> --}}
+        <div class="text-white mr-3 flex items-left">
             <div class="flex gap-3 items-center font-arial text-sm mr-3 text-secondary">
                 <a href="#" class="text-white hover:text-white/80">Construction & Development</a> |
                 <a href="#" class="text-white hover:text-white/80">Home & Investment Loans</a> |
                 <a href="#" class="text-white hover:text-white/80">Commercial & Asset Finance</a>
             </div>
-            <div class="mr-3">
-                <i class="mx-1 fa-brands fa-facebook"></i>
-                <i class="mx-1 fa-brands fa-square-instagram"></i>
-                <i class="mx-1 fa-brands fa-linkedin"></i>
-                <i class="mx-1 fa-brands fa-youtube"></i>
+        </div>
+            {{-- <div class="mr-3">
+                <i class="mx-1 fa-brands fa-facebook text-white hover:text-white/80"></i>
+                <i class="mx-1 fa-brands fa-square-instagram text-white hover:text-white/80"></i>
+                <i class="mx-1 fa-brands fa-linkedin text-white hover:text-white/80"></i>
+                <i class="mx-1 fa-brands fa-youtube text-white hover:text-white/80"></i>
             </div>
 
             @can('edit-settings')
                 <form action="{{ route('logout') }}" method="post">
                     @csrf
-                    <button type="submit">Logout</button>
+                    <button type="submit" class="">Logout</button>
                 </form>
-            @endcan
-        </div>
+            @endcan --}}
+
+            <div class="flex justify-end items-center gap-3 mr-3">
+                <!-- Social Media Icons -->
+                <div class="flex gap-2">
+                    <i class="mx-1 fa-brands fa-facebook text-white hover:text-white/80"></i>
+                    <i class="mx-1 fa-brands fa-square-instagram text-white hover:text-white/80"></i>
+                    <i class="mx-1 fa-brands fa-linkedin text-white hover:text-white/80"></i>
+                    <i class="mx-1 fa-brands fa-youtube text-white hover:text-white/80"></i>
+                </div>
+            
+                <!-- Logout Form -->
+                @can('edit-settings')
+                    <form action="{{ route('logout') }}" method="post" class="flex">
+                        @csrf
+                        <button type="submit" class="text-white hover:text-white/80">Logout</button>
+                    </form>
+                @endcan
+            </div>
+            
+        
     </div>
     {{-- {{ auth()->user() }} --}}
     <nav class="px-5 py-5 flex items-center justify-between">
@@ -206,8 +250,9 @@
     </nav>
 
     {{-- modal area --}}
-    @include('modal.home-update-image-company-modal')
+    {{-- @include('modal.home-update-image-company-modal') --}}
     @include('modal.home-update-phone-company-modal')
+    {{-- @include('modal.home-update-email-modal')
     @include('modal.home-update-address-modal')
-    @include('modal.home-update-workinghour-company')
+    @include('modal.home-update-workinghour-company') --}}
 </div>

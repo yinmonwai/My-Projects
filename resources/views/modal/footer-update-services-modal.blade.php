@@ -1,5 +1,5 @@
 <!-- Main modal -->
-@if ($footerServicesUpdateStatus)
+ @if ($footerServicesUpdateStatus)
     <div class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 max-h-full bg-[rgba(0,0,0,0.4)]"
          aria-hidden="true" tabindex="-1">
         <div class="relative p-4 w-full max-w-lg max-h-full left-1/2 -translate-x-1/2">
@@ -38,4 +38,4 @@
             </div>
         </div>
     </div>
-@endif
+@endif 

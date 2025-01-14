@@ -18,12 +18,14 @@ class NavigationBar extends Component
 
     public $updateImageStatus = false;
     public $updatePhoneStatus = false;
-    public $updateWorkingHourStatus = false;
+    // public $updateEmailStatus = false;
+    // public $updateWorkingHourStatus = false;
     public $updateAddressStatus = false;
     public $createImages;
     public $phoneNumber = '';
     public $workingHour = '';
     public $address = '';
+    public $email='';
     public $inboxStatus = false;
 
     #[Computed]
@@ -63,52 +65,74 @@ class NavigationBar extends Component
 
     }
 
-    public function updatePhoneModal() {
-        $this->updatePhoneStatus = true;
-        $this->phoneNumber = $this->companyContactInfo()->phone_number;
-    }
+    // public function updateEmailModal() {
+    //     $this->updateEmailStatus = true;
+    //     $this->email = $this->companyContactInfo()->email;
+    // }
 
-    public function closeUpdatePhoneModal() {
-        $this->updatePhoneStatus = false;
-    }
+    // public function closeUpdateEmailModal() {
+    //     $this->updateEmailStatus = false;
+    // }
 
-    public function savePhonenumber() {
-        $this->companyContactInfo()->update([
-            'phone_number' => $this->phoneNumber,
-        ]);
-        $this->dispatch('createSuccess')->to(SuccessAlert::class);
-    }
+    // public function saveemail() {
+    //     $this->companyContactInfo()->update([
+    //         'email' => $this->email,
+    //     ]);
+    //     $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    // }
 
-    public function updateWorkingHourModal() {
-        $this->updateWorkingHourStatus = true;
-        $this->workingHour = $this->companyContactInfo()->working_hour;
-    }
 
-    public function closeUpdateWorkingHourModal() {
-        $this->updateWorkingHourStatus = false;
-    }
+    // public function updatePhoneModal() {
+    //     $this->updatePhoneStatus = true;
+    //     $this->phoneNumber = $this->companyContactInfo()->phone_number;
+    //     $this->email=$this->companyContactInfo()->email;
+    //     $this->workingHour=$this->companyContactInfo()->working_hour;
+    //     $this->address=$this->companyContactInfo()->address;
+    // }
 
-    public function saveWorkingHour() {
-        $this->companyContactInfo()->update([
-            'working_hour' => $this->workingHour
-        ]);
-        $this->dispatch('createSuccess')->to(SuccessAlert::class);
-    }
+    // public function closeUpdatePhoneModal() {
+    //     $this->updatePhoneStatus = false;
+    // }
 
-    public function updateAddressModal() {
-        $this->updateAddressStatus = true;
-    }
+    // public function savePhonenumber() {
+    //     $this->companyContactInfo()->update([
+    //         'phone_number' => $this->phoneNumber,
+    //         'email'=>$this->email,
+    //         'working_hour'=>$this->workingHour,
+    //         'address'=>$this->address,
+    //     ]);
+    //     $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    // }
+    // public function updateWorkingHourModal() {
+    //     $this->updateWorkingHourStatus = true;
+    //     $this->workingHour = $this->companyContactInfo()->working_hour;
+    // }
 
-    public function closeUpdateAddressModal(){
-        $this->updateAddressStatus = false;
-    }
+    // public function closeUpdateWorkingHourModal() {
+    //     $this->updateWorkingHourStatus = false;
+    // }
 
-    public function saveAddress() {
-        $this->companyContactInfo()->update([
-            'address' => $this->address
-        ]);
-        $this->dispatch('createSuccess')->to(SuccessAlert::class);
-    }
+    // public function saveWorkingHour() {
+    //     $this->companyContactInfo()->update([
+    //         'working_hour' => $this->workingHour
+    //     ]);
+    //     $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    // }
+
+    // public function updateAddressModal() {
+    //     $this->updateAddressStatus = true;
+    // }
+
+    // public function closeUpdateAddressModal(){
+    //     $this->updateAddressStatus = false;
+    // }
+
+    // public function saveAddress() {
+    //     $this->companyContactInfo()->update([
+    //         'address' => $this->address
+    //     ]);
+    //     $this->dispatch('createSuccess')->to(SuccessAlert::class);
+    // }
 
     public function showHideInbox() {
         $this->inboxStatus = true;

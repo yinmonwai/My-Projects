@@ -8,7 +8,7 @@
                 <!-- Modal header -->
                 <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t">
                     <h3 class="text-xl font-semibold text-gray-900">
-                        Create Phone
+                        Create Contactus
                     </h3>
                     <button class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
                             type="button" wire:click='closeUpdatePhoneModal'>
@@ -25,9 +25,21 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
+                     <div> 
+                        <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
+                               type="text" wire:model='phone_number' placeholder="Phone"></textarea>
+                    </div> 
+                    <div>
+                        <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
+                               type="text" wire:model='email' placeholder="Email"></textarea>
+                    </div>
                     <div>
                         <input class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
-                               type="text" wire:model='phoneNumber' placeholder="Phone"/>
+                               type="text" wire:model='workingHour' placeholder="workingHour"/>
+                    </div>
+                    <div>
+                        <input class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
+                               type="text" wire:model='address' placeholder="Adderss"/>
                     </div>
                 </div>
                 <!-- Modal footer -->

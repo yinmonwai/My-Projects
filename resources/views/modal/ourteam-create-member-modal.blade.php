@@ -1,5 +1,5 @@
 <!-- Main modal -->
-@if ($createTeamMemberStatus)
+ {{-- @if ($createTeamMemberStatus)
     <div class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 max-h-full bg-[rgba(0,0,0,0.4)]"
          aria-hidden="true" tabindex="-1">
         <div class="relative p-4 w-full max-w-lg max-h-full left-1/2 -translate-x-1/2">
@@ -28,7 +28,7 @@
                     <div class=" flex justify-center">
                         <div class=" flex justify-center">
                             <div class=" relative">
-                                @if (isset($createTeamMemberImages))
+                                 @if (isset($createTeamMemberImages))
                                     <img class="rounded-lg w-1/2 mx-auto h-full"
                                          src="{{ $createTeamMemberImages->temporaryUrl() }}" alt="preview image" />
                                 @else
@@ -52,7 +52,9 @@
                                 <div
                                      class="absolute left-1/2 -translate-x-1/2 top-0  w-1/2 mx-auto h-full bg-black opacity-50 rounded-lg">
                                 </div>
-                            </div>
+                            </div> 
+
+                           
                         </div>
                     </div>
                     <input class="border border-gray-600 rounded-md focus:border-primary p-2 w-full mt-3" type="text"
@@ -74,4 +76,51 @@
             </div>
         </div>
     </div>
+@endif  --}}
+
+@if ($createTeamMemberStatus)
+<div class="fixed inset-0 bg-[rgba(0,0,0,0.4)] flex justify-center items-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center border-b pb-4">
+            <h2 class="text-lg font-semibold">Create Team Member</h2>
+            <button type="button" wire:click="closeCreateTeamMemberModal" class="text-gray-500 hover:text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M6 4.293a1 1 0 011.414 0L10 6.879l2.586-2.586a1 1 0 111.414 1.414L11.414 8.293l2.586 2.586a1 1 0 01-1.414 1.414L10 9.707l-2.586 2.586a1 1 0 01-1.414-1.414L8.586 8.293 6 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+        <!-- Modal Body -->
+        <div class="mt-4">
+            <livewire:success-alert />
+            <div class="flex justify-center mb-4">
+                <div class="relative">
+                    @if ($createTeamMemberImages)
+                    <img src="{{ $createTeamMemberImages->temporaryUrl() }}" alt="Preview Image" class="rounded-lg w-32 h-32 mx-auto shadow-lg">
+                    @else
+                    <img src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" class="rounded-lg w-32 h-32 mx-auto shadow-lg">
+                    @endif
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center rounded-lg">
+                        <label for="createImageFile" class="cursor-pointer text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm3 4a1 1 0 112 0v5a1 1 0 11-2 0V7zm4 0a1 1 0 112 0v5a1 1 0 11-2 0V7z" />
+                            </svg>
+                        </label>
+                        <input type="file" id="createImageFile" class="hidden" wire:model="createTeamMemberImages" />
+                    </div>
+                </div>
+            </div>
+            <input type="text" wire:model="teamMemberName" placeholder="Name" class="w-full mt-3 border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-primary">
+            <input type="text" wire:model="teamMemberPositions" placeholder="Position" class="w-full mt-3 border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-primary">
+            <input type="text" wire:model="teamMemberPhone" placeholder="Phone" class="w-full mt-3 border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-primary">
+            <input type="email" wire:model="teamMemberMail" placeholder="Email" class="w-full mt-3 border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-primary">
+            <textarea wire:model="teamMemberDesc" placeholder="Description" rows="4" class="w-full mt-3 border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:ring-primary"></textarea>
+        </div>
+        <!-- Modal Footer -->
+        <div class="mt-6 flex justify-end">
+            <button type="button" wire:click="createTeamMemberImage" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark">Save</button>
+        </div>
+    </div>
+</div>
 @endif
+
