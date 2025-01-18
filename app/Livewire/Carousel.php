@@ -25,6 +25,10 @@ class Carousel extends Component
     public $bannerDescription = '';
     public $createImages;
     public $createBannerDescription = '';
+    
+    public $showDeleteModal = false;
+    public $deleteBannerId;
+
 
     #[Computed]
     public function carouselItems()
@@ -92,12 +96,10 @@ class Carousel extends Component
         ]);
         redirect()->route('page@home');
     }
-
     public function deleteBanner($id) {
         BannerSection::findOrFail($id)->delete();
         redirect()->route('page@home');
     }
-
     public function render()
     {
         return view('livewire.carousel')->layout('components.layouts0.app');

@@ -1,5 +1,5 @@
 <div>
-    <div class="relative">
+    <div class="relative mt-8">
          <div class="text-center font-bold text-2xl text-slate-800 py-5 font-arial">
             <h3>Our Partners</h3>
         </div> 

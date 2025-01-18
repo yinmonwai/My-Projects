@@ -197,7 +197,7 @@
     </div>
     {{-- mortgage brokers --}}
     <section class="mb-16 max-w-6xl mx-auto">
-        <h2 class="text-4xl font-semibold mb-6 text-primary font-arial uppercase">Mortgage Brokers</h2>
+        <h2 class="text-4xl font-semibold mb-6 mt-10 text-primary font-arial uppercase">Mortgage Brokers</h2>
         <div class="bg-primary p-8 rounded-lg shadow-lg text-white">
             <p class="text-md mb-6 font-arial font-semibold">
             </p>

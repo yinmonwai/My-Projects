@@ -1,5 +1,5 @@
 <div>
-    <div class="w-full h-56 overflow-hidden mt-10 relative">
+    <div class="w-full h-56 overflow-hidden relative">
         @if ($this->homeFreequote()?->free_quote_image_path)
             <img class="w-full h-full object-cover"
                 src="{{ asset('storage/' . $this->homeFreequote()->free_quote_image_path) }}" alt="freequote image " />

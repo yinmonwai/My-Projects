@@ -40,6 +40,8 @@
                             type="button" wire:click='save'>Save</button>
                 </div>
             </div>
+
+            
         </div>
     </div>
 @endif

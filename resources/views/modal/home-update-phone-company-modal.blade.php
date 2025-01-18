@@ -25,22 +25,24 @@
                     <div class="mt-5">
                         <livewire:success-alert />
                     </div>
-                     <div> 
-                        <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
-                               type="text" wire:model='phone_number' placeholder="Phone"></textarea>
-                    </div> 
                     <div>
-                        <textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
-                               type="text" wire:model='email' placeholder="Email"></textarea>
-                    </div>
-                    <div>
-                        <input class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
+                        Opening Hour<input class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
                                type="text" wire:model='workingHour' placeholder="workingHour"/>
                     </div>
                     <div>
+                        Email<textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
+                               type="text" wire:model='email' placeholder="Email"></textarea>
+                    </div>
+                     <div> 
+                        Phone<textarea class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
+                               type="text" wire:model='phone_number' placeholder="Phone"></textarea>
+                    </div> 
+                    
+                    
+                    {{-- <div>
                         <input class="border border-gray-600 rounded-md focus:border-primary p-2 mt-3 w-full"
                                type="text" wire:model='address' placeholder="Adderss"/>
-                    </div>
+                    </div> --}}
                 </div>
                 <!-- Modal footer -->
                 <div class="flex justify-end items-center p-4 md:p-5 border-t border-gray-200 rounded-b pt-3">

@@ -16,7 +16,6 @@ class ContactusPage extends Component
 {
     use WithFileUploads;
     use UpdateImage;
-
     public $contactusStatus = false;
     public $contact_us_type;
     public $createImages;

@@ -25,26 +25,28 @@
         </div>
     </div>
 
-     <div class="flex flex-col items-center w-full text-white bg-primary">
-        <div class="w-full my-3 text-white flex flex-col items-center font-arial">
-            <div class="flex w-80 px-5 mb-3 items-center justify-between">
+     {{-- <div class="flex flex-col items-center w-full text-white bg-primary">
+        <div class="w-full text-white flex flex-col items-center font-arial">
+            <div class="flex w-80 px-5 mb-2 items-center justify-between">
                 <div class="flex items-center">
-                    <h4 class="font-bold text-lg mr-2 text-secondary">Opening Hour</h4>
-                    <p>{{ $this->companyContactInfo()->working_hour ? $this->companyContactInfo()->working_hour : 'Working hour is not added' }}</p>
+                    <h4 class="font-bold text-lg mr-2 text-secondary mt-6">Opening Hour</h4>
+                    <p class="mt-6">{{ $this->companyContactInfo()->working_hour ? $this->companyContactInfo()->working_hour : 'Working hour is not added' }}</p>
                 </div>
             </div>
-            <div class="flex w-80 px-5 mb-3 items-center justify-between">
+            <div class="flex w-80 px-5 mb-2  items-center justify-between">
                 <div class="flex items-center">
-                    <h4 class="font-bold text-lg mr-2 text-secondary mb-6">Email</h4>
+                    <h4 class="font-bold text-lg mr-2 mb-5 text-secondary">Email</h4>
                     <p>{{ $this->companyContactInfo()->email ? $this->companyContactInfo()->email : 'Email is not added' }}</p>
                 </div>
-            </div>
-            <div class="flex w-80 px-5 mb-3 items-center justify-between">
+            </div> 
+            
+            
+            <div class="flex w-80 px-5 mb-2  items-center justify-between">
                 <div class="flex items-center">
-                    <h4 class="font-bold text-lg mr-2 text-secondary mb-6">Phone</h4>
+                    <h4 class="font-bold text-lg mr-2 text-secondary">Phone</h4>
                     <p>{{ $this->companyContactInfo()->phone_number ? $this->companyContactInfo()->phone_number : 'Phone number is not added' }}</p>
                 </div>
-                <div class="flex justify-end px-5 py-3">
+                <div class="flex justify-end px-8 py-5">
                 @can('edit-settings')
                 
             <button class="text-white bg-secondary rounded-md p-2" type="button" wire:click='updatePhoneModal'>
@@ -55,14 +57,49 @@
         
             @endcan 
         </div>
-            </div>
+            
         </div>
 
 
-       
+        
+    </div>
+</div>
+     --}}
+    
 
-
-
+     <div class="flex justify-between items-center px-5 mb-2 bg-primary">
+        
+        <div class="flex flex-col items-center flex-1">
+            <div class=" flex items-center">
+                <h4 class="w-32 font-bold text-lg mr-2 text-secondary mt-8">Opening Hour</h4>
+                <p class="w-32  text-white mt-6">
+                    {{ $this->companyContactInfo()->working_hour ? $this->companyContactInfo()->working_hour : 'Working hour is not added' }}
+                </p>
+            </div>
+            <div class=" flex items-center">
+                <h4 class="w-32 font-bold text-lg mr-2 text-secondary mb-6">Email</h4>
+                <p class="w-32 text-white">
+                    {{ $this->companyContactInfo()->email ? $this->companyContactInfo()->email : 'Email is not added' }}
+                </p>
+            </div>
+            <div class=" flex items-center mb-8">
+                <h4 class="w-32 font-bold text-lg mr-2 text-secondary  mb-6">Phone</h4>
+                <p class="w-32 text-white">
+                    {{ $this->companyContactInfo()->phone_number ? $this->companyContactInfo()->phone_number : 'Phone number is not added' }}
+                </p>
+            </div>
+        </div>
+    
+      
+        <div class="flex items-center justify-end">
+            @can('edit-settings')
+            <button class="text-white bg-secondary rounded-md p-2" type="button" wire:click='updatePhoneModal'>
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                    </svg>
+            </button>
+            @endcan
+        </div>
     </div>
     
 
