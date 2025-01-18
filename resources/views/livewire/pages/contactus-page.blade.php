@@ -72,7 +72,7 @@
         <div class="flex flex-col items-center flex-1">
             <div class=" flex items-center">
                 <h4 class="w-32 font-bold text-lg mr-2 text-secondary mt-8">Opening Hour</h4>
-                <p class="w-32  text-white mt-6">
+                <p class="w-32  text-white mt-8">
                     {{ $this->companyContactInfo()->working_hour ? $this->companyContactInfo()->working_hour : 'Working hour is not added' }}
                 </p>
             </div>

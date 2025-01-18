@@ -8,7 +8,7 @@
         @endif
         <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
         <div class="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-            <h1 class="text-2xl text-white font-bold italic font-arial">New & Insights</h1>
+            <h1 class="text-2xl text-white font-bold italic font-arial">News & Insights</h1>
         </div>
         @can('edit-settings')
             <div class="absolute right-16 top-5 z-30">
