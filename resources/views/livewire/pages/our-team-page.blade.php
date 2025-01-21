@@ -16,7 +16,7 @@
                 <div class="mt-5">
                     <!-- Team Member Image -->
                     <img src="{{ asset('storage/' . $member->team_member_image_path) }}" alt="Team Member Image"
-                        class="w-full h-48 object-cover  mb-4">
+                        class="w-full object-cover mb-4">
                     <h3 class="text-xl font-bold font-arial">{{ $member->team_member_name }}</h3>
                     {{-- <p class="text-base text-gray-600 mb-2">{{ $member->team_member_positions }}</p> --}}
 
@@ -88,9 +88,6 @@
                                 </div>
                             </div>
                         @endif
-
-
-
                     </div>
                 </div>
             @endforeach
@@ -107,13 +104,13 @@
                     </div>
                     <div class="mt-4">
                         @if ($newTeamMemberImage)
-                            <img class="rounded-lg w-full h-36 object-cover"
+                            <img class="rounded-lg w-full h-24 object-cover"
                                 src="{{ $newTeamMemberImage->temporaryUrl() }}" alt="Preview Image" />
                         @elseif ($teamMemberImage)
-                            <img class="rounded-lg w-full h-36 object-cover"
+                            <img class="rounded-lg w-full h-24 object-cover"
                                 src="{{ asset('storage/' . $teamMemberImage) }}" alt="Current Image" />
                         @else
-                            <img class="rounded-lg w-full h-36 object-cover"
+                            <img class="rounded-lg w-full h-24 object-cover"
                                 src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                         @endif
                         <input type="file" wire:model="newTeamMemberImage"
@@ -191,13 +188,13 @@
                     <form wire:submit.prevent="saveTeamMember">
                         <div class="mb-4">
                             @if ($teamMemberImage)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $teamMemberImage->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($teamMemberImage)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24  object-cover"
                                     src="{{ asset('storage/' . $teamMemberImage) }}" alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                             <input type="file" wire:model="teamMemberImage"

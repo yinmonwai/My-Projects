@@ -35,14 +35,14 @@
                 <div>
                     <div class="flex justify-center mb-4">
                         @if ($createImages)
-                            <img class="rounded-lg w-full h-36 object-cover" src="{{ $createImages->temporaryUrl() }}"
+                            <img class="rounded-lg w-full h-24 object-cover" src="{{ $createImages->temporaryUrl() }}"
                                 alt="Preview Image" />
                         @elseif ($this->Solutions()?->main_image_path)
-                            <img class="rounded-lg w-full h-36 object-cover"
+                            <img class="rounded-lg w-full h-24 object-cover"
                                 src="{{ asset('storage/' . $this->Solutions()?->main_image_path) }}"
                                 alt="Current Image" />
                         @else
-                            <img class="rounded-lg w-full h-36 object-cover"
+                            <img class="rounded-lg w-full h-24 object-cover"
                                 src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                         @endif
                     </div>
@@ -122,14 +122,14 @@
     
                             <div class="flex justify-center mb-4">
                                 @if ($createImages)
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                                 @elseif ($this->Solutions()?->title_1_image_path)
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ asset('storage/' . $this->Solutions()?->title_1_image_path) }}"
                                         alt="Current Image" />
                                 @else
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                                 @endif
                             </div>
@@ -230,14 +230,14 @@
 
                                 <div class="flex justify-center mb-4">
                                     @if ($createImages)
-                                        <img class="rounded-lg w-full h-36 object-cover"
+                                        <img class="rounded-lg w-full h-24 object-cover"
                                             src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                                     @elseif ($this->solutions()?->title_2_image_path)
-                                        <img class="rounded-lg w-full h-36 object-cover"
+                                        <img class="rounded-lg w-full h-24 object-cover"
                                             src="{{ asset('storage/' . $this->solutions()?->title_2_image_path) }}"
                                             alt="Current Image" />
                                     @else
-                                        <img class="rounded-lg w-full h-36 object-cover"
+                                        <img class="rounded-lg w-full h-24 object-cover"
                                             src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                                     @endif
                                 </div>
@@ -342,14 +342,14 @@
 
                                 <div class="flex justify-center mb-4">
                                     @if ($createImages)
-                                        <img class="rounded-lg w-full h-36 object-cover"
+                                        <img class="rounded-lg w-full h-24 object-cover"
                                             src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                                     @elseif ($this->solutions()?->title_3_image_path)
-                                        <img class="rounded-lg w-full h-36 object-cover"
+                                        <img class="rounded-lg w-full h-24 object-cover"
                                             src="{{ asset('storage/' . $this->solutions()?->title_3_image_path) }}"
                                             alt="Current Image" />
                                     @else
-                                        <img class="rounded-lg w-full h-36 object-cover"
+                                        <img class="rounded-lg w-full h-24 object-cover"
                                             src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                                     @endif
                                 </div>
@@ -452,14 +452,14 @@
 
                             <div class="flex justify-center mb-4">
                                 @if ($createImages)
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                                 @elseif ($this->solutions()?->title_4_image_path)
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ asset('storage/' . $this->solutions()?->title_4_image_path) }}"
                                         alt="Current Image" />
                                 @else
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                                 @endif
                             </div>
@@ -563,14 +563,14 @@
 
                             <div class="flex justify-center mb-4">
                                 @if ($createImages)
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                                 @elseif ($this->solutions()?->title_5_image_path)
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ asset('storage/' . $this->solutions()?->title_5_image_path) }}"
                                         alt="Current Image" />
                                 @else
-                                    <img class="rounded-lg w-full h-36 object-cover"
+                                    <img class="rounded-lg w-full h-24 object-cover"
                                         src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                                 @endif
                             </div>

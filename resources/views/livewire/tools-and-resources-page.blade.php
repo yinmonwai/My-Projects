@@ -36,14 +36,14 @@
                 <div>
                     <div class="flex justify-center mb-4">
                         @if ($createImages)
-                            <img class="rounded-lg w-full h-36 object-cover" src="{{ $createImages->temporaryUrl() }}"
+                            <img class="rounded-lg w-full h-24 object-cover" src="{{ $createImages->temporaryUrl() }}"
                                  alt="Preview Image" />
                         @elseif ($this->ToolResources()?->main_image_path)
-                            <img class="rounded-lg w-full h-36 object-cover"
+                            <img class="rounded-lg w-full h-24 object-cover"
                                  src="{{ asset('storage/' . $this->ToolResources()?->main_image_path) }}"
                                  alt="Current Image" />
                         @else
-                            <img class="rounded-lg w-full h-36 object-cover"
+                            <img class="rounded-lg w-full h-24 object-cover"
                                  src="{{ asset('defaultImage/defaultImage.jpg') }}"
                                  alt="Default Image" />
                         @endif
@@ -118,14 +118,14 @@
 
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_1_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_1_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -224,14 +224,14 @@
                     <form wire:submit.prevent="updateTitle2Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_2_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_2_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -327,14 +327,14 @@
                     <form wire:submit.prevent="updateTitle3Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_3_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_3_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -431,14 +431,14 @@
                     <form wire:submit.prevent="updateTitle4Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_4_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_4_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -530,14 +530,14 @@
                     <form wire:submit.prevent="updateTitle5Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_5_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_5_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -630,14 +630,14 @@
                     <form wire:submit.prevent="updateTitle6Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_6_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_6_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -730,14 +730,14 @@
                     <form wire:submit.prevent="updateTitle7Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_7_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_7_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -829,14 +829,14 @@
                     <form wire:submit.prevent="updateTitle8Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_8_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_8_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -928,14 +928,14 @@
                     <form wire:submit.prevent="updateTitle9Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_9_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_9_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -1026,14 +1026,14 @@
                     <form wire:submit.prevent="updateTitle10Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_10_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_10_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -1123,14 +1123,14 @@
                     <form wire:submit.prevent="updateTitle11Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_11_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_11_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>
@@ -1222,14 +1222,14 @@
                     <form wire:submit.prevent="updateTitle12Content">
                         <div class="flex justify-center mb-4">
                             @if ($createImages)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
                             @elseif ($this->ToolResources()?->title_12_image_path)
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('storage/' . $this->ToolResources()?->title_12_image_path) }}"
                                     alt="Current Image" />
                             @else
-                                <img class="rounded-lg w-full h-36 object-cover"
+                                <img class="rounded-lg w-full h-24 object-cover"
                                     src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
                             @endif
                         </div>

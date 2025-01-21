@@ -81,21 +81,21 @@
             <div class="w-80 mt-20">
                 <h1 class="text-xl font-bold font-arial">Background and Expertise</h1>
                 <div class="w-14 h-1 bg-secondary my-3"></div>
-                @if (isset($aboutus) && $aboutus->company_history_description)
+                {{-- @if (isset($aboutus) && $aboutus->company_history_description)
                     <p class="my-5 font-arial">{{ $aboutus->company_history_description }}</p>
-                @else
-                    <h3 class="text-xl font-bold font-arial">Background and Expertise</h3>
-                @endif
+                @else --}}
+                    {{-- <h3 class="text-xl font-bold font-arial">Background and Expertise</h3> --}}
+                
                 @if (isset($aboutus) && $aboutus->company_history_description)
-                    <p class="text-md text-primary mb-4 font-arial">
+                    <p class="my-5 font-arial">
                         {{ $aboutus->company_history_description }}
                     </p>
                 @else
-                    <p class="text-md text-primary mb-4 font-arial">
+                    <p class="my-5 font-arial">
                         Information is not added
                     </p>
                 @endif
-                <div class="mt-10">
+                {{-- <div class="mt-10">
                     <a class="uppercase font-bold font-arial" href="">learn more
                         <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
                             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -103,7 +103,7 @@
                                 d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
                         </svg>
                     </a>
-                </div>
+                </div> --}}
             </div>
             <div class="absolute right-16 top-5 z-30 text-white">
                 @can('edit-settings')
