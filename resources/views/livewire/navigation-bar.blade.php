@@ -124,10 +124,16 @@
             <div class="flex justify-end items-center gap-3 mr-3">
                 <!-- Social Media Icons -->
                 <div class="flex gap-2">
-                    <i class="mx-1 fa-brands fa-facebook text-white hover:text-white/80"></i>
-                    <i class="mx-1 fa-brands fa-square-instagram text-white hover:text-white/80"></i>
-                    <i class="mx-1 fa-brands fa-linkedin text-white hover:text-white/80"></i>
-                    <i class="mx-1 fa-brands fa-youtube text-white hover:text-white/80"></i>
+                    <a href="https://www.linkedin.com/company/105610134/admin/dashboard/"><i class="mx-1 fa-brands fa-linkedin text-white hover:text-white/80"></i></a>
+
+                    <a href="https://x.com/FinanceDe91011"><i class="mx-1 fa-brands fa-x text-white hover:text-white/80"></i></a>
+                    <a href="https://business.facebook.com/latest/home?business_id=1142158241036184&asset_id=536202156245324" target="_blank" rel="noopener noreferrer">
+                        <i class="mx-1 fa-brands fa-facebook text-white hover:text-white/80"></i>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/dennis_finance_solution/"><i class="mx-1 fa-brands fa-square-instagram text-white hover:text-white/80"></i></a>
+                   
+                    {{-- <i class="mx-1 fa-brands fa-youtube text-white hover:text-white/80"></i> --}}
                 </div>
             
                 <!-- Logout Form -->
