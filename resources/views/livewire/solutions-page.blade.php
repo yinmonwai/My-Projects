@@ -76,7 +76,7 @@
                             <img src="{{ asset('storage/' . $solutions->title_1_image_path) }}"
                                 alt="Construction & Development" class="w-full h-48 object-cover">
                         @else
-                            <img src="{{ asset('assets/images/defaultImage.jpg') }}" alt="Construction & Development"
+                            <img src="{{ asset('assets/images/solution1.jpg') }}" alt="Construction & Development"
                                 class="w-full h-48 object-cover">
                         @endif
                         <div class="p-6">
@@ -257,7 +257,7 @@
                             <img src="{{ asset('storage/' . $solutions->title_2_image_path) }}"
                                 alt="Home & Investment Loans" class="w-full h-48 object-cover">
                         @else
-                            <img src="{{ asset('assets/images/defaultImage.jpg') }}" alt="Home & Investment Loans"
+                            <img src="{{ asset('assets/images/solution2.jpg') }}" alt="Home & Investment Loans"
                                 class="w-full h-48 object-cover">
                         @endif
                         <div class="p-6">
@@ -395,7 +395,7 @@
                             <img src="{{ asset('storage/' . $solutions->title_3_image_path) }}"
                                 alt="Commercial & Asset Finance" class="w-full h-48 object-cover">
                         @else
-                            <img src="{{ asset('assets/images/defaultImage.jpg') }}" alt="Commercial & Asset Finance"
+                            <img src="{{ asset('assets/images/solution3.jpg') }}" alt="Commercial & Asset Finance"
                                 class="w-full h-48 object-cover">
                         @endif
                         <div class="p-6">
@@ -539,7 +539,7 @@
                             <img src="{{ asset('storage/' . $solutions->title_4_image_path) }}"
                                 alt="Private Debt & Equity" class="w-full h-48 object-cover">
                         @else
-                            <img src="{{ asset('assets/images/defaultImage.jpg') }}" alt="Private Debt & Equity"
+                            <img src="{{ asset('assets/images/solution4.jpg') }}" alt="Private Debt & Equity"
                                 class="w-full h-48 object-cover">
                         @endif
                         <div class="p-6">
@@ -676,7 +676,7 @@
                             <img src="{{ asset('storage/' . $solutions->title_5_image_path) }}"
                                 alt="2nd Mortgages & Caveat Loans" class="w-full h-48 object-cover">
                         @else
-                            <img src="{{ asset('assets/images/defaultImage.jpg') }}" alt="2nd Mortgages & Caveat Loans"
+                            <img src="{{ asset('assets/images/solution5.jpg') }}" alt="2nd Mortgages & Caveat Loans"
                                 class="w-full h-48 object-cover">
                         @endif
                         <div class="p-6">
@@ -802,11 +802,6 @@
                         </div>
                     </div>
                 @endif
-                <script>
-                    document.addEventListener('trix-change', function(event) {
-                        @this.set('des5', event.target.value);
-                    });
-                </script>
 
             </div>
         </section>
