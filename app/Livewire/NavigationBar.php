@@ -28,6 +28,10 @@ class NavigationBar extends Component
     public $email='';
     public $inboxStatus = false;
 
+
+    public $confirmDelete = false;
+    public $contactToDelete = null;
+
     #[Computed]
     public function companyContactInfo() {
         $info = HomeCompanyContactInfo::first();
@@ -133,7 +137,22 @@ class NavigationBar extends Component
     //     ]);
     //     $this->dispatch('createSuccess')->to(SuccessAlert::class);
     // }
-
+    public function deleteTeamMember($itemId)
+    {
+        $this->contactToDelete = $itemId;
+        $this->confirmDelete = true;
+    }
+    public function confirmDeletion()
+    {
+        $item = ContactForm::findOrFail($this->contactToDelete);
+        $item->delete();
+        $this->confirmDelete = false;  
+        session()->flash('message', 'ContactUs deleted successfully.');
+    }
+    public function cancelDeletion()
+    {
+        $this->confirmDelete = false;  
+    }
     public function showHideInbox() {
         $this->inboxStatus = true;
     }
