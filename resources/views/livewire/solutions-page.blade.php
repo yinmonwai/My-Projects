@@ -410,7 +410,7 @@
                                 <p class="text-base text-primary mb-4 font-arial">
                                     {{ $solutions->description_3 }}
                                 </p> --}}
-                                @if (isset($solutions) && $solutions->description_2)
+                                @if (isset($solutions) && $solutions->description_3)
                                     <div class="trix-editor" style="list-style-type: disc; padding-left: 1.5rem;">
                                   
                                     {!! $solutions->description_3 !!}
@@ -761,17 +761,6 @@
                                         <span class="text-red-600 text-sm">{{ $message }}</span>
                                     @enderror
                                 </div>
-
-                                {{-- <div class="mb-4">
-                                    <label for="des5"
-                                        class="block text-gray-700 font-medium mb-2">Description</label>
-                                    <textarea id="des5" wire:model="des5"
-                                        class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary text-black"
-                                        rows="4"></textarea>
-                                    @error('des5')
-                                        <span class="text-red-600 text-sm">{{ $message }}</span>
-                                    @enderror
-                                </div> --}}
                                 <div class="trix-editor" style="list-style-type: disc; padding-left: 1.5rem;">
                                     <div class="mb-4">
                                         <label for="des5"
@@ -802,6 +791,11 @@
                         </div>
                     </div>
                 @endif
+                <script>
+                    document.addEventListener('trix-change', function(event) {
+                        @this.set('des5', event.target.value);
+                    });
+                </script>
 
             </div>
         </section>

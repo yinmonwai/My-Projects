@@ -1,7 +1,7 @@
 <div>
     <div class="relative" wire:ignore>
         {{-- {{ auth()->user() }} --}}
-        <div class="relative w-full" id="animation-carousel" data-carousel="slide">
+         <div class="relative w-full" id="animation-carousel" data-carousel="slide">
             <!-- Carousel wrapper -->
             <div class="relative h-56 overflow-hidden md:h-96" >
                 @forelse ($this->carouselItems() as $item)

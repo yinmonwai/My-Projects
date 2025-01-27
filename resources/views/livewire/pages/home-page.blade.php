@@ -14,7 +14,5 @@
                 <livewire:blog />
             </div> 
         </div> --}}
-
-
     </div>
 </div>
