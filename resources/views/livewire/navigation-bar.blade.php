@@ -209,7 +209,7 @@
                         @if ($inboxStatus)
                             <div
                                 class="w-80 py-10 bg-white shadow-lg border border-gray-400 absolute right-0 top-9 z-40 p-5 rounded-md overflow-auto">
-                                 <div class="flex w-5/6 justify-end">
+                                 <div class="flex w-1/6 justify-end">
                                     <button type="button" wire:click='closeInbox'>
                                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
                                             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -238,9 +238,9 @@
                                         </span>
                                     <div class="flex justify-between items-center mt-5">
                                         <p class="mr-5 text-gray-800">{{ $item->message }}</p>
-                                    </div>
+                                    </div><br>
                                     @can('edit-settings')
-                                    <div class="flex w-5/6 justify-end">
+                                    <div class="flex w-1/6 justify-end">
                                     <button class="bg-red-500 text-white px-2 py-2 rounded shadow-lg hover:bg-opacity-80"
                                         wire:click="deleteTeamMember({{ $item->id }})">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
