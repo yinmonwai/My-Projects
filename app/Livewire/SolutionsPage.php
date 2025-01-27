@@ -43,7 +43,7 @@ class SolutionsPage extends Component
     public function updateImage()
     {
         $this->validate([
-            'createImages' => 'image|max:2048', 
+            'createImages' => 'image|max:10240', 
         ]);
 
         $newPhoto = $this->createImages;
@@ -94,7 +94,7 @@ class SolutionsPage extends Component
         $this->validate([
             'title1' => 'required|string|max:255',
             'des1' => 'required|string',
-            'createImages' => 'nullable|image|max:2048',
+            'createImages' => 'nullable|image|max:10240',
         ]);
 
         $solutions = $this->solutions() ?? Solution::create();
@@ -131,7 +131,7 @@ class SolutionsPage extends Component
         $this->validate([
             'title2' => 'required|string|max:255',
             'des2' => 'required|string',
-            'createImages' => 'nullable|image|max:2048',
+            'createImages' => 'nullable|image|max:10240',
         ]);
 
         $solutions = $this->solutions() ?? Solution::create();
@@ -167,7 +167,7 @@ class SolutionsPage extends Component
         $this->validate([
             'title3' => 'required|string|max:255',
             'des3' => 'required|string',
-            'createImages' => 'nullable|image|max:2048',
+            'createImages' => 'nullable|image|max:10240',
         ]);
 
         $solutions = $this->solutions() ?? Solution::create();
@@ -203,7 +203,7 @@ class SolutionsPage extends Component
         $this->validate([
             'title4' => 'required|string|max:255',
             'des4' => 'required|string',
-            'createImages' => 'nullable|image|max:2048',
+            'createImages' => 'nullable|image|max:10240',
         ]);
 
         $solutions = $this->solutions() ?? Solution::create();
@@ -239,7 +239,7 @@ class SolutionsPage extends Component
         $this->validate([
             'title5' => 'required|string|max:255',
             'des5' => 'required|string',
-            'createImages' => 'nullable|image|max:2048',
+            'createImages' => 'nullable|image|max:10240',
         ]);
 
         $solutions = $this->solutions() ?? Solution::create();
