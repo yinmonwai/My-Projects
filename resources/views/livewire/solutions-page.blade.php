@@ -483,17 +483,6 @@
                                         <span class="text-red-600 text-sm">{{ $message }}</span>
                                     @enderror
                                 </div>
-
-                                {{-- <div class="mb-4">
-                                    <label for="des3"
-                                        class="block text-gray-700 font-medium mb-2">Description</label>
-                                    <textarea id="des3" wire:model="des3"
-                                        class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary text-black"
-                                        rows="4"></textarea>
-                                    @error('des3')
-                                        <span class="text-red-600 text-sm">{{ $message }}</span>
-                                    @enderror
-                                </div> --}}
                                 <div class="trix-editor" style="list-style-type: disc; padding-left: 1.5rem;">
                                     <div class="mb-4">
                                         <label for="des3"
@@ -621,17 +610,6 @@
                                         <span class="text-red-600 text-sm">{{ $message }}</span>
                                     @enderror
                                 </div>
-
-                                {{-- <div class="mb-4">
-                                    <label for="des4"
-                                        class="block text-gray-700 font-medium mb-2">Description</label>
-                                    <textarea id="des4" wire:model="des4"
-                                        class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary text-black"
-                                        rows="4"></textarea>
-                                    @error('des4')
-                                        <span class="text-red-600 text-sm">{{ $message }}</span>
-                                    @enderror
-                                </div> --}}
 
                                 <div class="trix-editor" style="list-style-type: disc; padding-left: 1.5rem;">
                                     <div class="mb-4">
