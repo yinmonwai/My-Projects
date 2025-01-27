@@ -48,7 +48,7 @@
                         @endif
                     </div>
                     <div class="flex justify-center">
-                        <input type="file" wire:model="createImages" accept="image/*" id="updateFile" class="hidden">
+                        <input type="file" wire:model="createImages" accept=".jpg, .png, .jpeg" id="updateFile">
                         <label for="updateFile" class="cursor-pointer bg-primary text-white px-4 py-2 rounded">
                             Choose Image
                         </label>
@@ -203,7 +203,7 @@
                                 <div class="mb-4">
                                     <label for="createImages" class="block text-gray-700 font-medium mb-2">Upload New
                                         Image</label>
-                                    <input type="file" id="createImages" wire:model="createImages"
+                                    <input type="file" id="createImages" wire:model="createImages" accept=".jpg"
                                         class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
                                     @error('createImages')
                                         <span class="text-red-600 text-sm">{{ $message }}</span>
