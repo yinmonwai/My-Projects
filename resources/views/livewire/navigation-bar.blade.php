@@ -161,7 +161,7 @@
                     <img class="w-16" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                          alt="logo image" />
                 @else --}}
-                    <img class="w-32" src="{{ asset('assets/images/dennis_logo.png') }}" alt="default" />
+                    <img class="w-32" src="{{ asset('assets/images/dennis_logo1.png') }}" alt="default" />
                 {{-- @endif --}}
             </a>
             @can('edit-settings')
