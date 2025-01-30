@@ -128,8 +128,11 @@
                 <!-- Social Media Icons -->
                 <div class="flex gap-2">
                     <a href="https://www.linkedin.com/company/105610134/admin/dashboard/"><i class="mx-1 fa-brands fa-linkedin text-white hover:text-white/80"></i></a>
-
-                    <a href="https://x.com/FinanceDe91011"><i class="mx-1 fa-brands fa-x text-white hover:text-white/80"></i></a>
+                    <a href="https://x.com/FinanceDe91011" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-x-twitter mx-1 text-white hover:text-white/80"></i>
+                    </a>
+                    
+                    
                     <a href="https://business.facebook.com/latest/home?business_id=1142158241036184&asset_id=536202156245324" target="_blank" rel="noopener noreferrer">
                         <i class="mx-1 fa-brands fa-facebook text-white hover:text-white/80"></i>
                     </a>
@@ -151,7 +154,7 @@
         
     </div>
     {{-- {{ auth()->user() }} --}}
-    <nav class="px-5 py-5 flex items-center justify-between">
+    <nav class="px-2 py-2 flex items-center justify-between">
         <div class="flex items-center">
             <a href="{{ route('page@home') }}">
                 {{-- @if ($this->companyContactInfo()?->company_logo)
