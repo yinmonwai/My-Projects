@@ -224,7 +224,7 @@
         </div>
     </div> 
 
-    {{-- modal area --}}
+ 
     @include('modal.ourservices-update-mainImages-modal')
     @include('modal.ourservices-update-intro-modal')
     @include('modal.ourservices1-update-modal')
