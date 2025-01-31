@@ -20,7 +20,7 @@
                         <span class="sr-only">Close modal</span>
                     </button>
                 </div>
-                <!-- Modal body -->
+            
                 <div class="">
                     <div class="mt-5">
                         <livewire:success-alert />
