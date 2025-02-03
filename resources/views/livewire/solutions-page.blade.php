@@ -1,5 +1,5 @@
 <div>
-    <div class="w-full h-52 relative">
+    {{-- <div class="w-full h-52 relative">
         @if ($this->Solutions()?->main_image_path)
             <img class="w-full h-full object-cover" src="{{ asset('storage/' . $this->Solutions()?->main_image_path) }}"
                 alt="image path" />
@@ -49,6 +49,70 @@
                     </div>
                     <div class="flex justify-center">
                         <input type="file" wire:model="createImages" accept=".jpg, .png, .jpeg" id="updateFile">
+                        <label for="updateFile" class="cursor-pointer bg-primary text-white px-4 py-2 rounded">
+                            Choose Image
+                        </label>
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button wire:click='updateImage' class="bg-primary text-white px-4 py-2 rounded">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endif --}}
+    <div class="w-full h-52 relative">
+        @if ($this->Solutions()?->main_image_path)
+            <img class="w-full h-full object-cover" src="{{ asset('storage/' . $this->Solutions()?->main_image_path) }}"
+                alt="image path" />
+        @else
+            <img class="w-full h-full object-cover" src="{{ asset('defaultImage/defaultImage.jpg') }}"
+                alt="default image" />
+        @endif
+        <div class="absolute left-0 top-0 bg-black opacity-50 w-full h-full"></div>
+        <div class="absolute left-1/2 top-1/2  z-10 -translate-x-1/2 -translate-y-1/2">
+            <h1 class="text-2xl text-white font-bold italic font-arial">Solutions</h1>
+        </div>
+        <div class="absolute right-16 top-5 z-30 text-white">
+            @can('edit-settings')
+                <div class="absolute right-16 top-5 z-30">
+                    <button class="text-white bg-secondary rounded-md p-2 mx-1" wire:click='updateImageModal'>
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
+                </div>
+            @endcan
+        </div>
+    </div>
+    @if ($SolutionsMainImageUpdateStatus)
+        <div class="fixed inset-0 z-50 flex justify-center items-center bg-black bg-opacity-50">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-5">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold">Update Solutions Image</h3>
+                    <button wire:click='closeUpdateImageModal' class="text-gray-600 hover:text-gray-800">
+                        &times;
+                    </button>
+                </div>
+                <div>
+                    <div class="flex justify-center mb-4">
+                        @if ($createImages)
+                            <img class="rounded-lg w-full h-36 object-cover" src="{{ $createImages->temporaryUrl() }}"
+                                alt="Preview Image" />
+                        @elseif ($this->Solutions()?->main_image_path)
+                            <img class="rounded-lg w-full h-36 object-cover"
+                                src="{{ asset('storage/' . $this->Solutions()?->main_image_path) }}"
+                                alt="Current Image" />
+                        @else
+                            <img class="rounded-lg w-full h-36 object-cover"
+                                src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
+                        @endif
+                    </div>
+                    <div class="flex justify-center">
+                        <input type="file" wire:model="createImages" accept="image/*" id="updateFile" class="hidden">
                         <label for="updateFile" class="cursor-pointer bg-primary text-white px-4 py-2 rounded">
                             Choose Image
                         </label>
@@ -119,68 +183,6 @@
                         </div>
                     </a>
                 </div>
-                {{-- @if ($editModalVisible1)
-                <div class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
-                    <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6">
-                        <h2 class="text-xl font-semibold mb-4"></h2>
-                        <!-- Edit Form -->
-                        <form wire:submit.prevent="updateTitle1Content">
-    
-                            <div class="flex justify-center mb-4">
-                                @if ($createImages)
-                                    <img class="rounded-lg w-full h-24 object-cover"
-                                        src="{{ $createImages->temporaryUrl() }}" alt="Preview Image" />
-                                @elseif ($this->Solutions()?->title_1_image_path)
-                                    <img class="rounded-lg w-full h-24 object-cover"
-                                        src="{{ asset('storage/' . $this->Solutions()?->title_1_image_path) }}"
-                                        alt="Current Image" />
-                                @else
-                                    <img class="rounded-lg w-full h-24 object-cover"
-                                        src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="Default Image" />
-                                @endif
-                            </div>
-                            <div class="mb-4">
-                                <label for="createImages" class="block text-gray-700 font-medium mb-2">Upload New Image
-                                </label>
-                                <input type="file" id="createImages" wire:model="createImages"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
-                                @error('createImages')
-                                    <span class="text-red-600 text-sm">{{ $message }}</span>
-                                @enderror
-                            </div>
-                            <div class="mb-4">
-                                <label for="title1" class="block text-gray-700 font-medium mb-2">Title</label>
-                                <input type="text" id="title1" wire:model="title1"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
-                                @error('title1')
-                                    <span class="text-red-600 text-sm">{{ $message }}</span>
-                                @enderror
-                            </div>
-    
-                            <div class="mb-4">
-                                <label for="des1" class="block text-gray-700 font-medium mb-2">Description</label>
-                                <textarea id="des1" wire:model="des1"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
-                                    rows="4"></textarea>
-                                @error('des1')
-                                    <span class="text-red-600 text-sm">{{ $message }}</span>
-                                @enderror
-                            </div>
-                            <div class="flex justify-end space-x-4">
-                                <button type="button"
-                                    class="bg-gray-300 text-gray-700 px-4 py-2 rounded shadow-lg hover:bg-gray-400"
-                                    wire:click="closeEditModal1">
-                                    Cancel
-                                </button>
-                                <button type="submit"
-                                    class="bg-primary text-white px-4 py-2 rounded shadow-lg hover:bg-opacity-80">
-                                    Save
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            @endif --}}
                 @if ($editModalVisible1)
                     <div class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
                         <div class="bg-white rounded-lg shadow-lg  max-h-[90%] overflow-y-auto rounded shadow-lg p-6">

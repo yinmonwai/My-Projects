@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Livewire\Pages;
-
 use App\Livewire\SuccessAlert;
 use App\Models\Aboutus;
 use App\UpdateImage;
@@ -9,17 +8,13 @@ use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-
 class AboutusPage extends Component
 {
-
     use WithFileUploads;
     public $createImages;
     public $aboutusMainImageUpdateStatus = false;
     public $aboutusIntroImageUpdateStatus = false;
     public $company_history_description = '';
-   
-   
     #[Computed]
     public function aboutus()
     {
@@ -79,8 +74,9 @@ class AboutusPage extends Component
     public function updateTitleContent()
     {
         $this->validate([
-            'company_history_description' => 'required|string|max:255',
-            'createImages' => 'nullable|image|max:2048',
+            'company_history_description' => 'required|string',
+            'createImages' => 'nullable|image|max:10240',
+            // 'createImages' => 'nullable|mimes:jpg|max:10240',
         ]);
 
         $aboutus = $this->aboutus() ?? Aboutus::create();

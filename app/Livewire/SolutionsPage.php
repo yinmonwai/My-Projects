@@ -43,11 +43,10 @@ class SolutionsPage extends Component
     public function updateImage()
     {
         $this->validate([
-            // 'createImages' => 'image|max:10240', 
-            'createImages' => 'nullable|mimes:jpg|max:10240',
+            'createImages' => 'image|max:10240', 
+            // 'createImages' => 'nullable|mimes:jpg|max:10240',
 
         ]);
-
         $newPhoto = $this->createImages;
 
         if ($newPhoto) {

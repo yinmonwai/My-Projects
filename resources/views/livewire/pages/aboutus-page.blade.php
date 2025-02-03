@@ -64,7 +64,6 @@
             </div>
         </div>
     @endif
-
     <div class="max-w-6xl flex relative mx-auto">
         <div class="w-1/2 flex items-center">
             <div class="w-full py-10">
@@ -81,29 +80,17 @@
             <div class="w-80 mt-20">
                 <h1 class="text-xl font-bold font-arial">Background and Expertise</h1>
                 <div class="w-14 h-1 bg-secondary my-3"></div>
-                {{-- @if (isset($aboutus) && $aboutus->company_history_description)
-                    <p class="my-5 font-arial">{{ $aboutus->company_history_description }}</p>
-                @else --}}
-                    {{-- <h3 class="text-xl font-bold font-arial">Background and Expertise</h3> --}}
-                
                 @if (isset($aboutus) && $aboutus->company_history_description)
                     <p class="my-5 font-arial">
-                        {{ $aboutus->company_history_description }}
+                        {{-- {{ $aboutus->company_history_description }} --}}
+                        {!! $aboutus->company_history_description !!}
                     </p>
                 @else
                     <p class="my-5 font-arial">
                         Information is not added
                     </p>
                 @endif
-                {{-- <div class="mt-10">
-                    <a class="uppercase font-bold font-arial" href="">learn more
-                        <svg class="w-6 h-6 inline" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
-                        </svg>
-                    </a>
-                </div> --}}
+               
             </div>
             <div class="absolute right-16 top-5 z-30 text-white">
                 @can('edit-settings')
@@ -119,9 +106,13 @@
             </div>
         </div>
     </div>
+
+    
+
+
     @if ($aboutusIntroImageUpdateStatus)
         <div class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
-            <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6">
+            <div class="bg-white rounded-lg shadow-lg  max-h-[90%] overflow-y-auto rounded shadow-lg p-6">
                 <h2 class="text-xl font-semibold mb-4">Update Intro Image</h2>
                 <form wire:submit.prevent="updateTitleContent">
                     <div class="flex justify-center mb-4">
@@ -146,7 +137,7 @@
                             <span class="text-red-600 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mb-4">
+                    {{-- <div class="mb-4">
                         <label for="company_history_description"
                             class="block text-gray-700 font-medium mb-2">Description</label>
                         <textarea id="company_history_description" wire:model="company_history_description"
@@ -155,6 +146,20 @@
                         @error('company_history_description')
                             <span class="text-red-600 text-sm">{{ $message }}</span>
                         @enderror
+                    </div> --}}
+                    <div class="trix-editor" style="list-style-type: disc; padding-left: 1.5rem;">
+                        <div class="mb-4">
+                            <label for="company_history_description"
+                                class="block text-gray-700 font-medium mb-2">Description</label>
+                            <div wire:ignore>
+                                <input id="company_history_description" type="hidden" name="company_history_description"
+                                    value="{{ $company_history_description }}">
+                                <trix-editor input="company_history_description"></trix-editor>
+                            </div>
+                            @error('company_history_description')
+                                <span class="text-red-600 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
                     </div>
                     <div class="flex justify-end space-x-4">
                         <button type="button"
@@ -171,6 +176,11 @@
             </div>
         </div>
     @endif
+    <script>
+        document.addEventListener('trix-change', function(event) {
+            @this.set('company_history_description', event.target.value);
+        });
+    </script> 
     <livewire:pages.our-team-page />
 </div>
 

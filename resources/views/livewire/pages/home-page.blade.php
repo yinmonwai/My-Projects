@@ -4,7 +4,7 @@
         <livewire:home-introduction />
         {{-- <livewire:home-aboutus />  --}}
         <livewire:home-freequote />
-        <livewire:home-partaners />
+        {{-- <livewire:home-partaners /> --}}
         {{-- <livewire:clients-review /> --}}
         {{-- <div class="w-full flex py-10">
              <div class="w-1/2">

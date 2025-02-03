@@ -197,7 +197,7 @@
     </div>
     {{-- mortgage brokers --}}
     <section class="mb-16 max-w-6xl mx-auto">
-        <h2 class="text-4xl font-semibold mb-6 mt-10 text-primary font-arial uppercase">Mortgage Brokers</h2>
+        <h2 class="text-4xl h-5 font-semibold mb-6 mt-10 text-primary font-arial uppercase"></h2> 
         <div class="bg-primary p-8 rounded-lg shadow-lg text-white">
             <p class="text-md mb-6 font-arial font-semibold">
             </p>
@@ -864,7 +864,7 @@
             @endif
               
 
-                <div class="flex items-start">
+                {{-- <div class="flex items-start">
                     @if ($newInsights?->title_8_image_path)
                         <img src="{{ asset('storage/' . $newInsights->title_8_image_path) }}"
                             alt="Finance Insights - {{ $newInsights->title_8 ?? 'Market Stability' }}"
@@ -899,9 +899,9 @@
                         </button>
                         @endcan
                     </div>
-                </div>
+                </div> --}}
 
-                @if ($editModalVisible8)
+                {{-- @if ($editModalVisible8)
                 <div class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
                     <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6">
                         <h2 class="text-xl font-semibold mb-4"></h2>
@@ -967,7 +967,7 @@
                         </form>
                     </div>
                 </div>
-            @endif
+            @endif --}}
 
 
 
@@ -976,7 +976,7 @@
         </div>
     </section>
     {{-- Investors Not Involved in Home Ownership --}}
-    <section class="mb-16 max-w-6xl mx-auto">
+    {{-- <section class="mb-16 max-w-6xl mx-auto">
         <h2 class="text-4xl font-semibold mb-6 text-primary font-arial uppercase">Investors Not Involved in Home
             Ownership</h2>
         <div class="bg-primary p-8 rounded-lg shadow-lg text-white">
@@ -1299,7 +1299,7 @@
 
             </div>
         </div>
-    </section>
+    </section> --}}
     {{-- Overall Outlook --}}
     <section class="mb-16 max-w-6xl mx-auto">
         <h2 class="text-4xl font-semibold mb-6 text-primary font-arial uppercase">Overall Outlook</h2>
@@ -1865,7 +1865,7 @@
                     </div>
                 </div> --}}
 
-                <div class="flex items-start">
+                {{-- <div class="flex items-start">
                     @if ($newInsights?->title_17_image_path)
                         <img src="{{ asset('storage/' . $newInsights->title_17_image_path) }}"
                             alt="Finance Insights - {{ $newInsights->title_17 ?? 'Event 4' }}"
@@ -1968,7 +1968,7 @@
                         </form>
                     </div>
                 </div>
-            @endif
+            @endif --}}
             </div>
         </div>
     </section>

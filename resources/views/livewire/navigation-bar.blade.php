@@ -154,15 +154,20 @@
         
     </div>
     {{-- {{ auth()->user() }} --}}
-    <nav class="px-2 py-2 flex items-center justify-between">
+    {{-- <nav class="px-2 py-2 flex items-center justify-between"> --}}
+        <nav class="px-4 py-3 flex items-center justify-between bg-white shadow-md">
         <div class="flex items-center">
             <a href="{{ route('page@home') }}">
-                {{-- @if ($this->companyContactInfo()?->company_logo)
+                 {{-- @if ($this->companyContactInfo()?->company_logo)
                     <img class="w-16" src="{{ asset('storage/' . $this->companyContactInfo()->company_logo) }}"
                          alt="logo image" />
-                @else --}}
-                    <img class="w-32" src="{{ asset('assets/images/dennis_logo1.png') }}" alt="default" />
-                {{-- @endif --}}
+                @else  --}}
+                      {{-- <img class="w-32" src="{{ asset('assets/images/dennis_logo1.png') }}" alt="default" />   --}}
+                      {{-- <img class="w-32 h-auto max-h-20" src="{{ asset('assets/images/dennis_logo1.png') }}" alt="default" /> --}}
+                      <img class="w-48 h-auto" src="{{ asset('assets/images/dennis_logo1.png') }}" alt="default" />
+
+
+                 {{-- @endif  --}}
             </a>
             @can('edit-settings')
                 <button class="text-white bg-secondary rounded-md p-2 mx-3 mt-3" type="button"
