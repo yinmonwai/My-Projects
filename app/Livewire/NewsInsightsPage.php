@@ -85,6 +85,8 @@ class NewsInsightsPage extends Component
     {
         $this->validate([
             'createImages' => 'image|max:2048', 
+            
+
         ]);
 
         $newPhoto = $this->createImages;

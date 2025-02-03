@@ -16,6 +16,7 @@
                                 <img class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
                                      src="{{ asset('defaultImage/defaultImage.jpg') }}" alt="default image">
                             @endif
+                            
                             <div class="absolute bg-black opacity-50 inset-0"></div>
                             <div class="absolute left-28 top-20">
                                 <p class="text-white font-bold text-2xl py-1 font-arial">Welcome To </p>
