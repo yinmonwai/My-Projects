@@ -295,7 +295,8 @@
                          @if ($confirmDelete)
                              <div class="fixed inset-0 flex items-center justify-center bg-gray-500 bg-opacity-50">
                                  <div class="bg-white p-6 rounded-lg shadow-lg">
-                                     <h3 class="text-xl font-semibold">Are you sure you want to delete this contact?</h3>
+                                     <h3 class="text-xl font-semibold text-black">Are you sure you want to delete?</h3>
+                                     <br>
                                      <div class="flex justify-between mr-3">
                                          <button wire:click="cancelDeletion"
                                              class="bg-gray-500 text-white  px-4 py-2 rounded">Cancel</button>

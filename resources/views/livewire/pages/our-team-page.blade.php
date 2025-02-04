@@ -77,8 +77,7 @@
                         @if ($confirmDelete)
                             <div class="fixed inset-0 flex items-center justify-center bg-gray-500 bg-opacity-50">
                                 <div class="bg-white p-6 rounded-lg shadow-lg">
-                                    <h3 class="text-xl font-semibold mb-4">Are you sure you want to delete this team
-                                        member?</h3>
+                                    <h3 class="text-xl font-semibold mb-4">Are you sure you want to delete?</h3>
                                     <div class="flex justify-between mr-6">
                                         <button wire:click="cancelDeletion"
                                             class="bg-gray-500 text-white  px-4 py-2 rounded">Cancel</button>
