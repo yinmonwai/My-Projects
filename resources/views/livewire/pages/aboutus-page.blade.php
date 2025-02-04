@@ -76,12 +76,12 @@
                 @endif
             </div>
         </div>
-        <div class="w-1/2 flex justify-center">
-            <div class="w-80 mt-20">
+        <div class="w-1/2 flex justify-end">
+            <div class="w-full ml-12 mt-10">
                 <h1 class="text-xl font-bold font-arial">Background and Expertise</h1>
                 <div class="w-14 h-1 bg-secondary my-3"></div>
                 @if (isset($aboutus) && $aboutus->company_history_description)
-                    <p class="my-5 font-arial">
+                    <p class="font-arial">
                         {{-- {{ $aboutus->company_history_description }} --}}
                         {!! $aboutus->company_history_description !!}
                     </p>

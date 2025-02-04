@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
 
         User::create([
             'name' => 'admin',
-            'email' => 'admin@gmail.com',
+            'email' => 'admin@dennisfinance.com.au',
             'is_admin' => 1,
             'password' => Hash::make('123')
         ]);
