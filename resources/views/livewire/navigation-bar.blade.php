@@ -159,7 +159,7 @@
         <nav class="relative bg-white p-4 overflow-visible ">
             <div class="container mx-auto  flex justify-between items-center">
                 <div >
-                    <div class="absolute left-0 w-56 bg-white shadow-lg border border-gray-100 p-2 z-50 rounded-lg">  
+                    <div class="absolute left-0 w-56 bg-white  border border-gray-100 p-2 z-50 rounded-lg">  
             {{-- <a href="{{ route('page@home') }}" class="relative block px-4 py-2 hover:bg-blue-100">
               <img class="w-56 h-auto ml-2" src="{{ asset('assets/images/dennis_logo1.png') }}" alt="logo image" />
             </a> --}}
