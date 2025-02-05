@@ -168,8 +168,8 @@
                      src="{{ asset('assets/images/dennis_logo1.png') }}" 
                      alt="logo image" />
             </a> --}}
-            <a href="{{ route('page@home') }}" class="block hover:bg-blue-100">
-                <img class="w-56 h-auto shadow-lg -mt-9" 
+            <a href="{{ route('page@home') }}" class="block">
+                <img class="w-56 h-auto -mt-9" 
                      src="{{ asset('assets/images/dennis_logo1.png') }}" 
                      alt="logo image" />
             </a>

@@ -9,6 +9,7 @@ use App\Livewire\BlogPages\UpdateBlogPage;
 use App\Livewire\BlogPages\UpdateBlogPosts;
 use App\Livewire\BlogPages\UpdateFinalBlogPosts;
 use App\Livewire\BlogPageUpdate;
+use App\Livewire\CreateItem;
 use App\Livewire\NewsInsightsPage;
 use App\Livewire\Pages\AboutusPage;
 use App\Livewire\Pages\BlogPage;
@@ -44,7 +45,9 @@ Route::get('/blogPosts', BlogPosts::class)->name('page@blogposts');
 Route::get('/createPosts', CreatePosts::class)->name('page@createPosts');
 Route::get('/updatePosts/{id?}', UpdateBlogPage::class)->name('page@updatePosts');
 Route::get('/updateBlog/{id?}', UpdateFinalBlogPosts::class)->name('page@finalBlogPostsUpdate');
-
+Route::get('/webmail', function () {
+    return redirect()->away('http://184.168.106.44/');
+});
 // Route::middleware([
 //     'auth:sanctum',
 //     config('jetstream.auth_session'),
