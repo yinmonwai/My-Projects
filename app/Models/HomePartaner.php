@@ -7,5 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class HomePartaner extends Model
 {
+    // kdf
     use HasFactory;
 }
